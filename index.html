@@ -1110,7 +1110,7 @@
      "name": "Can I ask a question before ordering?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes — message us on WhatsApp at 0311 0485746 with the product name and we will reply with the price and delivery details."
+      "text": "Yes — message us on WhatsApp at +92 311 0485746 with the product name and we will reply with the price and delivery details."
      }
     }
    ]
@@ -2107,6 +2107,17 @@
   .share-toast.show{opacity:1;transform:translate(-50%,0)}
   @media (prefers-reduced-motion: reduce){ .share-toast{transition:none} }
 
+  /* Footer brand lockup: name with country aligned directly beneath it */
+  .foot-brand{align-items:center}
+  .foot-brand-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.15;text-align:left}
+  .foot-brand-name{display:block}
+  .foot .foot-country{display:block;margin-top:3px;font-family:"Poppins",sans-serif;font-size:.8rem;font-weight:600;
+    letter-spacing:.06em;color:var(--muted);line-height:1.2}
+  .foot-contact-block{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}
+  .foot-contact-title{font-family:"Poppins",sans-serif;font-size:1rem;font-weight:700;color:var(--ink);line-height:1.2;margin:0}
+  .foot-contact-block .foot-contact{font-weight:700;line-height:1.4}
+  @media(max-width:760px){ .foot-social{justify-content:center}
+    .foot-contact-block{align-items:center;text-align:center} }
   .foot-social{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
   .foot-fb{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
     width:48px;height:48px;border-radius:50%;padding:0;
@@ -2456,14 +2467,14 @@
         <details class="faq-item"><summary>What payment methods do you accept?</summary><p>We accept Cash on Delivery, JazzCash, and Easypaisa. Cash on Delivery orders require a 10% advance payment of the total, and you pay the remaining amount in cash when your product arrives. JazzCash and Easypaisa payments go to 0307 6785960.</p></details>
         <details class="faq-item"><summary>Do you deliver across Pakistan?</summary><p>Enter your city, neighborhood, street, and house number in the order form. We will confirm the delivery details with you on WhatsApp before your order is finalized.</p></details>
         <details class="faq-item"><summary>What if a product says “WhatsApp us for the price”?</summary><p>Tap “Ask on WhatsApp” on that product and we will reply with its current price and delivery details.</p></details>
-        <details class="faq-item"><summary>Can I ask a question before ordering?</summary><p>Yes — message us on WhatsApp at 0311 0485746 with the product name and we will reply with the price and delivery details.</p></details>
+        <details class="faq-item"><summary>Can I ask a question before ordering?</summary><p>Yes — message us on WhatsApp at +92 311 0485746 with the product name and we will reply with the price and delivery details.</p></details>
       </div>
 
       <!-- CTA -->
       <div class="cta">
         <h2>Order now,<br>get it at home.</h2>
         <p>Send us the product name on WhatsApp — we'll reply with the price and delivery details.</p>
-        <a class="phone" href="tel:+923110485746"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 5.5h4l1.8 6-2.6 2a15.5 15.5 0 0 0 6.3 6.3l2-2.6 6 1.8v4a2.5 2.5 0 0 1-2.7 2.5C14.9 24.6 7.4 17.1 6.5 8.2A2.5 2.5 0 0 1 9.5 5.5Z"/></svg>0311 0485746</a>
+        <a class="phone" href="tel:+923110485746"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 5.5h4l1.8 6-2.6 2a15.5 15.5 0 0 0 6.3 6.3l2-2.6 6 1.8v4a2.5 2.5 0 0 1-2.7 2.5C14.9 24.6 7.4 17.1 6.5 8.2A2.5 2.5 0 0 1 9.5 5.5Z"/></svg>+92 311 0485746</a>
       </div>
 
     </div>
@@ -2473,22 +2484,17 @@
 <footer>
   <div class="wrap foot">
     <div>
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">Z</span><span>Zynub Deals</span></a>
-      <small>Pakistan</small>
+      <a class="brand foot-brand" href="#top"><span class="brand-mark" aria-hidden="true">Z</span><span class="foot-brand-copy"><span class="foot-brand-name">Zynub Deals</span><span class="foot-country">Pakistan</span></span></a>
       <div class="foot-social">
         <a class="foot-fb" href="https://www.facebook.com/enhance.fsd" target="_blank" rel="noopener noreferrer" aria-label="Zynub Deals on Facebook — opens our Facebook page">
           <span class="fb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg></span>
         </a>
       </div>
     </div>
-    <nav aria-label="Footer">
-      <a href="#categories">Categories</a>
-      <a href="#products">Products</a>
-      <a href="#order-form">Order form</a>
-      <a href="#order">How to order</a>
-      <a href="#faq">FAQ</a>
-      <span class="foot-contact">WhatsApp: 0311 0485746</span>
-    </nav>
+    <div class="foot-contact-block">
+      <h3 class="foot-contact-title">Contact</h3>
+      <span class="foot-contact">WhatsApp: +92 311 0485746</span>
+    </div>
   </div>
 </footer>
 
