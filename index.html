@@ -2108,14 +2108,13 @@
   @media (prefers-reduced-motion: reduce){ .share-toast{transition:none} }
 
   .foot-social{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
-  .foot-fb{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;
-    color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;
-    padding:6px 18px 6px 6px;min-height:48px;
-    transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
-  .foot-fb .fb-ico{width:36px;height:36px;border-radius:50%;background:#1877f2;display:grid;place-items:center;flex:none;
+  .foot-fb{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+    width:48px;height:48px;border-radius:50%;padding:0;
+    transition:transform .16s ease,box-shadow .16s ease}
+  .foot-fb .fb-ico{width:44px;height:44px;border-radius:50%;background:#1877f2;display:grid;place-items:center;flex:none;
     box-shadow:0 6px 14px rgba(24,119,242,.35)}
-  .foot-fb .fb-ico svg{width:20px;height:20px;fill:#fff}
-  .foot-fb:hover{border-color:#1877f2;transform:translateY(-2px);box-shadow:0 12px 24px rgba(24,119,242,.18)}
+  .foot-fb .fb-ico svg{width:24px;height:24px;fill:#fff}
+  .foot-fb:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(24,119,242,.22)}
   .foot-fb:active{transform:scale(.98)}
   .foot-fb:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
   @media (prefers-reduced-motion: reduce){ .foot-fb{transition:none} .foot-fb:hover{transform:none} }
@@ -2475,12 +2474,10 @@
   <div class="wrap foot">
     <div>
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">Z</span><span>Zynub Deals</span></a>
-      <p class="foot-slogan">No More Bazaar Trips</p>
       <small>Shop skin care, hair care, body care, fragrance &amp; makeup online in Pakistan.<br>Payment: Cash on Delivery · JazzCash · Easypaisa</small>
       <div class="foot-social">
         <a class="foot-fb" href="https://www.facebook.com/enhance.fsd" target="_blank" rel="noopener noreferrer" aria-label="Zynub Deals on Facebook — opens our Facebook page">
           <span class="fb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg></span>
-          <span>Follow us on Facebook</span>
         </a>
       </div>
     </div>
