@@ -393,36 +393,39 @@
   .cta .phone:hover{background:var(--surface-2)}
   .cta .phone svg{width:19px;height:19px;fill:none;stroke:var(--green);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
-  /* Newsletter sign up */
-  .newsletter{background:linear-gradient(135deg,#880e4f 0%,#ad1457 60%,#c2185b 100%);color:#fff;border-radius:32px;
-    box-shadow:0 22px 44px rgba(136,14,79,.28);padding:48px 40px;margin:56px 0 0;position:relative;overflow:hidden}
-  .newsletter::before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;left:-150px;bottom:-210px;
+  /* Newsletter sign up — compact band: text left, form right */
+  .newsletter{background:linear-gradient(135deg,#880e4f 0%,#ad1457 60%,#c2185b 100%);color:#fff;border-radius:24px;
+    box-shadow:0 16px 34px rgba(136,14,79,.24);padding:32px 36px;margin:44px auto 0;max-width:980px;
+    position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+    gap:14px 32px;align-items:center}
+  .newsletter::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;left:-120px;bottom:-170px;
     background:radial-gradient(circle,rgba(244,143,177,.4),transparent 65%);pointer-events:none}
-  .newsletter h2{color:#fff;font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:.02em;position:relative}
-  .newsletter .nl-sub{color:#fce4ec;max-width:38rem;margin:14px 0 28px;font-size:1.05rem;position:relative}
-  .nl-form{display:flex;gap:14px;max-width:760px;position:relative}
-  .nl-form input[type="email"]{flex:1;min-width:0;min-height:60px;padding:15px 20px;border:1.5px solid rgba(255,255,255,.75);
-    border-radius:6px;background:rgba(90,10,45,.35);color:#fff;font-family:inherit;font-size:1.05rem;font-weight:600}
+  .nl-text{position:relative}
+  .newsletter h2{color:#fff;font-size:clamp(1.35rem,3vw,1.7rem);font-weight:800;letter-spacing:.02em;line-height:1.2}
+  .newsletter .nl-sub{color:#fce4ec;margin:8px 0 0;font-size:.98rem;line-height:1.55}
+  .nl-form{display:flex;gap:10px;position:relative}
+  .nl-form input[type="email"]{flex:1;min-width:0;min-height:52px;padding:12px 16px;border:1.5px solid rgba(255,255,255,.75);
+    border-radius:10px;background:rgba(90,10,45,.35);color:#fff;font-family:inherit;font-size:1rem;font-weight:600}
   .nl-form input[type="email"]::placeholder{color:#f8bbd0;font-weight:500}
   .nl-form input[type="email"]:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(248,187,208,.55)}
   .nl-form input[type="email"][aria-invalid="true"]{border-color:#ffb4ab}
-  .nl-submit{flex:none;min-height:60px;padding:15px 44px;border:0;border-radius:6px;background:#fff;color:#880e4f;
-    font-family:"Sora",sans-serif;font-weight:800;font-size:1.08rem;letter-spacing:.14em;cursor:pointer;
+  .nl-submit{flex:none;min-height:52px;padding:12px 30px;border:0;border-radius:10px;background:#fff;color:#880e4f;
+    font-family:"Sora",sans-serif;font-weight:800;font-size:.98rem;letter-spacing:.1em;cursor:pointer;
     transition:background .15s ease,transform .15s ease}
   .nl-submit:hover{background:#fce4ec}
   .nl-submit:active{transform:scale(.98)}
   .nl-submit:focus-visible{outline:3px solid #f48fb1;outline-offset:2px}
-  .nl-msg{margin:16px 0 0;font-weight:700;font-size:.98rem;position:relative}
+  .nl-msg{grid-column:1/-1;margin:0;font-weight:700;font-size:.92rem;position:relative}
   .nl-msg[hidden]{display:none}
   .nl-msg.nl-ok{color:#c8f7d4}
   .nl-msg.nl-err{color:#ffd9d4}
   @media(max-width:760px){
-    .newsletter{margin-top:44px;padding:34px 20px;border-radius:24px}
-    .newsletter h2{font-size:1.55rem}
-    .newsletter .nl-sub{font-size:1rem;line-height:1.6;margin:12px 0 22px}
-    .nl-form{flex-direction:column;gap:12px}
-    .nl-form input[type="email"]{font-size:16px;min-height:56px;width:100%}
-    .nl-submit{width:100%;min-height:56px;padding:14px 20px}
+    .newsletter{grid-template-columns:1fr;gap:16px;margin-top:36px;padding:26px 20px;border-radius:20px}
+    .newsletter h2{font-size:1.3rem}
+    .newsletter .nl-sub{font-size:.95rem;margin-top:6px}
+    .nl-form{gap:8px}
+    .nl-form input[type="email"]{font-size:16px;min-height:50px;padding:11px 14px}
+    .nl-submit{min-height:50px;padding:11px 18px;font-size:.9rem;letter-spacing:.08em}
   }
   footer{padding:44px 0 10px;color:var(--muted)}
   .foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:start;border-top:1px solid var(--line);padding-top:30px}
@@ -924,8 +927,10 @@
 
       <!-- NEWSLETTER SIGN UP -->
       <div class="newsletter" id="newsletter">
-        <h2>NEWSLETTER SIGN UP</h2>
-        <p class="nl-sub">Be the first to hear about new products, special offers, and member-only discounts!</p>
+        <div class="nl-text">
+          <h2>NEWSLETTER SIGN UP</h2>
+          <p class="nl-sub">Be the first to hear about new products, special offers, and member-only discounts!</p>
+        </div>
         <form class="nl-form" id="newsletterForm" novalidate>
           <label class="visually-hidden" for="nlEmail">Enter your email</label>
           <input id="nlEmail" type="email" placeholder="Enter your email" autocomplete="email" inputmode="email" aria-describedby="nlMsg">
