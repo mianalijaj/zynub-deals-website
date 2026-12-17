@@ -2522,6 +2522,9 @@
   .adm-recent-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f3f4f6;font-size:.92rem}
   .adm-recent-row:last-child{border-bottom:0}
   .adm-recent-row .adm-pill{margin-left:auto;flex:none}
+  .adm-section-title{color:#26262b;font-size:1.15rem;margin:4px 0 14px}
+  .adm-click-label{flex:1;min-width:0;overflow-wrap:anywhere;color:#374151}
+  .adm-click-count{background:#fce7f3;color:#9d174d}
   .adm-empty{color:#6b7280;text-align:center;padding:36px 16px;background:#fff;border-radius:16px}
   .adm-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
   .adm-field-wide{grid-column:1/-1}
@@ -3109,6 +3112,17 @@
           <div class="adm-stat"><b id="admStatOrders">—</b><span>Total orders</span></div>
           <div class="adm-stat"><b id="admStatNew">—</b><span>New orders</span></div>
         </div>
+        <h3 class="adm-section-title">Analytics</h3>
+        <div class="adm-stats">
+          <div class="adm-stat"><b id="admStatVisitorsToday">—</b><span>Visitors today</span></div>
+          <div class="adm-stat"><b id="admStatVisitorsTotal">—</b><span>Total visitors</span></div>
+          <div class="adm-stat"><b id="admStatClicksToday">—</b><span>Clicks today</span></div>
+          <div class="adm-stat"><b id="admStatClicksTotal">—</b><span>Total clicks</span></div>
+        </div>
+        <div class="adm-card">
+          <h3>Most clicked products &amp; links</h3>
+          <div id="admTopClicks"><p style="color:#6b7280;margin:0">Loading…</p></div>
+        </div>
         <div class="adm-card">
           <h3>Latest orders</h3>
           <div id="admRecentOrders"><p class="adm-empty">Loading…</p></div>
@@ -3287,6 +3301,76 @@
   var SUPABASE_KEY = "sb_publishable_ez1cEqw9YePF6Ev5qDF93A_vWFL-suY";
   var CATALOG = CATEGORIES; /* effective categories, rebuilt from the products */
   var GENERIC_CAT_ICON = '<rect x="7" y="9" width="18" height="15" rx="2"/><path d="M7 14h18M12 9V6.5A2.5 2.5 0 0 1 14.5 4h3A2.5 2.5 0 0 1 20 6.5V9"/>';
+
+  /* ---------- Analytics tracking (silent) ----------
+     One page view per load and one row per button/link/product-card
+     click, sent fire-and-forget to Supabase. Nothing is shown to the
+     visitor, nothing blocks the page, and every error is ignored.
+     Clicks inside the admin panel itself are not counted, so the
+     numbers stay about customers. */
+  function trackPost(table, payload){
+    try {
+      fetch(SUPABASE_URL + "/rest/v1/" + table, {
+        method: "POST",
+        keepalive: true,
+        headers: {
+          apikey: SUPABASE_KEY,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify(payload)
+      }).catch(function(){});
+    } catch (err) {}
+  }
+  trackPost("page_views", {
+    path: location.pathname + location.hash,
+    referrer: document.referrer || null,
+    device: (/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      window.innerWidth < 768) ? "mobile" : "desktop"
+  });
+  function trackCleanText(s){
+    return String(s || "").replace(/\s+/g, " ").trim();
+  }
+  document.addEventListener("click", function(e){
+    try {
+      var el = e.target && e.target.closest
+        ? e.target.closest("button, a, .prod") : null;
+      if (!el || el.closest("#adminApp")) return;
+      var label = "";
+      var card = el.closest(".prod");
+      if (card) {
+        var titleBtn = card.querySelector(".prod-title-btn");
+        var name = titleBtn ? trackCleanText(titleBtn.textContent) : "";
+        var actionBtn = el.closest(".order-btn, .share-btn");
+        if (name && actionBtn) {
+          label = (actionBtn.classList.contains("order-btn")
+            ? "Order now: " : "Share: ") + name;
+        } else {
+          label = name;
+        }
+      }
+      if (!label) {
+        label = trackCleanText(el.textContent) ||
+          trackCleanText(el.getAttribute("aria-label")) ||
+          trackCleanText(el.getAttribute("title")) ||
+          trackCleanText(el.getAttribute("href"));
+        /* Order / WhatsApp / Share inside a product's detail sheet:
+           attach the product name so the click is recognisable. */
+        if (label && el.closest("#prodOverlay") &&
+            /^(Order now|Ask on WhatsApp|Share)$/.test(label)) {
+          var sheetTitle = document.getElementById("prodSheetTitle");
+          var productName = sheetTitle
+            ? trackCleanText(sheetTitle.textContent) : "";
+          if (productName) label = label + ": " + productName;
+        }
+      }
+      if (!label) return;
+      trackPost("clicks", {
+        label: label.slice(0, 120),
+        path: location.hash || null
+      });
+    } catch (err) {}
+  });
 
   function waLink(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
   /* Open WhatsApp reliably: try a new tab first; inside an app's
@@ -4453,6 +4537,7 @@
 
   function admLoadAll(){
     if (!admToken) return;
+    admLoadAnalytics();
     Promise.all([
       admFetch("/rest/v1/products?select=*&order=sort_order").then(admJsonOk),
       admFetch("/rest/v1/orders?select=*&order=created_at.desc").then(admJsonOk)
@@ -4466,6 +4551,73 @@
       if (e.message !== "unauthorized") {
         admToast("Could not load data — check your internet and tap Refresh.");
       }
+    });
+  }
+
+  /* Analytics: visitor/click counts + top 5 clicked labels, read with
+     the login token. Kept separate from admLoadAll's main fetch so an
+     analytics problem never blocks products and orders. */
+  function admCountRows(path){
+    return admFetch(path, {
+      headers: { Prefer: "count=exact", Range: "0-0" }
+    }).then(function(res){
+      if (!res.ok) throw new Error("http " + res.status);
+      var range = res.headers.get("content-range") || "";
+      var total = parseInt(range.split("/")[1], 10);
+      return isNaN(total) ? 0 : total;
+    });
+  }
+  function admLoadAnalytics(){
+    if (!admToken) return;
+    var start = new Date();
+    start.setHours(0, 0, 0, 0);
+    var since = encodeURIComponent(start.toISOString());
+    Promise.all([
+      admCountRows("/rest/v1/page_views?select=id&created_at=gte." + since),
+      admCountRows("/rest/v1/page_views?select=id"),
+      admCountRows("/rest/v1/clicks?select=id&created_at=gte." + since),
+      admCountRows("/rest/v1/clicks?select=id"),
+      admFetch("/rest/v1/clicks?select=label&order=created_at.desc&limit=5000")
+        .then(admJsonOk)
+    ]).then(function(r){
+      document.getElementById("admStatVisitorsToday").textContent =
+        r[0].toLocaleString("en-US");
+      document.getElementById("admStatVisitorsTotal").textContent =
+        r[1].toLocaleString("en-US");
+      document.getElementById("admStatClicksToday").textContent =
+        r[2].toLocaleString("en-US");
+      document.getElementById("admStatClicksTotal").textContent =
+        r[3].toLocaleString("en-US");
+      var counts = {};
+      (Array.isArray(r[4]) ? r[4] : []).forEach(function(row){
+        var label = String(row.label || "").trim();
+        if (label) counts[label] = (counts[label] || 0) + 1;
+      });
+      var top = Object.keys(counts).map(function(label){
+        return { label: label, count: counts[label] };
+      }).sort(function(a, b){ return b.count - a.count; }).slice(0, 5);
+      var box = document.getElementById("admTopClicks");
+      if (!top.length) {
+        box.innerHTML = '<p style="color:#6b7280;margin:0">No clicks recorded yet — ' +
+          "they will appear here as visitors tap products and links.</p>";
+        return;
+      }
+      box.innerHTML = top.map(function(item, i){
+        return '<div class="adm-recent-row"><span class="adm-click-label"><b>' +
+          (i + 1) + ".</b> " + esc(item.label) + '</span>' +
+          '<span class="adm-pill adm-click-count">' +
+          item.count.toLocaleString("en-US") +
+          (item.count === 1 ? " click" : " clicks") + "</span></div>";
+      }).join("");
+    }).catch(function(e){
+      if (e.message === "unauthorized") return;
+      ["admStatVisitorsToday", "admStatVisitorsTotal",
+       "admStatClicksToday", "admStatClicksTotal"].forEach(function(id){
+        document.getElementById(id).textContent = "—";
+      });
+      document.getElementById("admTopClicks").innerHTML =
+        '<p style="color:#6b7280;margin:0">Analytics could not be loaded — ' +
+        "tap Refresh to try again.</p>";
     });
   }
 
