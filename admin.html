@@ -91,6 +91,7 @@ function renderDash(){
 const rev=ORDERS.filter(o=>o.status!=='cancelled').reduce((s,o)=>s+(+o.price||0)*(+o.quantity||1),0);
 const byCat={};PRODUCTS.forEach(p=>byCat[p.category]=(byCat[p.category]||0)+1);
 $('dashbody').innerHTML='<div class="row" style="border:0"><div style="width:64px;height:64px;border-radius:50%;background:#0a6b3a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">Zynub</div><div class="grow"><b style="font-size:20px">Zynub Deals</b><div class="small">zynubdeals.dpdns.org</div></div><span class="badge">Seller Center</span></div>'
++'<div class="card" style="box-shadow:none;background:#fbfbfc"><b>Important Notification</b><div class="small">'+(ORDERS.filter(o=>o.status==='new').length?('You have '+ORDERS.filter(o=>o.status==='new').length+' new order(s) to process.'):'You are updated! No new important notification for you.')+'</div></div>'
 +'<h4>My Order</h4><div class="stats">'
 +stat(ORDERS.filter(o=>o.status==='new').length,'New Orders')
 +stat(ORDERS.filter(o=>o.status==='confirmed'||o.status==='shipped').length,'Pending Orders')
@@ -102,6 +103,7 @@ $('dashbody').innerHTML='<div class="row" style="border:0"><div style="width:64p
 +stat(PRODUCTS.filter(p=>!p.active).length,'Hidden Products')+stat(ORDERS.length,'Total Orders')
 +stat(ORDERS.filter(o=>o.status==='new').length,'New Orders')+stat('Rs '+rev.toLocaleString(),'Orders Value')
 +'</div><h4>Categories</h4>'+Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([c,n])=>'<div class="row"><div class="grow">'+c+'</div><span class="badge">'+n+' products</span></div>').join('')
++'<h4>Campaign Events</h4><div class="row"><div class="grow">Website Sale — share your store link to get visitors</div><span class="badge">zynubdeals.dpdns.org</span></div>'
 +'<h4>Latest Orders</h4>'+(ORDERS.slice(0,5).map(o=>'<div class="row"><div class="grow"><b>'+(o.customer_name||'-')+'</b><div class="small">'+(o.product_title||'')+'</div></div><span class="badge">'+o.status+'</span></div>').join('')||'<p class="small">No orders yet.</p>');}
 function renderProducts(){
 const q=($('psearch').value||'').toLowerCase(),c=$('pcat').value;
