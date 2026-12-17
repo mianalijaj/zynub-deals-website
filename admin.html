@@ -2,7 +2,12 @@
 <title>Zynub Deals Seller Center</title>
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#fff5f8;margin:0;color:#333}
-.wrap{max-width:1000px;margin:0 auto;padding:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:14px}
+#panel{display:flex;gap:16px;align-items:flex-start}
+#tabs{flex-direction:column;flex-wrap:nowrap;width:190px;flex-shrink:0;background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:14px}
+#tabs button{text-align:left;width:100%;padding:12px 14px}
+#main{flex:1;min-width:0}
+@media(max-width:700px){#panel{flex-direction:column}#tabs{flex-direction:row;flex-wrap:wrap;width:100%;position:static}#tabs button{width:auto}}
 .card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:14px}
 h1{color:#d6336c;font-size:22px;margin:8px 0}h3{margin:6px 0 12px}h4{margin:16px 0 8px;color:#d6336c}
 input,textarea,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ddd;border-radius:9px;font-size:15px;background:#fff}
@@ -34,7 +39,7 @@ label{font-size:13px;color:#666}
 <button data-t="health" onclick="show('health')">Website Health</button>
 <button class="ghost" onclick="logout()">Logout</button></div>
 
-<div id="dash" class="card"><h3>Dashboard</h3><div id="dashbody">Loading...</div></div>
+<div id="main"><div id="dash" class="card"><h3>Dashboard</h3><div id="dashbody">Loading...</div></div>
 
 <div id="prods" class="card hidden"><h3>Products</h3>
 <div class="grid2"><input id="psearch" placeholder="Search product..." oninput="renderProducts()">
@@ -54,11 +59,11 @@ label{font-size:13px;color:#666}
 <button class="ghost" onclick="clearForm()">Clear</button> <span id="perr"></span></div>
 
 <div id="orders" class="card hidden"><h3>Orders</h3>
-<select id="ofilter" onchange="renderOrders()"><option value="">All Orders</option><option>new</option><option>confirmed</option><option>shipped</option><option>delivered</option><option>cancelled</option></select>
+<div class="tabs" id="otabs"></div>
 <div id="olist"></div></div>
 
 <div id="analytics" class="card hidden"><h3>Analytics</h3><div id="alist">Loading...</div></div>
-<div id="health" class="card hidden"><h3>Website Health</h3><div id="hlist">Loading...</div></div>
+<div id="health" class="card hidden"><h3>Website Health</h3><div id="hlist">Loading...</div></div></div>
 </div></div>
 <script>
 const SB='https://eqrtlunxzzjfowulmuoa.supabase.co',KEY='sb_publishable_ez1cEqw9YePF6Ev5qDF93A_vWFL-suY';
@@ -119,8 +124,11 @@ if(r.ok)load();}
 async function toggleP(sku,act){await fetch(SB+'/rest/v1/products?sku=eq.'+encodeURIComponent(sku),{method:'PATCH',headers:H(),body:JSON.stringify({active:act})});load();}
 async function delP(sku){if(!confirm('Delete '+sku+'? Ye wapas nahi aayega.'))return;
 await fetch(SB+'/rest/v1/products?sku=eq.'+encodeURIComponent(sku),{method:'DELETE',headers:H()});load();}
+let OFILTER='';
 function renderOrders(){
-const f=$('ofilter').value;const list=ORDERS.filter(o=>!f||o.status===f);
+const sts=['','new','confirmed','shipped','delivered','cancelled'];
+$('otabs').innerHTML=sts.map(st=>'<button data-s="'+st+'" class="'+(OFILTER===st?'on':'')+'" onclick="OFILTER=\''+st+'\';renderOrders()">'+(st?st[0].toUpperCase()+st.slice(1):'All Orders')+' ('+ORDERS.filter(o=>!st||o.status===st).length+')</button>').join('');
+const f=OFILTER;const list=ORDERS.filter(o=>!f||o.status===f);
 $('olist').innerHTML=list.length?list.map(o=>
 '<div class="row"><div class="grow"><b>'+(o.customer_name||'-')+'</b> • '+(o.customer_phone||'')
 +'<div class="small">'+(o.product_title||'')+' ('+(o.product_sku||'')+') × '+(o.quantity||1)+' — Rs '+((+o.price||0)*(+o.quantity||1)).toLocaleString()+'</div>'
