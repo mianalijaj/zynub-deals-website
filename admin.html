@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zynub Deals Admin</title>
+<style>body{font-family:system-ui,sans-serif;background:#fff5f8;margin:0;color:#333}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:14px}
+h1{color:#d6336c;font-size:22px}input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:9px;box-sizing:border-box;font-size:15px}
+button{background:#d6336c;color:#fff;border:0;padding:11px 18px;border-radius:9px;font-size:15px;cursor:pointer}
+button.ghost{background:#eee;color:#333}.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f3e3ea}
+.row img{width:52px;height:52px;object-fit:cover;border-radius:9px}.grow{flex:1}.small{color:#888;font-size:13px}
+.err{color:#c00}.tabs button{margin-right:8px}.hidden{display:none}</style></head><body><div class="wrap">
+<h1>Zynub Deals — Seller Center</h1>
+<div id="login" class="card"><h3>Admin Login</h3>
+<input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Log in</button><p id="lerr" class="err"></p></div>
+<div id="panel" class="hidden">
+<div class="tabs"><button onclick="show('dash')">Dashboard</button><button onclick="show('prods')">Products</button><button onclick="show('orders')">Orders</button><button class="ghost" onclick="logout()">Logout</button></div>
+<div id="dash" class="card"></div>
+<div id="prods" class="card hidden"><h3>Products</h3><div id="plist"></div>
+<h3>Add / Edit Product</h3>
+<input id="f_sku" placeholder="SKU (e.g. MKZ-123)"><input id="f_title" placeholder="Title">
+<input id="f_price" type="number" placeholder="Price (Rs)"><input id="f_cat" placeholder="Category">
+<input id="f_size" placeholder="Size"><input id="f_img" placeholder="Image URL">
+<textarea id="f_desc" placeholder="Description"></textarea>
+<button onclick="saveProduct()">Save Product</button> <span id="perr" class="err"></span></div>
+<div id="orders" class="card hidden"><h3>Orders</h3><div id="olist"></div></div>
+</div></div>
+<script>
+const SB='https://eqrtlunxzzjfowulmuoa.supabase.co',KEY='sb_publishable_ez1cEqw9YePF6Ev5qDF93A_vWFL-suY';
+let token=sessionStorage.getItem('zd_token')||'';
+const H=()=>({'apikey':KEY,'Authorization':'Bearer '+(token||KEY),'Content-Type':'application/json'});
+async function login(){const r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:H(),body:JSON.stringify({email:email.value,password:pass.value})});
+const d=await r.json();if(!r.ok){lerr.textContent=d.error_description||d.msg||'Login failed';return}
+token=d.access_token;sessionStorage.setItem('zd_token',token);enter();}
+function logout(){token='';sessionStorage.removeItem('zd_token');location.reload();}
+function show(id){['dash','prods','orders'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
+async function enter(){document.getElementById('login').classList.add('hidden');document.getElementById('panel').classList.remove('hidden');load();}
+async function load(){const [p,o]=await Promise.all([
+fetch(SB+'/rest/v1/products?select=*&order=sort_order',{headers:H()}).then(r=>r.json()),
+fetch(SB+'/rest/v1/orders?select=*&order=created_at.desc',{headers:H()}).then(r=>r.json())]);
+dash.innerHTML='<h3>Dashboard</h3><p>Kul products: <b>'+p.length+'</b> &nbsp; Live: <b>'+p.filter(x=>x.active).length+'</b></p><p>Kul orders: <b>'+o.length+'</b> &nbsp; Naye: <b>'+o.filter(x=>x.status==="new").length+'</b></p>';
+plist.innerHTML=p.map(x=>'<div class="row"><img src="'+((x.images||[])[0]||'')+'"><div class="grow"><b>'+x.title+'</b><div class="small">'+x.category+' • '+x.sku+'</div></div><b>Rs '+x.price+'</b><button class="ghost" onclick="editP(\''+x.sku+'\')">Edit</button><button class="ghost" onclick="delP(\''+x.sku+'\')">Delete</button></div>').join('');
+window._p=p;
+olist.innerHTML=o.length?o.map(x=>'<div class="row"><div class="grow"><b>'+(x.customer_name||'')+'</b> '+(x.customer_phone||'')+'<div class="small">'+(x.product_title||'')+' • Rs '+(x.price||'')+' • '+(x.city||'')+'</div></div><select onchange="setStatus('+x.id+',this.value)">'+['new','confirmed','shipped','delivered','cancelled'].map(s=>'<option '+(x.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select></div>').join(''):'<p>Abhi koi order nahi.</p>';}
+function editP(sku){const x=window._p.find(y=>y.sku===sku);f_sku.value=x.sku;f_title.value=x.title;f_price.value=x.price;f_cat.value=x.category;f_size.value=x.size||'';f_img.value=(x.images||[])[0]||'';f_desc.value=x.description||'';window.scrollTo(0,document.body.scrollHeight);}
+async function saveProduct(){const body={sku:f_sku.value.trim(),title:f_title.value.trim(),price:+f_price.value,category:f_cat.value.trim(),size:f_size.value,description:f_desc.value,images:f_img.value?[f_img.value]:[],active:true};
+const r=await fetch(SB+'/rest/v1/products?on_conflict=sku',{method:'POST',headers:{...H(),'Prefer':'resolution=merge-duplicates'},body:JSON.stringify(body)});
+perr.textContent=r.ok?'Saved!':'Error: '+(await r.text()).slice(0,120);if(r.ok)load();}
+async function delP(sku){if(!confirm('Delete '+sku+'?'))return;await fetch(SB+'/rest/v1/products?sku=eq.'+encodeURIComponent(sku),{method:'DELETE',headers:H()});load();}
+async function setStatus(id,s){await fetch(SB+'/rest/v1/orders?id=eq.'+id,{method:'PATCH',headers:H(),body:JSON.stringify({status:s})});}
+if(token)enter();
+</script></body></html>
