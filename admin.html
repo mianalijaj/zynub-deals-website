@@ -1,63 +1,170 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zynub Deals Admin</title>
-<style>body{font-family:system-ui,sans-serif;background:#fff5f8;margin:0;color:#333}
-.wrap{max-width:900px;margin:0 auto;padding:16px}
-.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:14px}
-h1{color:#d6336c;font-size:22px}input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:9px;box-sizing:border-box;font-size:15px}
-button{background:#d6336c;color:#fff;border:0;padding:11px 18px;border-radius:9px;font-size:15px;cursor:pointer}
-button.ghost{background:#eee;color:#333}.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f3e3ea}
-.row img{width:52px;height:52px;object-fit:cover;border-radius:9px}.grow{flex:1}.small{color:#888;font-size:13px}
-.err{color:#c00}.tabs button{margin-right:8px}.hidden{display:none}</style></head><body><div class="wrap">
+<title>Zynub Deals Seller Center</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#fff5f8;margin:0;color:#333}
+.wrap{max-width:1000px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:14px}
+h1{color:#d6336c;font-size:22px;margin:8px 0}h3{margin:6px 0 12px}h4{margin:16px 0 8px;color:#d6336c}
+input,textarea,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ddd;border-radius:9px;font-size:15px;background:#fff}
+button{background:#d6336c;color:#fff;border:0;padding:10px 16px;border-radius:9px;font-size:14px;cursor:pointer;margin:2px}
+button.ghost{background:#f1f1f1;color:#333}button.green{background:#1e9e5a}button.red{background:#c92a2a}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}.tabs button{background:#ffe3ee;color:#a61e4d}.tabs button.on{background:#d6336c;color:#fff}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f3e3ea}
+.row img{width:54px;height:54px;object-fit:cover;border-radius:9px;background:#f6f6f6}
+.grow{flex:1;min-width:0}.small{color:#888;font-size:13px}.err{color:#c00}.ok{color:#1e9e5a}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:#fff0f6;border-radius:12px;padding:14px;text-align:center}.stat b{font-size:24px;color:#d6336c;display:block}
+.bar{height:14px;background:#ffd6e7;border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:#d6336c}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;background:#ffe3ee;color:#a61e4d}
+.hidden{display:none}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+label{font-size:13px;color:#666}
+</style></head><body><div class="wrap">
 <h1>Zynub Deals — Seller Center</h1>
 <div id="login" class="card"><h3>Admin Login</h3>
-<input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
+<label>Email</label><input id="email" type="email" placeholder="Email">
+<label>Password</label><input id="pass" type="password" placeholder="Password">
 <button onclick="login()">Log in</button><p id="lerr" class="err"></p></div>
 <div id="panel" class="hidden">
-<div class="tabs"><button onclick="show('dash')">Dashboard</button><button onclick="show('prods')">Products</button><button onclick="show('orders')">Orders</button><button onclick="show('analytics')">Analytics</button><button class="ghost" onclick="logout()">Logout</button></div>
-<div id="dash" class="card"></div>
-<div id="prods" class="card hidden"><h3>Products</h3><div id="plist"></div>
-<h3>Add / Edit Product</h3>
-<input id="f_sku" placeholder="SKU (e.g. MKZ-123)"><input id="f_title" placeholder="Title">
-<input id="f_price" type="number" placeholder="Price (Rs)"><input id="f_cat" placeholder="Category">
-<input id="f_size" placeholder="Size"><input id="f_img" placeholder="Image URL">
-<textarea id="f_desc" placeholder="Description"></textarea>
-<button onclick="saveProduct()">Save Product</button> <span id="perr" class="err"></span></div>
+<div class="tabs" id="tabs">
+<button data-t="dash" class="on" onclick="show('dash')">Dashboard</button>
+<button data-t="prods" onclick="show('prods')">Products</button>
+<button data-t="addp" onclick="show('addp')">Add Product</button>
+<button data-t="orders" onclick="show('orders')">Orders</button>
+<button data-t="analytics" onclick="show('analytics')">Analytics</button>
+<button data-t="health" onclick="show('health')">Website Health</button>
+<button class="ghost" onclick="logout()">Logout</button></div>
+
+<div id="dash" class="card"><h3>Dashboard</h3><div id="dashbody">Loading...</div></div>
+
+<div id="prods" class="card hidden"><h3>Products</h3>
+<div class="grid2"><input id="psearch" placeholder="Search product..." oninput="renderProducts()">
+<select id="pcat" onchange="renderProducts()"><option value="">All Categories</option></select></div>
+<div id="plist"></div></div>
+
+<div id="addp" class="card hidden"><h3>Add / Edit Product</h3>
+<label>SKU (product code)</label><input id="f_sku" placeholder="e.g. MKZ-123456">
+<label>Title</label><input id="f_title" placeholder="Product name">
+<div class="grid2"><div><label>Price (Rs)</label><input id="f_price" type="number" placeholder="Price"></div>
+<div><label>Category</label><input id="f_cat" placeholder="Category" list="catlist"><datalist id="catlist"></datalist></div></div>
+<div class="grid2"><div><label>Size</label><input id="f_size" placeholder="e.g. 30 ML"></div>
+<div><label>Image URL</label><input id="f_img" placeholder="https://..."></div></div>
+<label>Description</label><textarea id="f_desc" rows="4" placeholder="Product details"></textarea>
+<label><input type="checkbox" id="f_active" checked style="width:auto"> Live on website (active)</label><br>
+<button onclick="saveProduct()">Save Product</button>
+<button class="ghost" onclick="clearForm()">Clear</button> <span id="perr"></span></div>
+
+<div id="orders" class="card hidden"><h3>Orders</h3>
+<select id="ofilter" onchange="renderOrders()"><option value="">All Orders</option><option>new</option><option>confirmed</option><option>shipped</option><option>delivered</option><option>cancelled</option></select>
+<div id="olist"></div></div>
+
 <div id="analytics" class="card hidden"><h3>Analytics</h3><div id="alist">Loading...</div></div>
-<div id="orders" class="card hidden"><h3>Orders</h3><div id="olist"></div></div>
+<div id="health" class="card hidden"><h3>Website Health</h3><div id="hlist">Loading...</div></div>
 </div></div>
 <script>
 const SB='https://eqrtlunxzzjfowulmuoa.supabase.co',KEY='sb_publishable_ez1cEqw9YePF6Ev5qDF93A_vWFL-suY';
-let token=sessionStorage.getItem('zd_token')||'';
+let token=sessionStorage.getItem('zd_token')||'',PRODUCTS=[],ORDERS=[];
 const H=()=>({'apikey':KEY,'Authorization':'Bearer '+(token||KEY),'Content-Type':'application/json'});
-async function login(){const r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:H(),body:JSON.stringify({email:email.value,password:pass.value})});
-const d=await r.json();if(!r.ok){lerr.textContent=d.error_description||d.msg||'Login failed';return}
+const $=id=>document.getElementById(id);
+async function login(){const r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:H(),body:JSON.stringify({email:$('email').value,password:$('pass').value})});
+const d=await r.json();if(!r.ok){$('lerr').textContent=d.error_description||d.msg||'Login failed';return}
 token=d.access_token;sessionStorage.setItem('zd_token',token);enter();}
 function logout(){token='';sessionStorage.removeItem('zd_token');location.reload();}
-function show(id){['dash','prods','orders','analytics'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
-async function enter(){document.getElementById('login').classList.add('hidden');document.getElementById('panel').classList.remove('hidden');load();}
-async function load(){const [p,o]=await Promise.all([
+function show(id){['dash','prods','addp','orders','analytics','health'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
+document.querySelectorAll('#tabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===id));}
+async function enter(){$('login').classList.add('hidden');$('panel').classList.remove('hidden');await load();}
+async function load(){
+const [p,o]=await Promise.all([
 fetch(SB+'/rest/v1/products?select=*&order=sort_order',{headers:H()}).then(r=>r.json()),
 fetch(SB+'/rest/v1/orders?select=*&order=created_at.desc',{headers:H()}).then(r=>r.json())]);
-dash.innerHTML='<h3>Dashboard</h3><p>Kul products: <b>'+p.length+'</b> &nbsp; Live: <b>'+p.filter(x=>x.active).length+'</b></p><p>Kul orders: <b>'+o.length+'</b> &nbsp; Naye: <b>'+o.filter(x=>x.status==="new").length+'</b></p>';
-plist.innerHTML=p.map(x=>'<div class="row"><img src="'+((x.images||[])[0]||'')+'"><div class="grow"><b>'+x.title+'</b><div class="small">'+x.category+' • '+x.sku+'</div></div><b>Rs '+x.price+'</b><button class="ghost" onclick="editP(\''+x.sku+'\')">Edit</button><button class="ghost" onclick="delP(\''+x.sku+'\')">Delete</button></div>').join('');
-window._p=p;
-olist.innerHTML=o.length?o.map(x=>'<div class="row"><div class="grow"><b>'+(x.customer_name||'')+'</b> '+(x.customer_phone||'')+'<div class="small">'+(x.product_title||'')+' • Rs '+(x.price||'')+' • '+(x.city||'')+'</div></div><select onchange="setStatus('+x.id+',this.value)">'+['new','confirmed','shipped','delivered','cancelled'].map(s=>'<option '+(x.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select></div>').join(''):'<p>Abhi koi order nahi.</p>';}
-function editP(sku){const x=window._p.find(y=>y.sku===sku);f_sku.value=x.sku;f_title.value=x.title;f_price.value=x.price;f_cat.value=x.category;f_size.value=x.size||'';f_img.value=(x.images||[])[0]||'';f_desc.value=x.description||'';window.scrollTo(0,document.body.scrollHeight);}
-async function saveProduct(){const body={sku:f_sku.value.trim(),title:f_title.value.trim(),price:+f_price.value,category:f_cat.value.trim(),size:f_size.value,description:f_desc.value,images:f_img.value?[f_img.value]:[],active:true};
+PRODUCTS=Array.isArray(p)?p:[];ORDERS=Array.isArray(o)?o:[];
+const cats=[...new Set(PRODUCTS.map(x=>x.category))];
+$('pcat').innerHTML='<option value="">All Categories</option>'+cats.map(c=>'<option>'+c+'</option>').join('');
+$('catlist').innerHTML=cats.map(c=>'<option value="'+c+'">').join('');
+renderDash();renderProducts();renderOrders();loadAnalytics();loadHealth();}
+function stat(n,l){return '<div class="stat"><b>'+n+'</b>'+l+'</div>'}
+function renderDash(){
+const rev=ORDERS.filter(o=>o.status!=='cancelled').reduce((s,o)=>s+(+o.price||0)*(+o.quantity||1),0);
+const byCat={};PRODUCTS.forEach(p=>byCat[p.category]=(byCat[p.category]||0)+1);
+$('dashbody').innerHTML='<div class="stats">'
++stat(PRODUCTS.length,'Kul Products')+stat(PRODUCTS.filter(p=>p.active).length,'Live Products')
++stat(PRODUCTS.filter(p=>!p.active).length,'Hidden Products')+stat(ORDERS.length,'Kul Orders')
++stat(ORDERS.filter(o=>o.status==='new').length,'Naye Orders')+stat('Rs '+rev.toLocaleString(),'Orders ki Qeemat')
++'</div><h4>Categories</h4>'+Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([c,n])=>'<div class="row"><div class="grow">'+c+'</div><span class="badge">'+n+' products</span></div>').join('')
++'<h4>Latest Orders</h4>'+(ORDERS.slice(0,5).map(o=>'<div class="row"><div class="grow"><b>'+(o.customer_name||'-')+'</b><div class="small">'+(o.product_title||'')+'</div></div><span class="badge">'+o.status+'</span></div>').join('')||'<p class="small">Abhi koi order nahi.</p>');}
+function renderProducts(){
+const q=($('psearch').value||'').toLowerCase(),c=$('pcat').value;
+const list=PRODUCTS.filter(p=>(!c||p.category===c)&&(!q||p.title.toLowerCase().includes(q)||p.sku.toLowerCase().includes(q)));
+$('plist').innerHTML='<p class="small">'+list.length+' products</p>'+list.map(x=>
+'<div class="row"><img src="'+((x.images||[])[0]||'')+'"><div class="grow"><b>'+x.title+'</b>'
++'<div class="small">'+x.category+' • '+x.sku+(x.size?' • '+x.size:'')+'</div>'
++'<div class="small">'+(x.active?'<span class="ok">● Live</span>':'<span class="err">● Hidden</span>')+' • '+(x.images||[]).length+' photos</div></div>'
++'<b>Rs '+(+x.price).toLocaleString()+'</b>'
++'<button class="ghost" onclick="editP(\''+x.sku+'\')">Edit</button>'
++'<button class="ghost" onclick="toggleP(\''+x.sku+'\','+(!x.active)+')">'+(x.active?'Hide':'Show')+'</button>'
++'<button class="red" onclick="delP(\''+x.sku+'\')">Delete</button></div>').join('');}
+function editP(sku){const x=PRODUCTS.find(y=>y.sku===sku);if(!x)return;
+$('f_sku').value=x.sku;$('f_title').value=x.title;$('f_price').value=x.price;$('f_cat').value=x.category;
+$('f_size').value=x.size||'';$('f_img').value=(x.images||[])[0]||'';$('f_desc').value=x.description||'';
+$('f_active').checked=!!x.active;show('addp');}
+function clearForm(){['f_sku','f_title','f_price','f_cat','f_size','f_img','f_desc'].forEach(i=>$(i).value='');$('f_active').checked=true;$('perr').textContent='';}
+async function saveProduct(){
+const old=PRODUCTS.find(y=>y.sku===$('f_sku').value.trim());
+const imgs=$('f_img').value.trim()?[$('f_img').value.trim(),...((old&&old.images)||[]).slice(1)]:((old&&old.images)||[]);
+const body={sku:$('f_sku').value.trim(),title:$('f_title').value.trim(),price:+$('f_price').value,
+category:$('f_cat').value.trim(),size:$('f_size').value,description:$('f_desc').value,images:imgs,active:$('f_active').checked};
+if(!body.sku||!body.title||!body.price||!body.category){$('perr').innerHTML='<span class="err">SKU, Title, Price, Category lazmi hain.</span>';return}
 const r=await fetch(SB+'/rest/v1/products?on_conflict=sku',{method:'POST',headers:{...H(),'Prefer':'resolution=merge-duplicates'},body:JSON.stringify(body)});
-perr.textContent=r.ok?'Saved!':'Error: '+(await r.text()).slice(0,120);if(r.ok)load();}
-async function delP(sku){if(!confirm('Delete '+sku+'?'))return;await fetch(SB+'/rest/v1/products?sku=eq.'+encodeURIComponent(sku),{method:'DELETE',headers:H()});load();}
-async function setStatus(id,s){await fetch(SB+'/rest/v1/orders?id=eq.'+id,{method:'PATCH',headers:H(),body:JSON.stringify({status:s})});}
+$('perr').innerHTML=r.ok?'<span class="ok">Saved! Website par live hai.</span>':'<span class="err">Error: '+(await r.text()).slice(0,140)+'</span>';
+if(r.ok)load();}
+async function toggleP(sku,act){await fetch(SB+'/rest/v1/products?sku=eq.'+encodeURIComponent(sku),{method:'PATCH',headers:H(),body:JSON.stringify({active:act})});load();}
+async function delP(sku){if(!confirm('Delete '+sku+'? Ye wapas nahi aayega.'))return;
+await fetch(SB+'/rest/v1/products?sku=eq.'+encodeURIComponent(sku),{method:'DELETE',headers:H()});load();}
+function renderOrders(){
+const f=$('ofilter').value;const list=ORDERS.filter(o=>!f||o.status===f);
+$('olist').innerHTML=list.length?list.map(o=>
+'<div class="row"><div class="grow"><b>'+(o.customer_name||'-')+'</b> • '+(o.customer_phone||'')
++'<div class="small">'+(o.product_title||'')+' ('+(o.product_sku||'')+') × '+(o.quantity||1)+' — Rs '+((+o.price||0)*(+o.quantity||1)).toLocaleString()+'</div>'
++'<div class="small">'+(o.city||'')+' '+(o.address||'')+'</div>'
++'<div class="small">'+new Date(o.created_at).toLocaleString()+'</div></div>'
++'<select style="width:auto" onchange="setStatus('+o.id+',this.value)">'
++['new','confirmed','shipped','delivered','cancelled'].map(s=>'<option '+(o.status===s?'selected':'')+'>'+s+'</option>').join('')
++'</select></div>').join(''):'<p class="small">Is status mein koi order nahi.</p>';}
+async function setStatus(id,s){await fetch(SB+'/rest/v1/orders?id=eq.'+id,{method:'PATCH',headers:H(),body:JSON.stringify({status:s})});load();}
 async function loadAnalytics(){try{
-const today=new Date();today.setHours(0,0,0,0);const t=today.toISOString();
-const [v,vt,c,ct]=await Promise.all([
-fetch(SB+'/rest/v1/page_views?select=id&created_at=gte.'+t,{headers:H()}).then(r=>r.json()),
-fetch(SB+'/rest/v1/page_views?select=id',{headers:H()}).then(r=>r.json()),
-fetch(SB+'/rest/v1/clicks?select=label&created_at=gte.'+t,{headers:H()}).then(r=>r.json()),
-fetch(SB+'/rest/v1/clicks?select=label',{headers:H()}).then(r=>r.json())]);
-const count=a=>{const m={};(a||[]).forEach(x=>m[x.label]=(m[x.label]||0)+1);return Object.entries(m).sort((x,y)=>y[1]-x[1]).slice(0,5)};
-alist.innerHTML='<p>Aaj ke visitors: <b>'+(v.length||0)+'</b> &nbsp; Kul visitors: <b>'+(vt.length||0)+'</b></p><p>Aaj ke clicks: <b>'+(c.length||0)+'</b> &nbsp; Kul clicks: <b>'+(ct.length||0)+'</b></p><h4>Sab se zyada click honay walay</h4>'+(count(ct).map(x=>'<div class="row"><div class="grow">'+x[0]+'</div><b>'+x[1]+'</b></div>').join('')||'<p>Abhi data nahi.</p>')+'<h4>Website Health</h4><p class="small">Database: connected • Products live: '+(window._p?window._p.filter(x=>x.active).length:'-')+'</p>';
-}catch(e){alist.textContent='Analytics load nahi hua.'}}
-const _load=load;load=async function(){await _load();loadAnalytics();};
+const [views,clicks]=await Promise.all([
+fetch(SB+'/rest/v1/page_views?select=path,referrer,device,created_at&order=created_at.desc&limit=5000',{headers:H()}).then(r=>r.json()),
+fetch(SB+'/rest/v1/clicks?select=label,path,created_at&order=created_at.desc&limit=5000',{headers:H()}).then(r=>r.json())]);
+const V=Array.isArray(views)?views:[],C=Array.isArray(clicks)?clicks:[];
+const today=new Date();today.setHours(0,0,0,0);
+const vToday=V.filter(v=>new Date(v.created_at)>=today).length;
+const cToday=C.filter(c=>new Date(c.created_at)>=today).length;
+const days=[];for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);
+days.push({label:d.toLocaleDateString('en-GB',{weekday:'short'}),n:V.filter(v=>{const t=new Date(v.created_at);return t>=d&&t<new Date(d.getTime()+864e5)}).length});}
+const maxD=Math.max(1,...days.map(d=>d.n));
+const top=(arr,key)=>{const m={};arr.forEach(x=>{const k=x[key]||'-';m[k]=(m[k]||0)+1});
+return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8)};
+const mob=V.filter(v=>v.device==='mobile').length;
+$('alist').innerHTML='<div class="stats">'+stat(vToday,'Aaj ke Visitors')+stat(V.length,'Kul Visitors')
++stat(cToday,'Aaj ke Clicks')+stat(C.length,'Kul Clicks')+'</div>'
++'<h4>Last 7 Days Visitors</h4>'+days.map(d=>'<div class="row"><div style="width:50px">'+d.label+'</div><div class="grow bar"><i style="width:'+Math.round(d.n/maxD*100)+'%"></i></div><b>'+d.n+'</b></div>').join('')
++'<h4>Sab Se Zyada Click Honay Walay Products / Links</h4>'+(top(C,'label').map(([k,n])=>'<div class="row"><div class="grow">'+k+'</div><span class="badge">'+n+' clicks</span></div>').join('')||'<p class="small">Abhi clicks ka data nahi.</p>')
++'<h4>Visitors Kahan Se Aaye</h4>'+(top(V,'referrer').map(([k,n])=>'<div class="row"><div class="grow">'+(k||'Direct')+'</div><span class="badge">'+n+'</span></div>').join('')||'<p class="small">Abhi data nahi.</p>')
++'<h4>Device</h4><div class="row"><div class="grow">Mobile</div><span class="badge">'+mob+'</span></div>'
++'<div class="row"><div class="grow">Desktop</div><span class="badge">'+(V.length-mob)+'</span></div>';
+}catch(e){$('alist').textContent='Analytics load nahi hua.'}}
+async function loadHealth(){
+const t0=performance.now();let dbOk=false,dbMs=0;
+try{const r=await fetch(SB+'/rest/v1/products?select=sku&limit=1',{headers:H()});dbOk=r.ok;dbMs=Math.round(performance.now()-t0);}catch(e){}
+const noImg=PRODUCTS.filter(p=>!(p.images||[]).length).length;
+const noDesc=PRODUCTS.filter(p=>!p.description).length;
+$('hlist').innerHTML='<div class="stats">'
++stat(dbOk?'OK':'Down','Database')+stat(dbMs+' ms','Database Speed')
++stat(PRODUCTS.filter(p=>p.active).length,'Live Products')+stat(ORDERS.filter(o=>o.status==='new').length,'Naye Orders')
++'</div><h4>Checks</h4>'
++'<div class="row"><div class="grow">Website</div><span class="badge">zynubdeals.dpdns.org</span></div>'
++'<div class="row"><div class="grow">Bina photo walay products</div><span class="badge">'+noImg+'</span></div>'
++'<div class="row"><div class="grow">Bina description walay products</div><span class="badge">'+noDesc+'</span></div>'
++'<div class="row"><div class="grow">Hidden products</div><span class="badge">'+PRODUCTS.filter(p=>!p.active).length+'</span></div>'
++'<p class="small">Note: website abhi bhari hai (photos andar hain), is liye phone par der se khulti hai. Halka karne se speed behtar ho jayegi.</p>';}
 if(token)enter();
 </script></body></html>
