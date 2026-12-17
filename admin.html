@@ -13,7 +13,7 @@ button.ghost{background:#eee;color:#333}.row{display:flex;gap:10px;align-items:c
 <input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password">
 <button onclick="login()">Log in</button><p id="lerr" class="err"></p></div>
 <div id="panel" class="hidden">
-<div class="tabs"><button onclick="show('dash')">Dashboard</button><button onclick="show('prods')">Products</button><button onclick="show('orders')">Orders</button><button class="ghost" onclick="logout()">Logout</button></div>
+<div class="tabs"><button onclick="show('dash')">Dashboard</button><button onclick="show('prods')">Products</button><button onclick="show('orders')">Orders</button><button onclick="show('analytics')">Analytics</button><button class="ghost" onclick="logout()">Logout</button></div>
 <div id="dash" class="card"></div>
 <div id="prods" class="card hidden"><h3>Products</h3><div id="plist"></div>
 <h3>Add / Edit Product</h3>
@@ -22,6 +22,7 @@ button.ghost{background:#eee;color:#333}.row{display:flex;gap:10px;align-items:c
 <input id="f_size" placeholder="Size"><input id="f_img" placeholder="Image URL">
 <textarea id="f_desc" placeholder="Description"></textarea>
 <button onclick="saveProduct()">Save Product</button> <span id="perr" class="err"></span></div>
+<div id="analytics" class="card hidden"><h3>Analytics</h3><div id="alist">Loading...</div></div>
 <div id="orders" class="card hidden"><h3>Orders</h3><div id="olist"></div></div>
 </div></div>
 <script>
@@ -32,7 +33,7 @@ async function login(){const r=await fetch(SB+'/auth/v1/token?grant_type=passwor
 const d=await r.json();if(!r.ok){lerr.textContent=d.error_description||d.msg||'Login failed';return}
 token=d.access_token;sessionStorage.setItem('zd_token',token);enter();}
 function logout(){token='';sessionStorage.removeItem('zd_token');location.reload();}
-function show(id){['dash','prods','orders'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
+function show(id){['dash','prods','orders','analytics'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
 async function enter(){document.getElementById('login').classList.add('hidden');document.getElementById('panel').classList.remove('hidden');load();}
 async function load(){const [p,o]=await Promise.all([
 fetch(SB+'/rest/v1/products?select=*&order=sort_order',{headers:H()}).then(r=>r.json()),
@@ -47,5 +48,16 @@ const r=await fetch(SB+'/rest/v1/products?on_conflict=sku',{method:'POST',header
 perr.textContent=r.ok?'Saved!':'Error: '+(await r.text()).slice(0,120);if(r.ok)load();}
 async function delP(sku){if(!confirm('Delete '+sku+'?'))return;await fetch(SB+'/rest/v1/products?sku=eq.'+encodeURIComponent(sku),{method:'DELETE',headers:H()});load();}
 async function setStatus(id,s){await fetch(SB+'/rest/v1/orders?id=eq.'+id,{method:'PATCH',headers:H(),body:JSON.stringify({status:s})});}
+async function loadAnalytics(){try{
+const today=new Date();today.setHours(0,0,0,0);const t=today.toISOString();
+const [v,vt,c,ct]=await Promise.all([
+fetch(SB+'/rest/v1/page_views?select=id&created_at=gte.'+t,{headers:H()}).then(r=>r.json()),
+fetch(SB+'/rest/v1/page_views?select=id',{headers:H()}).then(r=>r.json()),
+fetch(SB+'/rest/v1/clicks?select=label&created_at=gte.'+t,{headers:H()}).then(r=>r.json()),
+fetch(SB+'/rest/v1/clicks?select=label',{headers:H()}).then(r=>r.json())]);
+const count=a=>{const m={};(a||[]).forEach(x=>m[x.label]=(m[x.label]||0)+1);return Object.entries(m).sort((x,y)=>y[1]-x[1]).slice(0,5)};
+alist.innerHTML='<p>Aaj ke visitors: <b>'+(v.length||0)+'</b> &nbsp; Kul visitors: <b>'+(vt.length||0)+'</b></p><p>Aaj ke clicks: <b>'+(c.length||0)+'</b> &nbsp; Kul clicks: <b>'+(ct.length||0)+'</b></p><h4>Sab se zyada click honay walay</h4>'+(count(ct).map(x=>'<div class="row"><div class="grow">'+x[0]+'</div><b>'+x[1]+'</b></div>').join('')||'<p>Abhi data nahi.</p>')+'<h4>Website Health</h4><p class="small">Database: connected • Products live: '+(window._p?window._p.filter(x=>x.active).length:'-')+'</p>';
+}catch(e){alist.textContent='Analytics load nahi hua.'}}
+const _load=load;load=async function(){await _load();loadAnalytics();};
 if(token)enter();
 </script></body></html>
