@@ -37,6 +37,11 @@ label{font-size:13px;color:#666}
 <button data-t="orders" onclick="show('orders')">🧾 Orders</button>
 <button data-t="analytics" onclick="show('analytics')">📊 Analytics</button>
 <button data-t="health" onclick="show('health')">❤️ Website Health</button>
+<button data-t="marketing" onclick="show('marketing')">🎯 Marketing</button>
+<button data-t="finance" onclick="show('finance')">💰 Finance</button>
+<button data-t="chat" onclick="show('chat')">💬 Customer Chat</button>
+<button data-t="settings" onclick="show('settings')">⚙️ Shop Settings</button>
+<button data-t="help" onclick="show('help')">❓ Help Center</button>
 <button class="ghost" onclick="logout()">🚪 Logout</button></div>
 
 <div id="main"><div id="dash" class="card"><h3>Dashboard</h3><div id="dashbody">Loading...</div></div>
@@ -63,7 +68,31 @@ label{font-size:13px;color:#666}
 <div id="olist"></div></div>
 
 <div id="analytics" class="card hidden"><h3>Analytics</h3><div id="alist">Loading...</div></div>
-<div id="health" class="card hidden"><h3>Website Health</h3><div id="hlist">Loading...</div></div></div>
+<div id="health" class="card hidden"><h3>Website Health</h3><div id="hlist">Loading...</div></div>
+<div id="marketing" class="card hidden"><h3>Marketing</h3>
+<div class="row"><div class="grow"><b>Store Voucher</b><div class="small">Rs 50 off on orders over Rs 500 (Daraz shop voucher)</div></div><span class="badge">Active</span></div>
+<div class="row"><div class="grow"><b>Share Store Link</b><div class="small">zynubdeals.dpdns.org — WhatsApp Status — share on WhatsApp Status and Facebook page</div></div><button class="ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText('https://zynubdeals.dpdns.org');this.textContent='Copied'">Copy Link</button></div>
+<div class="row"><div class="grow"><b>Facebook Page</b><div class="small">facebook.com/zynubdeals</div></div><span class="badge">Connected</span></div>
+<div class="row"><div class="grow"><b>Campaign Events</b><div class="small">Website sale campaigns will appear here</div></div></div></div>
+<div id="finance" class="card hidden"><h3>Finance</h3><div id="finbody">Loading...</div></div>
+<div id="chat" class="card hidden"><h3>Customer Chat</h3>
+<div class="row"><div class="grow"><b>WhatsApp Orders</b><div class="small">Customers order on WhatsApp from the website: +92 311 0485746</div></div><span class="badge">Active</span></div>
+<div class="row"><div class="grow"><b>Daraz Chat</b><div class="small">13 quick replies saved in Daraz Seller Center</div></div><span class="badge">Ready</span></div>
+<p class="small">New orders appear in the Orders tab.</p></div>
+<div id="settings" class="card hidden"><h3>Shop Settings</h3>
+<div class="row"><div class="grow"><b>Shop Name</b></div><span>Zynub Deals</span></div>
+<div class="row"><div class="grow"><b>Website</b></div><span>zynubdeals.dpdns.org</span></div>
+<div class="row"><div class="grow"><b>WhatsApp</b></div><span>+92 311 0485746</span></div>
+<div class="row"><div class="grow"><b>JazzCash / Easypaisa</b></div><span>03076785960</span></div>
+<div class="row"><div class="grow"><b>COD Policy</b></div><span>10% advance, rest on delivery</span></div>
+<div class="row"><div class="grow"><b>Location</b></div><span>Pakistan</span></div>
+<p class="small">To change settings, tell Khubaib and he will update the website.</p></div>
+<div id="help" class="card hidden"><h3>Help Center</h3>
+<div class="row"><div class="grow"><b>Adding a product</b><div class="small">In Add Product, fill SKU, title, price and category, then Save — it goes live instantly.</div></div></div>
+<div class="row"><div class="grow"><b>Confirming an order</b><div class="small">In Orders, move status from new to confirmed, shipped, delivered.</div></div></div>
+<div class="row"><div class="grow"><b>Viewing visitors</b><div class="small">The Analytics tab shows visitor and click details.</div></div></div>
+<div class="row"><div class="grow"><b>Need help?</b><div class="small">Message Khubaib in chat.</div></div></div></div>
+</div>
 </div></div>
 <script>
 const SB='https://eqrtlunxzzjfowulmuoa.supabase.co',KEY='sb_publishable_ez1cEqw9YePF6Ev5qDF93A_vWFL-suY';
@@ -74,7 +103,7 @@ async function login(){const r=await fetch(SB+'/auth/v1/token?grant_type=passwor
 const d=await r.json();if(!r.ok){$('lerr').textContent=d.error_description||d.msg||'Login failed';return}
 token=d.access_token;sessionStorage.setItem('zd_token',token);enter();}
 function logout(){token='';sessionStorage.removeItem('zd_token');location.reload();}
-function show(id){['dash','prods','addp','orders','analytics','health'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
+function show(id){['dash','prods','addp','orders','analytics','health','marketing','finance','chat','settings','help'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
 document.querySelectorAll('#tabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===id));}
 async function enter(){$('login').classList.add('hidden');$('panel').classList.remove('hidden');await load();}
 async function load(){
@@ -85,7 +114,16 @@ PRODUCTS=Array.isArray(p)?p:[];ORDERS=Array.isArray(o)?o:[];
 const cats=[...new Set(PRODUCTS.map(x=>x.category))];
 $('pcat').innerHTML='<option value="">All Categories</option>'+cats.map(c=>'<option>'+c+'</option>').join('');
 $('catlist').innerHTML=cats.map(c=>'<option value="'+c+'">').join('');
-renderDash();renderProducts();renderOrders();loadAnalytics();loadHealth();}
+renderDash();renderProducts();renderOrders();loadAnalytics();loadHealth();renderFinance();}
+function renderFinance(){
+const done=ORDERS.filter(o=>o.status==='delivered');
+const pend=ORDERS.filter(o=>['new','confirmed','shipped'].includes(o.status));
+const sum=a=>a.reduce((s,o)=>s+(+o.price||0)*(+o.quantity||1),0);
+$('finbody').innerHTML='<div class="stats">'+stat('Rs '+sum(done).toLocaleString(),'Delivered Sales')
++stat('Rs '+sum(pend).toLocaleString(),'Pending Sales')+stat(done.length,'Delivered Orders')
++stat(ORDERS.filter(o=>o.status==='cancelled').length,'Cancelled Orders')+'</div>'
++'<h4>Payment Methods</h4><div class="row"><div class="grow">Cash on Delivery (10% advance)</div><span class="badge">Active</span></div>'
++'<div class="row"><div class="grow">JazzCash / Easypaisa — 03076785960</div><span class="badge">Active</span></div>';}
 function stat(n,l){return '<div class="stat"><b>'+n+'</b>'+l+'</div>'}
 function renderDash(){
 const rev=ORDERS.filter(o=>o.status!=='cancelled').reduce((s,o)=>s+(+o.price||0)*(+o.quantity||1),0);
