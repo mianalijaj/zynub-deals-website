@@ -155,7 +155,7 @@ const mob=V.filter(v=>v.device==='mobile').length;
 $('alist').innerHTML='<div class="stats">'+stat(vToday,'Aaj ke Visitors')+stat(V.length,'Kul Visitors')
 +stat(cToday,'Aaj ke Clicks')+stat(C.length,'Kul Clicks')+'</div>'
 +'<h4>Last 7 Days Visitors</h4>'+days.map(d=>'<div class="row"><div style="width:50px">'+d.label+'</div><div class="grow bar"><i style="width:'+Math.round(d.n/maxD*100)+'%"></i></div><b>'+d.n+'</b></div>').join('')
-+'<h4>Sab Se Zyada Click Honay Walay Products / Links</h4>'+(top(C,'label').map(([k,n])=>'<div class="row"><div class="grow">'+k+'</div><span class="badge">'+n+' clicks</span></div>').join('')||'<p class="small">Abhi clicks ka data nahi.</p>')
++'<h4>Sab Se Zyada Click Honay Walay Products / Links</h4><p class="small">Product par click karo, detail khul jayegi.</p><div id="pdetail"></div>'+(top(C,'label').map(([k,n])=>'<div class="row" style="cursor:pointer" onclick="showClickedProduct(this.dataset.k)" data-k="'+k.replace(/"/g,'&quot;')+'"><div class="grow">'+k+'</div><span class="badge">'+n+' clicks</span></div>').join('')||'<p class="small">Abhi clicks ka data nahi.</p>')
 +'<h4>Visitors Kahan Se Aaye</h4>'+(top(V,'referrer').map(([k,n])=>'<div class="row"><div class="grow">'+(k||'Direct')+'</div><span class="badge">'+n+'</span></div>').join('')||'<p class="small">Abhi data nahi.</p>')
 +'<h4>Device</h4><div class="row"><div class="grow">Mobile</div><span class="badge">'+mob+'</span></div>'
 +'<div class="row"><div class="grow">Desktop</div><span class="badge">'+(V.length-mob)+'</span></div>';
@@ -174,5 +174,12 @@ $('hlist').innerHTML='<div class="stats">'
 +'<div class="row"><div class="grow">Bina description walay products</div><span class="badge">'+noDesc+'</span></div>'
 +'<div class="row"><div class="grow">Hidden products</div><span class="badge">'+PRODUCTS.filter(p=>!p.active).length+'</span></div>'
 +'<p class="small">Note: website abhi bhari hai (photos andar hain), is liye phone par der se khulti hai. Halka karne se speed behtar ho jayegi.</p>';}
+function showClickedProduct(label){
+const clean=label.replace(/^(Order now|Share|Ask on WhatsApp):\s*/,'').trim().toLowerCase();
+const x=PRODUCTS.find(p=>p.title.toLowerCase()===clean)||PRODUCTS.find(p=>clean.includes(p.title.toLowerCase())||p.title.toLowerCase().includes(clean));
+const el=$('pdetail');if(!el)return;
+if(!x){el.innerHTML='<div class="card" style="background:#fff0f6"><b>'+label+'</b><p class="small">Ye product/link catalog mein nahi mila (shayad button ya purana product hai).</p></div>';return}
+el.innerHTML='<div class="card" style="background:#fff0f6"><div class="row"><img src="'+((x.images||[])[0]||'')+'" style="width:90px;height:90px"><div class="grow"><b>'+x.title+'</b><div class="small">'+x.category+' • '+x.sku+(x.size?' • '+x.size:'')+'</div><b>Rs '+(+x.price).toLocaleString()+'</b> <span class="badge">'+(x.active?'Live':'Hidden')+'</span></div></div><p class="small">'+(x.description||'')+'</p><div>'+(x.images||[]).map(i=>'<img src="'+i+'" style="width:70px;height:70px;object-fit:cover;border-radius:8px;margin:3px">').join('')+'</div><button class="ghost" onclick="editP(\''+x.sku+'\')">Edit Product</button></div>';
+el.scrollIntoView({behavior:'smooth'});}
 if(token)enter();
 </script></body></html>
