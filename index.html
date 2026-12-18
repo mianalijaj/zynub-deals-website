@@ -3738,7 +3738,15 @@
   var grid = document.getElementById("prodGrid");
   function renderProductCards(){
     grid.innerHTML = "";
-    PRODUCTS.forEach(function(p, idx){
+    /* Shuffle display order on every page open (indices stay fixed so
+       share links #product-N / p/N.html keep pointing at the same product) */
+    var order = PRODUCTS.map(function(_, i){ return i; });
+    for (var s = order.length - 1; s > 0; s--) {
+      var j = Math.floor(Math.random() * (s + 1));
+      var t = order[s]; order[s] = order[j]; order[j] = t;
+    }
+    order.forEach(function(idx){
+      var p = PRODUCTS[idx];
       var card = document.createElement("article");
       card.className = "prod";
       card.dataset.cat = p.cat;
