@@ -3352,12 +3352,27 @@
       }).catch(function(){});
     } catch (err) {}
   }
-  trackPost("page_views", {
-    path: location.pathname + location.hash,
-    referrer: document.referrer || null,
-    device: (/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-      window.innerWidth < 768) ? "mobile" : "desktop"
-  });
+  (function(){
+    var base = {
+      path: location.pathname + location.hash,
+      referrer: document.referrer || null,
+      device: (/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        window.innerWidth < 768) ? "mobile" : "desktop"
+    };
+    function post(payload, retry){
+      fetch(SUPABASE_URL + "/rest/v1/page_views", {
+        method: "POST", keepalive: true,
+        headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify(payload)
+      }).then(function(r){ if (!r.ok && retry) post(base, false); })
+        .catch(function(){ if (retry) post(base, false); });
+    }
+    fetch("https://ipapi.co/json/").then(function(r){ return r.json(); })
+      .then(function(g){
+        var c = g && (g.country_name || g.country);
+        if (c) { base.country = c; post(base, true); } else post(base, false);
+      }).catch(function(){ post(base, false); });
+  })();
   function trackCleanText(s){
     return String(s || "").replace(/\s+/g, " ").trim();
   }

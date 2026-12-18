@@ -206,7 +206,7 @@ $('olist').innerHTML=list.length?list.map(o=>
 async function setStatus(id,s){await fetch(SB+'/rest/v1/orders?id=eq.'+id,{method:'PATCH',headers:H(),body:JSON.stringify({status:s})});load();}
 async function loadAnalytics(){try{
 const [views,clicks]=await Promise.all([
-fetch(SB+'/rest/v1/page_views?select=path,referrer,device,created_at&order=created_at.desc&limit=5000',{headers:H()}).then(r=>r.json()),
+fetch(SB+'/rest/v1/page_views?select=*&order=created_at.desc&limit=5000',{headers:H()}).then(r=>r.json()),
 fetch(SB+'/rest/v1/clicks?select=label,path,created_at&order=created_at.desc&limit=5000',{headers:H()}).then(r=>r.json())]);
 const V=Array.isArray(views)?views:[],C=Array.isArray(clicks)?clicks:[];
 const today=new Date();today.setHours(0,0,0,0);
@@ -220,12 +220,40 @@ return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8)};
 const mob=V.filter(v=>v.device==='mobile').length;
 $('alist').innerHTML='<div class="stats">'+stat(vToday,'Today Visitors')+stat(V.length,'Total Visitors')
 +stat(cToday,'Today Clicks')+stat(C.length,'Total Clicks')+'</div>'
++'<h4>Visitors by Country — World Map</h4><div id="worldmap" style="background:#eef4fb;border-radius:14px;padding:8px;overflow:hidden"><p class="small">Map loading...</p></div><div id="countrylegend"></div>'
 +'<h4>Visitors — Last 7 Days</h4>'+days.map(d=>'<div class="row"><div style="width:50px">'+d.label+'</div><div class="grow bar"><i style="width:'+Math.round(d.n/maxD*100)+'%"></i></div><b>'+d.n+'</b></div>').join('')
 +'<h4>Most Clicked Products / Links</h4><p class="small">Click a product to see its details.</p><div id="pdetail"></div>'+(top(C,'label').map(([k,n])=>'<div class="row" style="cursor:pointer" onclick="showClickedProduct(this.dataset.k)" data-k="'+k.replace(/"/g,'&quot;')+'"><div class="grow">'+k+'</div><span class="badge">'+n+' clicks</span></div>').join('')||'<p class="small">No click data yet.</p>')
 +'<h4>Where Visitors Came From</h4>'+(top(V,'referrer').map(([k,n])=>'<div class="row"><div class="grow">'+(k||'Direct')+'</div><span class="badge">'+n+'</span></div>').join('')||'<p class="small">No data yet.</p>')
 +'<h4>Device</h4><div class="row"><div class="grow">Mobile</div><span class="badge">'+mob+'</span></div>'
 +'<div class="row"><div class="grow">Desktop</div><span class="badge">'+(V.length-mob)+'</span></div>';
+renderWorldMap(V);
 }catch(e){$('alist').textContent='Analytics could not load.'}}
+
+function loadScript(src){return new Promise((res,rej)=>{const t=document.createElement('script');t.src=src;t.onload=res;t.onerror=rej;document.head.appendChild(t);});}
+async function renderWorldMap(V){
+ const counts={};V.forEach(v=>{const c=v.country||'Unknown';counts[c]=(counts[c]||0)+1;});
+ const known=Object.entries(counts).filter(([c])=>c!=='Unknown').sort((a,b)=>b[1]-a[1]);
+ const max=Math.max(1,...known.map(x=>x[1]));
+ const colors=['#ffd9c2','#ffb38a','#ff8a4d','#f85606','#c2410c'];
+ const shade=n=>colors[Math.min(4,Math.floor(n/max*5))];
+ const leg=$('countrylegend');
+ if(leg)leg.innerHTML=(known.map(([c,n])=>'<div class="row"><span style="width:14px;height:14px;border-radius:50%;background:'+shade(n)+';display:inline-block"></span><div class="grow">'+c+'</div><span class="badge">'+n+' visitors</span></div>').join('')||'<p class="small">Country data will appear here for new visitors.</p>')
+  +(counts['Unknown']?'<p class="small">'+counts['Unknown']+' older visit(s) without country data.</p>':'');
+ try{
+  if(!window.d3)await loadScript('https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js');
+  if(!window.topojson)await loadScript('https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js');
+  const world=await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r=>r.json());
+  const countries=topojson.feature(world,world.objects.countries).features;
+  const alias={'United States':'United States of America','USA':'United States of America','UK':'United Kingdom','UAE':'United Arab Emirates','Saudi Arabia':'Saudi Arabia'};
+  const byName={};known.forEach(([c,n])=>byName[alias[c]||c]=n);
+  const w=920,h=460,proj=d3.geoNaturalEarth1().fitSize([w,h],{type:'FeatureCollection',features:countries});
+  const path=d3.geoPath(proj);
+  $('worldmap').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:auto;display:block">'+countries.map(f=>{
+    const n=byName[f.properties.name]||0;
+    return '<path d="'+path(f)+'" fill="'+(n?shade(n):'#d7dee9')+'" stroke="#fff" stroke-width="0.6"><title>'+f.properties.name+': '+n+' visitors</title></path>';
+  }).join('')+'</svg>';
+ }catch(e){const el=$('worldmap');if(el)el.innerHTML='<p class="small">Map could not load — country list below.</p>';}
+}
 async function loadHealth(){
 const t0=performance.now();let dbOk=false,dbMs=0;
 try{const r=await fetch(SB+'/rest/v1/products?select=sku&limit=1',{headers:H()});dbOk=r.ok;dbMs=Math.round(performance.now()-t0);}catch(e){}
