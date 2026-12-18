@@ -2931,7 +2931,7 @@
     <div class="foot-contact-block">
       <h3 class="foot-contact-title">Contact</h3>
       <span class="foot-contact">+92 311 0485746</span>
-      <div><a class="foot-admin" href="#" id="returnPolicyLink">Return Policy</a> · <a class="foot-admin" href="#admin">Admin</a></div>
+      <div><a class="foot-admin" href="#" id="returnPolicyLink">Return Policy</a> · <a class="foot-admin" href="admin.html">Admin</a></div>
     </div>
   </div>
 </footer>
@@ -4979,7 +4979,8 @@
 
   /* #admin route */
   function admRoute(){
-    var open = location.hash === "#admin";
+    if (location.hash === "#admin") { location.replace("admin.html"); return; }
+    var open = false;
     adminApp.hidden = !open;
     document.body.classList.toggle("adm-open", open);
     if (open) {
