@@ -1629,8 +1629,8 @@
   @media(min-width:560px){ .prod-grid{grid-template-columns:repeat(2,1fr)} }
   @media(min-width:980px){ .prod-grid{grid-template-columns:repeat(4,1fr)} }
   .prod{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 28px rgba(173,20,87,.06)}
-  .prod .ph{position:relative;background:var(--surface-2)}
-  .prod .ph img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:top center}
+  .prod .ph{position:relative;background:#fff}
+  .prod .ph img{width:100%;aspect-ratio:1/1;object-fit:contain;object-position:center;background:#fff;display:block}
   .prod .cat{position:absolute;top:12px;left:12px;background:rgba(90,10,45,.78);color:#fff;font-size:.74rem;font-weight:700;padding:5px 11px;border-radius:999px}
   .prod .body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
   .prod h3{font-size:1.04rem;line-height:1.3}
@@ -2198,8 +2198,8 @@
   .prod-sheet{max-width:920px;padding:0;overflow-x:hidden}
   .prod-sheet .sheet-grab{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:5;margin:0;background:rgba(255,255,255,.85)}
   .prod-detail{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
-  .prod-detail-media{position:relative;background:var(--surface-2);min-width:0}
-  .prod-detail-media img{width:100%;height:100%;aspect-ratio:4/3.1;object-fit:cover;object-position:top center}
+  .prod-detail-media{position:relative;background:#fff;min-width:0;display:flex;align-items:center;justify-content:center}
+  .prod-detail-media>img{width:100%;height:auto;max-height:78vh;aspect-ratio:1/1;object-fit:contain;object-position:center;background:#fff;display:block}
   .prod-detail-cat{position:absolute;top:14px;left:14px;background:rgba(90,10,45,.82);color:#fff;
     font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
   .prod-detail-thumbs{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;flex-wrap:wrap;gap:8px}
@@ -3293,6 +3293,20 @@
     {"name": "Yara Alcohol-Free Attar 8ml Yellow Unisex Ramadan", "cat": "Perfumes & Attar", "size": "8ml", "price": 1642, "img": "https://www.markaz.app/api/export/image/700-233-708651-product-1.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708651-product-1.webp", "imgs": ["https://www.markaz.app/api/export/image/700-233-708651-product-1.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708651-product-1.webp", "https://www.markaz.app/api/export/image/700-233-708651-product-2.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708651-product-2.webp", "https://www.markaz.app/api/export/image/700-233-708651-product-3.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708651-product-3.webp", "https://www.markaz.app/api/export/image/700-233-708651-product-4.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708651-product-4.webp", "https://www.markaz.app/api/export/image/700-233-708651-product-5.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708651-product-5.webp", "https://www.markaz.app/api/export/image/700-233-708651-product-6.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708651-product-6.webp", "https://www.markaz.app/api/export/image/700-233-708651-product-7.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708651-product-7.webp", "https://www.markaz.app/api/export/image/700-233-708651-product-8.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708651-product-8.webp", "https://www.markaz.app/api/export/image/700-233-708651-product-9.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708651-product-9.webp"], "sku": "MKZ-708651-708651001", "desc": "Yara alcohol-free attar 8ml (yellow) — refreshing scent for Ramadan and everyday use. Unisex."},
     {"name": "Yara Alcohol-Free Attar Pink 8ml Unisex Ramadan", "cat": "Perfumes & Attar", "size": "8ml", "price": 1642, "img": "https://www.markaz.app/api/export/image/700-233-708650-product-1.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708650-product-1.webp", "imgs": ["https://www.markaz.app/api/export/image/700-233-708650-product-1.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708650-product-1.webp", "https://www.markaz.app/api/export/image/700-233-708650-product-2.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708650-product-2.webp", "https://www.markaz.app/api/export/image/700-233-708650-product-3.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708650-product-3.webp", "https://www.markaz.app/api/export/image/700-233-708650-product-4.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708650-product-4.webp", "https://www.markaz.app/api/export/image/700-233-708650-product-5.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708650-product-5.webp", "https://www.markaz.app/api/export/image/700-233-708650-product-6.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708650-product-6.webp", "https://www.markaz.app/api/export/image/700-233-708650-product-7.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708650-product-7.webp", "https://www.markaz.app/api/export/image/700-233-708650-product-8.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708650-product-8.webp", "https://www.markaz.app/api/export/image/700-233-708650-product-9.webp?src=https%3A%2F%2Fstatic.markaz.app%2Fpakistan%2Fproducts%2F700-233-708650-product-9.webp"], "sku": "MKZ-708650-708650001", "desc": "Yara alcohol-free attar 8ml (pink) — soft, refreshing scent for everyday use. Unisex."}
   ];
+
+/* Product photos hosted on our own site (fast, never broken) */
+  var HOSTED_IMGS = {"MKZ792561792561001": 3, "MKZ786862786862001": 3, "MKZ669356669356001": 3, "MKZ792443792443001": 3, "MKZ739341739341001": 3, "MKZ712501712501001": 3, "MKZ456433456433001": 3, "MKZ787757787757001": 1, "MKZ788553788553001": 2, "MKZ790396790396001": 3, "MKZ790335790335001": 3, "MKZ792383792383001": 3, "MKZ792384792384001": 2, "MKZ597742597742001": 3, "MKZ642586642586001": 3, "MKZ598695598695001": 3, "MKZ652149652149001": 3, "MKZ689154689154001": 3, "MKZ791154791154001": 3, "MKZ668867668867001": 3, "MKZ743870743870001": 3, "MKZ792100792100001": 3, "MKZ419620419620001": 3, "MKZ765854765854001": 3, "MKZ382205382205001": 3, "MKZ662538662538001": 3, "MKZ781629781629001": 3, "MKZ790901790901001": 1, "MKZ765517765517001": 1, "MKZ765395765395001": 2, "MKZ791538791538001": 3, "MKZ782933782933001": 2, "MKZ766610766610001": 2, "MKZ701160701160001": 3, "MKZ283608283608001": 3, "MKZ526273526273001": 2, "MKZ782865782865001": 2, "MKZ690552690552001": 3, "MKZ380870380870001": 3, "MKZ718007718007001": 3, "MKZ760691760691001": 3, "MKZ743501743501001": 3, "MKZ787748787748001": 2, "MKZ708651708651001": 3, "MKZ708650708650001": 3, "MKZ781034781034001": 3, "MKZ783622783622001": 3, "MKZ786236786236001": 2, "MKZ791892791892001": 3, "MKZ792476792476001": 3, "MKZ733310733310001": 3, "MKZ651370651370001": 3, "MKZ696466696466001": 3, "MKZ788291788291001": 3, "MKZ669070669070001": 3, "MKZ528839528839001": 3, "MKZ693346693346001": 5, "MKZ287786287786001": 5, "MKZ391575391575001": 2, "MKZ365988365988001": 3, "MKZ607706607706001": 2, "MKZ574691574691001": 3, "MKZ639628639628001": 4, "MKZ539879539879001": 3, "MKZ688573688573001": 3, "MKZ610883610883001": 3, "MKZ499282499282001": 6, "MKZ519890519890001": 2, "MKZ330303330303001": 3, "MKZ330301330301001": 2, "MKZ330290330290001": 2, "MKZ330295330295001": 2, "MKZ619021619021001": 2, "MKZ616760616760001": 2};
+  function localizeImgs(p){
+    var key = String(p.sku||"").replace(/-/g,"");
+    var n = HOSTED_IMGS[key];
+    if (n) {
+      p.imgs = [];
+      for (var i=1;i<=n;i++) p.imgs.push("img/"+key+"-"+i+".jpg");
+      p.img = p.imgs[0];
+    }
+    return p;
+  }
+  PRODUCTS.forEach(localizeImgs);
 
   /* Supabase — products/orders database + admin login (#admin).
      The publishable key is meant to ship in the page; the database's
@@ -4411,6 +4425,8 @@
     }
   });
 
+
+
   /* ---------- Supabase: live products from the database ---------- */
   function cleanDbSize(size){
     if (!size) return null;
@@ -4460,7 +4476,7 @@
       return res.json();
     }).then(function(rows){
       if (!Array.isArray(rows) || !rows.length) return; /* keep embedded fallback */
-      PRODUCTS = rows.map(mapDbProduct);
+      PRODUCTS = rows.map(mapDbProduct).map(localizeImgs);
       rebuildCatalog();
       openProductFromHash(false);
     }).catch(function(){ /* database unreachable — embedded products stay */ });
