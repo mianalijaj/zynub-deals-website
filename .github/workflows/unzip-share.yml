@@ -1,0 +1,27 @@
+name: unzip-share
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh release download sharepack --pattern '*.zip' --dir /tmp/dl
+          ls -lh /tmp/dl
+          mkdir -p /tmp/x
+          unzip -o /tmp/dl/*.zip -d /tmp/x
+          echo "zip contents:"
+          find /tmp/x -type f | sort
+          echo "files in zip:"
+          find /tmp/x -type f | wc -l
+          if [ -d /tmp/x/p ]; then mkdir -p p; cp -r /tmp/x/p/. p/; else mkdir -p p; find /tmp/x -type f -name '*.html' -exec cp -f {} p/ \;; fi
+          echo "p total:"
+          ls p | wc -l; ls p | head
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add p
+          echo "changed files:"
+          git diff --cached --name-only | wc -l
+          git diff --cached --name-only | head -n 20
+          git commit -m "Add per-product share pages p/1-124" && git push
+        env: {GH_TOKEN: "${{ github.token }}"}
