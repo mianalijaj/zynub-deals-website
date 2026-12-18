@@ -4136,7 +4136,7 @@
   function openShareMenu(idx, trigger){
     var p = PRODUCTS[idx];
     if (!p) return;
-    var url = SITE_URL + "#product-" + (idx + 1);
+    var url = SITE_URL + "p/" + (idx + 1) + ".html";
     var text = p.name + (p.size ? " (" + p.size + ")" : "") +
       (p.price == null ? "" : " — " + rs(p.price)) +
       " at Zynub Deals. Order on WhatsApp, Cash on Delivery available in Pakistan:";
