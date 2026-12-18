@@ -268,13 +268,40 @@ $('hlist').innerHTML='<div class="stats">'
 +'<div class="row"><div class="grow">Products without description</div><span class="badge">'+noDesc+'</span></div>'
 +'<div class="row"><div class="grow">Hidden products</div><span class="badge">'+PRODUCTS.filter(p=>!p.active).length+'</span></div>'
 +'<p class="small">Note: the lite website loads fast on phones.</p>';}
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function prodImgs(x){
+ const clean=String(x.sku||'').replace(/-/g,'');
+ const orig=(x.images||[]).filter(Boolean);
+ const n=Math.max(orig.length,1),out=[];
+ for(let i=1;i<=n;i++)out.push({src:'img/'+clean+'-'+i+'.jpg',fb:orig[i-1]||orig[0]||''});
+ return out;
+}
 function showClickedProduct(label){
 const clean=label.replace(/^(Order now|Share|Ask on WhatsApp):\s*/,'').trim().toLowerCase();
-const x=PRODUCTS.find(p=>p.title.toLowerCase()===clean)||PRODUCTS.find(p=>clean.includes(p.title.toLowerCase())||p.title.toLowerCase().includes(clean));
+const x=PRODUCTS.find(p=>p.title.toLowerCase()===clean)
+ ||PRODUCTS.find(p=>clean.includes(p.title.toLowerCase())||p.title.toLowerCase().includes(clean));
 const el=$('pdetail');if(!el)return;
-if(!x){el.innerHTML='<div class="card" style="background:#fff7f2"><b>'+label+'</b><p class="small">This product/link was not found in the catalog (it may be a button or an old product).</p></div>';return}
-el.innerHTML='<div class="card" style="background:#fff7f2"><div class="row"><img src="'+((x.images||[])[0]||'')+'" style="width:90px;height:90px"><div class="grow"><b>'+x.title+'</b><div class="small">'+x.category+' • '+x.sku+(x.size?' • '+x.size:'')+'</div><b>Rs '+(+x.price).toLocaleString()+'</b> <span class="badge">'+(x.active?'Live':'Hidden')+'</span></div></div><p class="small">'+(x.description||'')+'</p><div>'+(x.images||[]).map(i=>'<img src="'+i+'" style="width:70px;height:70px;object-fit:cover;border-radius:8px;margin:3px">').join('')+'</div><button class="ghost" onclick="editP(\''+x.sku+'\')">Edit Product</button></div>';
-el.scrollIntoView({behavior:'smooth'});}
+if(!x){el.innerHTML='<div class="card" style="background:#fff7f2"><b>'+esc(label)+'</b><p class="small">This is a button/link click, not a product in the catalog.</p></div>';el.scrollIntoView({behavior:'smooth'});return}
+const imgs=prodImgs(x);
+const ords=ORDERS.filter(o=>(o.product_title||'').toLowerCase()===x.title.toLowerCase()||o.sku===x.sku);
+el.innerHTML='<div class="card" style="background:#fff;border:2px solid #ffd9c2">'
++'<div style="display:flex;gap:18px;flex-wrap:wrap">'
++'<div style="flex:1 1 260px;max-width:380px"><img id="pdmain" src="'+imgs[0].src+'" data-fb="'+esc(imgs[0].fb)+'" onerror="this.onerror=null;this.src=this.dataset.fb" style="width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border:1px solid #eef1f7;border-radius:14px">'
++'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">'+imgs.map(im=>'<img src="'+im.src+'" data-fb="'+esc(im.fb)+'" onerror="this.onerror=null;this.src=this.dataset.fb" onclick="var m=document.getElementById(\'pdmain\');m.src=this.src;m.dataset.fb=this.dataset.fb" style="width:62px;height:62px;object-fit:contain;background:#fff;border:1px solid #e2e6f0;border-radius:10px;cursor:pointer">').join('')+'</div></div>'
++'<div style="flex:2 1 300px;min-width:0"><h3 style="margin:0 0 8px">'+esc(x.title)+'</h3>'
++'<div style="font-size:26px;font-weight:800;color:#f85606">Rs '+(+x.price).toLocaleString()+'</div>'
++'<div class="row"><div class="grow">Category</div><b>'+esc(x.category)+'</b></div>'
++'<div class="row"><div class="grow">SKU</div><b>'+esc(x.sku)+'</b></div>'
++(x.size?'<div class="row"><div class="grow">Size</div><b>'+esc(x.size)+'</b></div>':'')
++'<div class="row"><div class="grow">Status</div><span class="badge">'+(x.active?'Live on website':'Hidden')+'</span></div>'
++'<div class="row"><div class="grow">Orders for this product</div><b>'+ords.length+'</b></div>'
++'<p style="color:#555;line-height:1.65">'+esc(x.description||'No description.')+'</p>'
++'<button onclick="editP(\''+esc(x.sku)+'\')">Edit Product</button> '
++'<a href="https://zynubdeals.dpdns.org/#product-'+esc(x.id)+'" target="_blank" rel="noopener"><button class="ghost" type="button">View on Website</button></a> '
++'<button class="ghost" onclick="document.getElementById(\'pdetail\').innerHTML=\'\'">Close</button>'
++'</div></div></div>';
+el.scrollIntoView({behavior:'smooth',block:'start'});}
+
 async function boot(){if(!token)return;try{const r=await fetch(SB+'/auth/v1/user',{headers:H()});if(!r.ok)throw 0;enter();}catch(e){token='';sessionStorage.removeItem('zd_token');}}
 boot();
 </script></body></html>
