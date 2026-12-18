@@ -21,7 +21,7 @@ button.ghost{background:#f1f1f1;color:#333}button.green{background:#1e9e5a}butto
 .stat{background:#fff7f2;border-radius:12px;padding:14px;text-align:center}.stat b{font-size:26px;color:#f85606;display:block}
 .bar{height:14px;background:#ffe3d3;border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:#f85606}
 .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;background:#fff1e8;color:#f85606}
-.hidden{display:none}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+.hidden{display:none!important}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:600px){.grid2{grid-template-columns:1fr}}
 label{font-size:13px;color:#666}
 </style></head><body><div class="wrap">
 <h1>Zynub Deals — Seller Center</h1>
@@ -107,6 +107,7 @@ function show(id){['dash','prods','addp','orders','analytics','health','marketin
 document.querySelectorAll('#tabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===id));}
 async function enter(){$('login').classList.add('hidden');$('panel').classList.remove('hidden');await load();}
 async function load(){
+try{
 const [p,o]=await Promise.all([
 fetch(SB+'/rest/v1/products?select=*&order=sort_order',{headers:H()}).then(r=>r.json()),
 fetch(SB+'/rest/v1/orders?select=*&order=created_at.desc',{headers:H()}).then(r=>r.json())]);
@@ -114,7 +115,7 @@ PRODUCTS=Array.isArray(p)?p:[];ORDERS=Array.isArray(o)?o:[];
 const cats=[...new Set(PRODUCTS.map(x=>x.category))];
 $('pcat').innerHTML='<option value="">All Categories</option>'+cats.map(c=>'<option>'+c+'</option>').join('');
 $('catlist').innerHTML=cats.map(c=>'<option value="'+c+'">').join('');
-renderDash();renderProducts();renderOrders();loadAnalytics();loadHealth();renderFinance();}
+renderDash();renderProducts();renderOrders();loadAnalytics();loadHealth();renderFinance();}catch(e){$('dashbody').innerHTML='<p class="err">Data load nahi hua. Internet check kar ke page refresh karein, ya dobara login karein.</p><button onclick="logout()">Dobara login</button>';}}
 function renderFinance(){
 const done=ORDERS.filter(o=>o.status==='delivered');
 const pend=ORDERS.filter(o=>['new','confirmed','shipped'].includes(o.status));
@@ -199,8 +200,8 @@ const maxD=Math.max(1,...days.map(d=>d.n));
 const top=(arr,key)=>{const m={};arr.forEach(x=>{const k=x[key]||'-';m[k]=(m[k]||0)+1});
 return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8)};
 const mob=V.filter(v=>v.device==='mobile').length;
-$('alist').innerHTML='<div class="stats">'+stat(vToday,'Today's Visitors')+stat(V.length,'Total Visitors')
-+stat(cToday,'Today's Clicks')+stat(C.length,'Total Clicks')+'</div>'
+$('alist').innerHTML='<div class="stats">'+stat(vToday,'Today Visitors')+stat(V.length,'Total Visitors')
++stat(cToday,'Today Clicks')+stat(C.length,'Total Clicks')+'</div>'
 +'<h4>Visitors — Last 7 Days</h4>'+days.map(d=>'<div class="row"><div style="width:50px">'+d.label+'</div><div class="grow bar"><i style="width:'+Math.round(d.n/maxD*100)+'%"></i></div><b>'+d.n+'</b></div>').join('')
 +'<h4>Most Clicked Products / Links</h4><p class="small">Click a product to see its details.</p><div id="pdetail"></div>'+(top(C,'label').map(([k,n])=>'<div class="row" style="cursor:pointer" onclick="showClickedProduct(this.dataset.k)" data-k="'+k.replace(/"/g,'&quot;')+'"><div class="grow">'+k+'</div><span class="badge">'+n+' clicks</span></div>').join('')||'<p class="small">No click data yet.</p>')
 +'<h4>Where Visitors Came From</h4>'+(top(V,'referrer').map(([k,n])=>'<div class="row"><div class="grow">'+(k||'Direct')+'</div><span class="badge">'+n+'</span></div>').join('')||'<p class="small">No data yet.</p>')
@@ -228,5 +229,6 @@ const el=$('pdetail');if(!el)return;
 if(!x){el.innerHTML='<div class="card" style="background:#fff7f2"><b>'+label+'</b><p class="small">This product/link was not found in the catalog (it may be a button or an old product).</p></div>';return}
 el.innerHTML='<div class="card" style="background:#fff7f2"><div class="row"><img src="'+((x.images||[])[0]||'')+'" style="width:90px;height:90px"><div class="grow"><b>'+x.title+'</b><div class="small">'+x.category+' • '+x.sku+(x.size?' • '+x.size:'')+'</div><b>Rs '+(+x.price).toLocaleString()+'</b> <span class="badge">'+(x.active?'Live':'Hidden')+'</span></div></div><p class="small">'+(x.description||'')+'</p><div>'+(x.images||[]).map(i=>'<img src="'+i+'" style="width:70px;height:70px;object-fit:cover;border-radius:8px;margin:3px">').join('')+'</div><button class="ghost" onclick="editP(\''+x.sku+'\')">Edit Product</button></div>';
 el.scrollIntoView({behavior:'smooth'});}
-if(token)enter();
+async function boot(){if(!token)return;try{const r=await fetch(SB+'/auth/v1/user',{headers:H()});if(!r.ok)throw 0;enter();}catch(e){token='';sessionStorage.removeItem('zd_token');}}
+boot();
 </script></body></html>
