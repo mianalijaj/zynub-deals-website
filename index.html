@@ -3674,6 +3674,19 @@
     body.side-open #sideBar{transform:none;box-shadow:12px 0 40px rgba(0,0,0,.18)}
     #sideToggle{display:grid;place-items:center;position:fixed;left:14px;bottom:92px;z-index:70;width:54px;height:54px;border-radius:50%;border:0;background:var(--pink-grad);color:#fff;font-size:1.35rem;box-shadow:0 12px 26px rgba(173,20,87,.4);cursor:pointer}
   }
+
+  /* Big highlights instead of category boxes (owner, 20 Dec 2026) */
+  #categories .cat-grid{display:none}
+  .big-highlights{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .big-hl{position:relative;border:0;padding:0;border-radius:28px;overflow:hidden;cursor:pointer;min-height:340px;text-align:left;box-shadow:0 18px 40px rgba(173,20,87,.16)}
+  .big-hl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .big-hl:hover img{transform:scale(1.07)}
+  .big-hl .hl-grad{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(90,8,45,.82))}
+  .big-hl .hl-txt{position:absolute;left:26px;right:26px;bottom:24px;color:#fff}
+  .big-hl h3{font-family:Poppins,sans-serif;font-size:2rem;margin:0 0 4px;color:#fff}
+  .big-hl p{margin:0 0 10px;opacity:.92}
+  .big-hl .hl-go{display:inline-block;background:#fff;color:#ad1457;font-family:Poppins,sans-serif;font-weight:700;padding:9px 18px;border-radius:999px}
+  @media(max-width:700px){.big-highlights{grid-template-columns:1fr}.big-hl{min-height:280px}.big-hl h3{font-size:1.65rem}}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -6310,6 +6323,27 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
   document.querySelectorAll('a[href="#order-form"],a[href="#products"]').forEach(function(a){a.addEventListener('click',function(){document.body.classList.add('show-products')})});
   var search=document.getElementById('prodSearch');
   if(search)search.addEventListener('input',function(){if(search.value)document.body.classList.add('show-products')});
+})();
+</script>
+
+<script>
+(function(){
+  var picks=[["Women's Suits","Stitched & unstitched suits, shawls and festive wear"],["Handbags & Bags","Handbags, shoulder bags and totes for women"],["Perfumes & Attar","Long-lasting perfumes and alcohol-free attar"],["Hair Care","Hair oil, hair serum and hair care essentials"],["Makeup","Mascara, blush, foundation and primer"],["Face/Skin Care","Face wash, creams, sunscreen and facial kits"]];
+  function imgFor(cat){var c=document.querySelector('.prod[data-cat="'+cat+'"] img');return c?c.src:'';}
+  function build(){
+    var grid=document.getElementById('catGrid'); if(!grid||document.querySelector('.big-highlights'))return;
+    var wrap=document.createElement('div'); wrap.className='big-highlights';
+    picks.forEach(function(pk){
+      var b=document.createElement('button'); b.className='big-hl'; b.type='button';
+      b.innerHTML='<img src="'+imgFor(pk[0])+'" alt="'+pk[0]+'"><span class="hl-grad"></span><span class="hl-txt"><h3>'+pk[0]+'</h3><p>'+pk[1]+'</p><span class="hl-go">Shop now →</span></span>';
+      b.onclick=function(){document.body.classList.add('show-products');var chips=document.querySelectorAll('#filters .chip');chips.forEach(function(ch){if(ch.textContent.indexOf(pk[0])===0)ch.click();});document.getElementById('products').scrollIntoView({behavior:'smooth'});};
+      wrap.appendChild(b);
+    });
+    grid.parentNode.insertBefore(wrap,grid);
+    var head=document.querySelector('#categories h2'); if(head)head.textContent='Big Highlights';
+    var sub=document.querySelector('#categories .sec-head p'); if(sub)sub.textContent='Our most-loved collections — tap a highlight to shop, or pick any category from the sidebar.';
+  }
+  if(document.querySelector('.prod img'))build(); else setTimeout(build,1200);
 })();
 </script>
 </body>
