@@ -3637,6 +3637,20 @@
   @media (prefers-reduced-motion: reduce){.logo-z-path{stroke-dashoffset:0;animation:none}.logo-z-dot{opacity:1;animation:none}}
 
 
+
+  /* Button animations everywhere (owner, 20 Dec 2026) */
+  button,.btn,.nav-links a,.chip,.cat-chip,.prod .add-btn,.share-btn,.slider-arrow,.wa-float,.foot a[href],.qty-stepper button,.pay-opt,.tab-btn{transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease,background-color .22s ease,color .22s ease,filter .22s ease}
+  button:hover,.btn:hover,.chip:hover,.cat-chip:hover,.prod .add-btn:hover,.share-btn:hover,.slider-arrow:hover,.qty-stepper button:hover,.pay-opt:hover,.tab-btn:hover{transform:translateY(-2px) scale(1.03);filter:brightness(1.06)}
+  button:active,.btn:active,.chip:active,.cat-chip:active,.prod .add-btn:active,.share-btn:active,.slider-arrow:active,.qty-stepper button:active,.pay-opt:active,.tab-btn:active{transform:translateY(0) scale(.96)}
+  .nav-links a{position:relative}
+  .nav-links a:hover{transform:translateY(-1px)}
+  .wa-float{animation:waPulse 2.4s ease-in-out infinite}
+  .wa-float:hover{transform:scale(1.1) rotate(6deg)}
+  @keyframes waPulse{0%,100%{box-shadow:0 10px 24px rgba(37,211,102,.45),0 0 0 0 rgba(37,211,102,.45)}50%{box-shadow:0 10px 24px rgba(37,211,102,.45),0 0 0 14px rgba(37,211,102,0)}}
+  .btn,.prod .add-btn{position:relative;overflow:hidden}
+  .btn::after,.prod .add-btn::after{content:"";position:absolute;top:0;left:-90%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .55s ease;pointer-events:none}
+  .btn:hover::after,.prod .add-btn:hover::after{left:130%}
+  @media (prefers-reduced-motion: reduce){button,.btn,.nav-links a,.chip,.cat-chip,.prod .add-btn,.share-btn,.slider-arrow,.wa-float{transition:none;animation:none}button:hover,.btn:hover{transform:none}}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
