@@ -3665,8 +3665,8 @@
   .cat-card h3{font-size:1.55rem!important}
   .cat-card .cat-ico{width:74px!important;height:74px!important}
   .cat-card p{font-size:1.02rem!important}
-  #products{display:none}
-  body.show-products #products{display:block}
+  #products,#order-form,#payment,#order{display:none}
+  body.show-products #products,body.show-products #order-form,body.show-products #payment,body.show-products #order{display:block}
   #sideToggle{display:none}
   @media(max-width:900px){
     body{padding-left:0}
@@ -6307,6 +6307,7 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
   t.onclick=function(){document.body.classList.toggle('side-open')};
   document.body.appendChild(t);
   document.getElementById('catGrid').addEventListener('click',function(){document.body.classList.add('show-products')});
+  document.querySelectorAll('a[href="#order-form"],a[href="#products"]').forEach(function(a){a.addEventListener('click',function(){document.body.classList.add('show-products')})});
   var search=document.getElementById('prodSearch');
   if(search)search.addEventListener('input',function(){if(search.value)document.body.classList.add('show-products')});
 })();
