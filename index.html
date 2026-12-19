@@ -3687,6 +3687,12 @@
   .big-hl p{margin:0 0 10px;opacity:.92}
   .big-hl .hl-go{display:inline-block;background:#fff;color:#ad1457;font-family:Poppins,sans-serif;font-weight:700;padding:9px 18px;border-radius:999px}
   @media(max-width:700px){.big-highlights{grid-template-columns:1fr}.big-hl{min-height:280px}.big-hl h3{font-size:1.65rem}}
+
+  .cart-btn{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--pink-grad);color:#fff;box-shadow:0 10px 22px rgba(173,20,87,.35);transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+  .cart-btn svg{width:27px;height:27px}
+  .cart-btn:hover{transform:translateY(-2px) scale(1.07) rotate(-4deg)}
+  .cart-btn:active{transform:scale(.94)}
+  .cart-badge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#25d366;color:#fff;font-family:Poppins,sans-serif;font-weight:700;font-size:.78rem;display:grid;place-items:center;border:2px solid #fff}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -3726,7 +3732,7 @@
       <a href="#order-form">Order form</a>
       <a href="#order">How to order</a>
     </nav>
-    <a class="btn btn-dark nav-order" href="#order-form">Order now</a>
+    <a class="cart-btn" href="#order-form" aria-label="Cart — go to order form"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="27" r="2.4" fill="currentColor" stroke="none"/><circle cx="24" cy="27" r="2.4" fill="currentColor" stroke="none"/><path d="M3 5h3.2l2.6 15.2a2 2 0 0 0 2 1.6h11.9a2 2 0 0 0 2-1.6L27 10H7"/></svg><span class="cart-badge" id="cartBadge" hidden>1</span></a>
   </div>
 </header>
 
@@ -6344,6 +6350,15 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
     var sub=document.querySelector('#categories .sec-head p'); if(sub)sub.textContent='Our most-loved collections — tap a highlight to shop, or pick any category from the sidebar.';
   }
   if(document.querySelector('.prod img'))build(); else setTimeout(build,1200);
+})();
+</script>
+
+<script>
+(function(){
+  var badge=document.getElementById('cartBadge');
+  document.addEventListener('click',function(e){
+    if(e.target.closest('.order-btn')){badge.hidden=false;badge.animate([{transform:'scale(.4)'},{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:450,easing:'ease-out'});}
+  });
 })();
 </script>
 </body>
