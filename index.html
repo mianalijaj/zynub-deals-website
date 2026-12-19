@@ -2591,6 +2591,16 @@
 
   /* Classy serif Z logo */
   .brand-mark{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:1.35rem;letter-spacing:0}
+
+  /* Classy logo animation: soft entrance, gentle shine sweep, elegant hover */
+  .brand-mark{position:relative;overflow:hidden;animation:logoIn .9s cubic-bezier(.22,.9,.3,1) both}
+  .brand-mark::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);
+    transform:skewX(-20deg);animation:logoShine 3.6s ease-in-out infinite}
+  @keyframes logoIn{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
+  @keyframes logoShine{0%,55%{left:-80%}85%,100%{left:130%}}
+  .brand:hover .brand-mark{transform:translateY(-2px) scale(1.05);box-shadow:0 14px 28px rgba(173,20,87,.38)}
+  @media (prefers-reduced-motion: reduce){.brand-mark,.brand-mark::after{animation:none}}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
