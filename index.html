@@ -3693,6 +3693,22 @@
   .cart-btn:hover{transform:translateY(-2px) scale(1.07) rotate(-4deg)}
   .cart-btn:active{transform:scale(.94)}
   .cart-badge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#25d366;color:#fff;font-family:Poppins,sans-serif;font-weight:700;font-size:.78rem;display:grid;place-items:center;border:2px solid #fff}
+
+  /* Professional checkout (owner, 20 Dec 2026) */
+  #order-form .order-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:0 24px 60px rgba(173,20,87,.12);max-width:880px;margin:0 auto}
+  .checkout-steps{display:flex;gap:8px;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap}
+  .checkout-steps span{flex:1;min-width:120px;text-align:center;font-family:Poppins,sans-serif;font-weight:600;font-size:.85rem;color:var(--muted);padding:10px 6px;border-radius:999px;background:#fff0f6}
+  .checkout-steps span b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pink-grad);color:#fff;margin-right:6px;font-size:.8rem}
+  #order-form .field label,#order-form .field-label{font-family:Poppins,sans-serif;font-weight:600;font-size:.92rem}
+  #order-form input[type=text],#order-form input[type=tel],#order-form select{border:1.5px solid #e8c9d8!important;border-radius:14px!important;padding:14px 16px!important;font-size:1rem;background:#fffdfd;transition:border-color .2s,box-shadow .2s}
+  #order-form input:focus,#order-form select:focus{border-color:#c2185b!important;box-shadow:0 0 0 4px rgba(194,24,91,.13);outline:none}
+  #order-form .order-summary{background:#fff7fa;border:1px dashed #e8a9c6;border-radius:20px;padding:22px 24px;margin-top:26px}
+  #order-form .order-summary h3{font-family:Poppins,sans-serif;margin:0 0 14px}
+  #order-form .sum-row{padding:9px 0;border-bottom:1px solid #f6dbe7}
+  #order-form .sum-total{font-size:1.15rem}
+  #order-form .order-submit{width:100%;padding:18px;font-size:1.08rem;border-radius:16px;margin-top:22px}
+  #order-form .pay-option{border-radius:16px!important}
+  @media(max-width:700px){#order-form .order-card{padding:22px 18px;border-radius:20px}.checkout-steps span{font-size:.76rem;min-width:96px}}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -6359,6 +6375,17 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
   document.addEventListener('click',function(e){
     if(e.target.closest('.order-btn')){badge.hidden=false;badge.animate([{transform:'scale(.4)'},{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:450,easing:'ease-out'});}
   });
+})();
+</script>
+
+<script>
+(function(){
+  var form=document.getElementById('orderForm'); if(!form||document.querySelector('.checkout-steps'))return;
+  var steps=document.createElement('div'); steps.className='checkout-steps';
+  steps.innerHTML='<span><b>1</b>Product</span><span><b>2</b>Your Details</span><span><b>3</b>Payment</span><span><b>4</b>Confirm</span>';
+  form.insertBefore(steps,form.firstChild);
+  var h=document.querySelector('#order-form h2'); if(h)h.textContent='Checkout — complete your order';
+  var tag=document.querySelector('#order-form .sec-tag'); if(tag)tag.textContent='Secure Checkout';
 })();
 </script>
 </body>
