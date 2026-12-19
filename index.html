@@ -3709,6 +3709,27 @@
   #order-form .order-submit{width:100%;padding:18px;font-size:1.08rem;border-radius:16px;margin-top:22px}
   #order-form .pay-option{border-radius:16px!important}
   @media(max-width:700px){#order-form .order-card{padding:22px 18px;border-radius:20px}.checkout-steps span{font-size:.76rem;min-width:96px}}
+
+  .add-cart-btn{width:100%;margin-top:8px;padding:11px;border-radius:12px;border:2px solid #c2185b;background:#fff;color:#c2185b;font-family:Poppins,sans-serif;font-weight:700;cursor:pointer}
+  .add-cart-btn:hover{background:#c2185b;color:#fff}
+  #cartDrawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);background:#fff;z-index:120;box-shadow:-16px 0 44px rgba(0,0,0,.2);transform:translateX(105%);transition:transform .32s ease;display:flex;flex-direction:column}
+  body.cart-open #cartDrawer{transform:none}
+  #cartDrawer .cd-head{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--line)}
+  #cartDrawer .cd-head h3{font-family:Poppins,sans-serif;margin:0}
+  #cartDrawer .cd-close{border:0;background:#fff0f6;width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+  #cartItems{flex:1;overflow-y:auto;padding:16px 20px}
+  .cd-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f6dbe7}
+  .cd-item img{width:58px;height:58px;object-fit:cover;border-radius:12px}
+  .cd-item .nm{font-family:Poppins,sans-serif;font-weight:600;font-size:.92rem}
+  .cd-item .pr{color:#c2185b;font-weight:700}
+  .cd-qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .cd-qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid #e8a9c6;background:#fff;cursor:pointer;font-weight:700}
+  .cd-remove{margin-left:auto;border:0;background:none;color:#b71c1c;cursor:pointer;font-size:1rem}
+  #cartDrawer .cd-foot{padding:20px;border-top:1px solid var(--line)}
+  #cartTotalRow{display:flex;justify-content:space-between;font-family:Poppins,sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:14px}
+  #cartCheckout{width:100%;padding:16px;border:0;border-radius:14px;background:#25d366;color:#fff;font-family:Poppins,sans-serif;font-weight:700;font-size:1.02rem;cursor:pointer}
+  #cartScrim{position:fixed;inset:0;background:rgba(60,5,30,.45);z-index:110;opacity:0;pointer-events:none;transition:opacity .3s}
+  body.cart-open #cartScrim{opacity:1;pointer-events:auto}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -6386,6 +6407,63 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
   form.insertBefore(steps,form.firstChild);
   var h=document.querySelector('#order-form h2'); if(h)h.textContent='Checkout — complete your order';
   var tag=document.querySelector('#order-form .sec-tag'); if(tag)tag.textContent='Secure Checkout';
+})();
+</script>
+
+<script>
+(function(){
+  var cart={}; try{cart=JSON.parse(localStorage.getItem('zd_cart')||'{}')}catch(e){}
+  var badge=document.getElementById('cartBadge');
+  var scrim=document.createElement('div'); scrim.id='cartScrim'; document.body.appendChild(scrim);
+  var drawer=document.createElement('aside'); drawer.id='cartDrawer';
+  drawer.innerHTML='<div class="cd-head"><h3>Your Cart</h3><button class="cd-close" aria-label="Close cart">✕</button></div><div id="cartItems"></div><div class="cd-foot"><div id="cartTotalRow"><span>Total</span><span id="cartTotal">Rs 0</span></div><button id="cartCheckout">Checkout on WhatsApp</button></div>';
+  document.body.appendChild(drawer);
+  function save(){try{localStorage.setItem('zd_cart',JSON.stringify(cart))}catch(e){}}
+  function count(){return Object.values(cart).reduce(function(a,i){return a+i.qty},0)}
+  function total(){return Object.values(cart).reduce(function(a,i){return a+i.qty*(i.price||0)},0)}
+  function render(){
+    var n=count(); badge.hidden=n===0; badge.textContent=n;
+    var box=document.getElementById('cartItems');
+    if(!n){box.innerHTML='<p style="color:#888;text-align:center;padding:30px 0">Your cart is empty.<br>Add products to get started.</p>';}
+    else box.innerHTML=Object.keys(cart).map(function(k){var i=cart[k];
+      return '<div class="cd-item"><img src="'+i.img+'" alt=""><div><div class="nm">'+i.name+'</div><div class="pr">Rs '+(i.price||0).toLocaleString()+'</div><div class="cd-qty"><button data-act="dec" data-k="'+k+'">−</button><span>'+i.qty+'</span><button data-act="inc" data-k="'+k+'">+</button></div></div><button class="cd-remove" data-act="del" data-k="'+k+'" aria-label="Remove">🗑</button></div>';}).join('');
+    document.getElementById('cartTotal').textContent='Rs '+total().toLocaleString();
+  }
+  drawer.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    if(b.classList.contains('cd-close'))document.body.classList.remove('cart-open');
+    var k=b.getAttribute('data-k'),act=b.getAttribute('data-act');
+    if(k&&cart[k]){if(act==='inc')cart[k].qty++; if(act==='dec'){cart[k].qty--; if(cart[k].qty<1)delete cart[k];} if(act==='del')delete cart[k]; save();render();}
+    if(b.id==='cartCheckout'){
+      if(!count())return;
+      var lines=Object.values(cart).map(function(i){return '• '+i.name+' x'+i.qty+' = Rs '+(i.qty*(i.price||0)).toLocaleString()});
+      var msg='Assalam o Alaikum! I want to order from Zynub Deals:%0A'+encodeURIComponent(lines.join('\n'))+'%0A%0ATotal: Rs '+total().toLocaleString()+'%0A10% advance: Rs '+Math.round(total()*.1).toLocaleString();
+      window.open('https://wa.me/923110485746?text='+msg,'_blank');
+    }
+  });
+  scrim.onclick=function(){document.body.classList.remove('cart-open')};
+  document.querySelector('.cart-btn').addEventListener('click',function(e){e.preventDefault();document.body.classList.add('cart-open');render();});
+  function addButtons(){
+    document.querySelectorAll('.prod').forEach(function(card){
+      if(card.querySelector('.add-cart-btn'))return;
+      var orderBtn=card.querySelector('.order-btn'); if(!orderBtn)return;
+      var b=document.createElement('button'); b.type='button'; b.className='add-cart-btn'; b.textContent='🛒 Add to Cart';
+      b.onclick=function(){
+        var idx=orderBtn.getAttribute('data-index');
+        var name=(card.querySelector('h3')||{}).textContent||'Product';
+        var priceTxt=(card.querySelector('.price')||{}).textContent||'0';
+        var price=parseInt(priceTxt.replace(/[^0-9]/g,''))||0;
+        var img=(card.querySelector('img')||{}).src||'';
+        if(cart[idx])cart[idx].qty++; else cart[idx]={name:name.trim(),price:price,img:img,qty:1};
+        save();render();
+        badge.animate([{transform:'scale(.4)'},{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:450,easing:'ease-out'});
+        b.textContent='✓ Added to Cart'; setTimeout(function(){b.textContent='🛒 Add to Cart'},1400);
+      };
+      orderBtn.parentNode.insertBefore(b,orderBtn.nextSibling);
+    });
+  }
+  addButtons(); new MutationObserver(addButtons).observe(document.getElementById('prodGrid'),{childList:true});
+  render();
 })();
 </script>
 </body>
