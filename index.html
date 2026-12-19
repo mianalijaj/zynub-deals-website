@@ -3651,6 +3651,29 @@
   .btn::after,.prod .add-btn::after{content:"";position:absolute;top:0;left:-90%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .55s ease;pointer-events:none}
   .btn:hover::after,.prod .add-btn:hover::after{left:130%}
   @media (prefers-reduced-motion: reduce){button,.btn,.nav-links a,.chip,.cat-chip,.prod .add-btn,.share-btn,.slider-arrow,.wa-float{transition:none;animation:none}button:hover,.btn:hover{transform:none}}
+
+  /* Sidebar + big highlights landing (owner, 20 Dec 2026) */
+  #sideBar{position:fixed;left:0;top:0;bottom:0;width:232px;background:#fff;border-right:1px solid var(--line);z-index:60;padding:86px 14px 20px;overflow-y:auto;box-shadow:4px 0 24px rgba(173,20,87,.06)}
+  #sideBar h3{font-family:Poppins,sans-serif;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 8px 10px}
+  .side-link{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;padding:11px 12px;border-radius:12px;font-family:Poppins,sans-serif;font-weight:600;font-size:.95rem;color:var(--ink);cursor:pointer}
+  .side-link:hover{background:#fff0f6;transform:translateX(3px)}
+  .side-link.active{background:var(--pink-grad);color:#fff}
+  .side-link .cnt{font-size:.78rem;opacity:.75}
+  body{padding-left:232px}
+  .cat-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important;gap:22px!important}
+  .cat-card{padding:38px 26px!important;border-radius:26px!important}
+  .cat-card h3{font-size:1.55rem!important}
+  .cat-card .cat-ico{width:74px!important;height:74px!important}
+  .cat-card p{font-size:1.02rem!important}
+  #products{display:none}
+  body.show-products #products{display:block}
+  #sideToggle{display:none}
+  @media(max-width:900px){
+    body{padding-left:0}
+    #sideBar{transform:translateX(-105%);transition:transform .3s ease;width:262px;padding-top:76px}
+    body.side-open #sideBar{transform:none;box-shadow:12px 0 40px rgba(0,0,0,.18)}
+    #sideToggle{display:grid;place-items:center;position:fixed;left:14px;bottom:92px;z-index:70;width:54px;height:54px;border-radius:50%;border:0;background:var(--pink-grad);color:#fff;font-size:1.35rem;box-shadow:0 12px 26px rgba(173,20,87,.4);cursor:pointer}
+  }
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -6253,6 +6276,39 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
   /* safety: never leave anything hidden */
   setTimeout(function(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){
     var r=el.getBoundingClientRect(); if(r.top<window.innerHeight)el.classList.add('in');});},2500);
+})();
+</script>
+
+<script>
+(function(){
+  var filters=document.getElementById('filters');
+  var bar=document.createElement('aside'); bar.id='sideBar';
+  bar.innerHTML='<h3>Categories</h3>';
+  var home=document.createElement('button'); home.className='side-link active'; home.innerHTML='<span>🏠 Home Highlights</span>';
+  home.onclick=function(){document.body.classList.remove('show-products','side-open');setActive(home);window.scrollTo({top:0,behavior:'smooth'});};
+  bar.appendChild(home);
+  function setActive(el){bar.querySelectorAll('.side-link').forEach(function(x){x.classList.remove('active')});el.classList.add('active');}
+  function build(){
+    bar.querySelectorAll('.side-cat').forEach(function(x){x.remove()});
+    filters.querySelectorAll('.chip').forEach(function(chip){
+      var m=chip.textContent.match(/^(.*) \((\d+)\)$/); if(!m)return;
+      var b=document.createElement('button'); b.className='side-link side-cat';
+      b.innerHTML='<span>'+m[1]+'</span><span class="cnt">'+m[2]+'</span>';
+      b.onclick=function(){document.body.classList.add('show-products');document.body.classList.remove('side-open');setActive(b);chip.click();document.getElementById('products').scrollIntoView({behavior:'smooth'});};
+      bar.appendChild(b);
+    });
+  }
+  build(); new MutationObserver(build).observe(filters,{childList:true});
+  var order=document.createElement('button'); order.className='side-link'; order.innerHTML='<span>🛒 Order Form</span>';
+  order.onclick=function(){document.body.classList.remove('side-open');document.getElementById('order-form').scrollIntoView({behavior:'smooth'});};
+  bar.appendChild(order);
+  document.body.appendChild(bar);
+  var t=document.createElement('button'); t.id='sideToggle'; t.setAttribute('aria-label','Open categories'); t.textContent='☰';
+  t.onclick=function(){document.body.classList.toggle('side-open')};
+  document.body.appendChild(t);
+  document.getElementById('catGrid').addEventListener('click',function(){document.body.classList.add('show-products')});
+  var search=document.getElementById('prodSearch');
+  if(search)search.addEventListener('input',function(){if(search.value)document.body.classList.add('show-products')});
 })();
 </script>
 </body>
