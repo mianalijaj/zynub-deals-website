@@ -3816,10 +3816,10 @@
     .slide .slide-ph img{aspect-ratio:16/10!important;object-fit:cover!important;object-position:72% center!important}
   }
 
-  /* Animated Z logo (owner, 20 Dec 2026) */
-  @keyframes logoFloat{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}25%{transform:translateY(-3px) rotate(-4deg) scale(1.05)}50%{transform:translateY(0) rotate(0deg) scale(1.08)}75%{transform:translateY(-3px) rotate(4deg) scale(1.05)}}
-  @keyframes logoGlow{0%,100%{box-shadow:0 6px 16px rgba(74,20,90,.35)}50%{box-shadow:0 8px 28px rgba(212,175,55,.75)}}
-  .brand-mark-img{animation:none}
+  /* Logo fade in/out loop only (owner, 21 Dec 2026) */
+  @keyframes logoFade{0%,100%{opacity:1}50%{opacity:.25}}
+  .brand-mark-img{animation:logoFade 3s ease-in-out infinite}
+  @media (prefers-reduced-motion: reduce){.brand-mark-img{animation:none}}
 
 
   /* Footer payment badges removed (owner, 20 Dec 2026) */
@@ -3829,6 +3829,20 @@
 
   /* Hero pill removed (owner, 20 Dec 2026) */
   .hero .pill{display:none!important}
+
+  /* Sharp button edges, no rounded buttons (owner, 21 Dec 2026) */
+  button,
+  input[type="button"],input[type="submit"],input[type="reset"],
+  .btn,a.btn,.chip,.pay-chip-btn,.share-btn,.share-opt,.slider-arrow,
+  .sheet-close,.side-link,.adm-btn,.adm-nav button,.adm-logout,
+  .order-submit,.add-cart-btn,#cartCheckout,.cd-close,.cd-qty button,
+  #whNav button,#whSearch button,.nav-links a,.foot nav a,.cta .phone,
+  .pay-option,.float-wa,.prod-detail-thumb,.big-hl .hl-go{
+    border-radius:0!important;
+  }
+  .qty-stepper{border-radius:0!important}
+  .faq-item summary,.faq-item summary::after{border-radius:0!important}
+  .faq-item summary:focus-visible{border-radius:0!important}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
