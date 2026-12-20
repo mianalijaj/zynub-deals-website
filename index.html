@@ -4138,7 +4138,7 @@
     <div class="foot-contact-block">
       <h3 class="foot-contact-title">Contact</h3>
       <span class="foot-contact">+92 311 0485746</span>
-      <div><a class="foot-admin" href="#" id="returnPolicyLink">Return Policy</a> · <a class="foot-admin" href="#" data-policy="terms">Terms &amp; Conditions</a> · <a class="foot-admin" href="#" data-policy="privacy">Privacy Policy</a> · <a class="foot-admin" href="admin.html">Admin</a></div>
+      <div><a class="foot-admin" href="#" data-policy="terms">Terms &amp; Conditions</a> · <a class="foot-admin" href="#" data-policy="privacy">Privacy Policy</a> · <a class="foot-admin" href="admin.html">Admin</a></div>
     </div>
   </div>
 </footer>
@@ -6323,7 +6323,7 @@
 </div>
 <script>
 (function(){var m=document.getElementById('returnPolicyModal'),l=document.getElementById('returnPolicyLink'),c=document.getElementById('rpClose');
-l.addEventListener('click',function(e){e.preventDefault();m.hidden=false;m.style.display='flex';});
+if(l)l.addEventListener('click',function(e){e.preventDefault();m.hidden=false;m.style.display='flex';});
 c.addEventListener('click',function(){m.hidden=true;m.style.display='none';});
 m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.display='none';}});})();
 </script>
@@ -6507,13 +6507,13 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
       +'<div class="trust-item"><div class="ti">🚚</div><h4>COD Across Pakistan</h4><p>Only 10% advance, rest on delivery</p></div>'
       +'<div class="trust-item"><div class="ti">📱</div><h4>JazzCash & Easypaisa</h4><p>Easy mobile payments accepted</p></div>'
       +'<div class="trust-item"><div class="ti">💬</div><h4>Order on WhatsApp</h4><p>Fast and easy ordering</p></div>'
-      +'<div class="trust-item"><div class="ti">↩️</div><h4>Easy Returns</h4><p>See our Return Policy below</p></div></div>';
+      +'<div class="trust-item"><div class="ti">↩️</div><h4>Easy Returns</h4><p>7-day easy return — see Terms below</p></div></div>';
     footer.parentNode.insertBefore(ts,footer);
     // Footer columns
     var cols=document.createElement('div'); cols.className='wrap foot-cols';
     cols.innerHTML='<div><h4>Zynub Deals</h4><span>No More Bazaar Trips</span><span>Beauty, suits & bags delivered across Pakistan.</span></div>'
       +'<div><h4>Shop</h4>'+["Women's Suits","Handbags & Bags","Makeup","Hair Care","Perfumes & Attar"].map(function(c){return '<a href="#" data-cat="'+c+'">'+c+'</a>'}).join('')+'</div>'
-      +'<div><h4>Customer Care</h4><a href="https://wa.me/923110485746?text='+encodeURIComponent('Assalam o Alaikum! I want to track my order.')+'" target="_blank" rel="noopener">Track Order on WhatsApp</a><a href="#" id="footReturn">Return Policy</a><a href="#" data-policy="terms">Terms &amp; Conditions</a><a href="#" data-policy="privacy">Privacy Policy</a><a href="https://wa.me/923110485746" target="_blank" rel="noopener">Get Offers on WhatsApp</a></div>'
+      +'<div><h4>Customer Care</h4><a href="https://wa.me/923110485746?text='+encodeURIComponent('Assalam o Alaikum! I want to track my order.')+'" target="_blank" rel="noopener">Track Order on WhatsApp</a><a href="#" data-policy="terms">Terms &amp; Conditions</a><a href="#" data-policy="privacy">Privacy Policy</a><a href="https://wa.me/923110485746" target="_blank" rel="noopener">Get Offers on WhatsApp</a></div>'
       +'<div><h4>Contact</h4><a href="https://wa.me/923110485746" target="_blank" rel="noopener">WhatsApp: +92 311 0485746</a><span>JazzCash / Easypaisa: 0307 6785960</span><span>Pakistan</span></div>';
     footer.appendChild(cols);
     var pay=document.createElement('div'); pay.className='wrap';
@@ -6531,14 +6531,14 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
 <script>
 (function(){
   var texts={
-    terms:{t:'Terms & Conditions',b:'<p>Welcome to Zynub Deals. By placing an order on this website or through our WhatsApp, you agree to these terms.</p><h3>Orders</h3><p>Orders are confirmed on WhatsApp. Please provide your correct name, mobile number and complete address so delivery is not delayed.</p><h3>Prices</h3><p>All prices are in Pakistani Rupees (PKR) and may change without prior notice. The price confirmed on WhatsApp at the time of order will apply.</p><h3>Payment</h3><p>Cash on Delivery is available across Pakistan with a 10% advance payment; the remaining amount is paid on delivery. JazzCash and Easypaisa payments are also accepted on 0307 6785960.</p><h3>Delivery</h3><p>We deliver across Pakistan through courier services. Delivery time may vary by city and courier conditions.</p><h3>Product Information</h3><p>We try to show accurate product photos and details. Minor differences in colour or packaging may occur.</p><h3>Contact</h3><p>For any question about your order, message us on WhatsApp: +92 311 0485746.</p>'},
+    terms:{t:'Terms & Conditions',b:'<p>Welcome to Zynub Deals. By placing an order on this website or through our WhatsApp, you agree to these terms.</p><h3>Orders</h3><p>Orders are confirmed on WhatsApp. Please provide your correct name, mobile number and complete address so delivery is not delayed.</p><h3>Prices</h3><p>All prices are in Pakistani Rupees (PKR) and may change without prior notice. The price confirmed on WhatsApp at the time of order will apply.</p><h3>Payment</h3><p>Cash on Delivery is available across Pakistan with a 10% advance payment; the remaining amount is paid on delivery. JazzCash and Easypaisa payments are also accepted on 0307 6785960.</p><h3>Delivery</h3><p>We deliver across Pakistan through courier services. Delivery time may vary by city and courier conditions.</p><h3>Product Information</h3><p>We try to show accurate product photos and details. Minor differences in colour or packaging may occur.</p><h3>Returns &amp; Exchange</h3><p>You can request a return or exchange within <b>7 days</b> of receiving your order if the product is damaged or defective, you received the wrong product, or it is different from what was shown. The product must be unused and in its original packaging; for hygiene reasons, opened personal-care items cannot be returned unless damaged or wrong.</p><h3>Refund</h3><p>After we receive and check the returned product, we will send a replacement or refund your payment via JazzCash / Easypaisa within 3–5 working days. Delivery charges are non-refundable unless the mistake was ours. To start a return, message us on WhatsApp at +92 311 0485746 with your order details and a photo of the product.</p><h3>Contact</h3><p>For any question about your order, message us on WhatsApp: +92 311 0485746.</p>'},
     privacy:{t:'Privacy Policy',b:'<p>Your privacy matters to us at Zynub Deals.</p><h3>Information We Collect</h3><p>When you place an order, we collect your name, mobile number, city and address — only to process and deliver your order.</p><h3>How We Use It</h3><p>Your details are used for order confirmation on WhatsApp, delivery through courier, and customer support. We do not sell your personal information to anyone.</p><h3>Sharing</h3><p>Your name, number and address are shared only with the courier company for delivery purposes.</p><h3>Your Choices</h3><p>You may ask us at any time to update or delete your information by messaging us on WhatsApp: +92 311 0485746.</p>'}
   };
   var modal=document.createElement('div');
   modal.style.cssText='position:fixed;inset:0;background:rgba(60,5,30,.55);z-index:1000;display:none;align-items:center;justify-content:center;padding:18px';
   modal.innerHTML='<div style="background:#fff;border-radius:22px;max-width:640px;width:100%;max-height:86vh;overflow-y:auto;padding:28px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="polTitle" style="margin:0;color:#c2185b;font-family:Poppins,sans-serif"></h2><button id="polClose" style="border:0;background:#fce4ec;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer">×</button></div><div id="polBody" style="line-height:1.65;margin-top:14px"></div></div>';
   document.body.appendChild(modal);
-  modal.addEventListener('click',function(e){if(e.target===modal||e.target.id==='polClose')modal.style.display='none';});
+  modaif(l)l.addEventListener('click',function(e){if(e.target===modal||e.target.id==='polClose')modal.style.display='none';});
   document.addEventListener('click',function(e){
     var a=e.target.closest('[data-policy]'); if(!a)return;
     e.preventDefault(); var p=texts[a.getAttribute('data-policy')];
