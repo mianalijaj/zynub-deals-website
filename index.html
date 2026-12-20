@@ -3783,6 +3783,12 @@
   footer .foot-cols a,footer .foot-cols span{color:#f6e8f0;opacity:.92}
   footer .foot-brand-name{color:#fff}
   footer .foot-country{color:#d8a7c3}
+
+  /* Sidebar auto-hide (owner, 20 Dec 2026) */
+  body{padding-left:0!important}
+  #sideBar{transform:translateX(-105%);transition:transform .32s ease;width:262px}
+  body.side-open #sideBar{transform:none;box-shadow:14px 0 44px rgba(43,10,30,.22)}
+  #sideToggle{display:grid!important;place-items:center;position:fixed;left:14px;bottom:92px;z-index:80;width:54px;height:54px;border-radius:50%;border:0;background:var(--pink-grad);color:#fff;font-size:1.35rem;box-shadow:0 12px 26px rgba(173,20,87,.4);cursor:pointer}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -6615,6 +6621,22 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
     else{var m=chips.filter(function(ch){return ch.textContent.indexOf(c)===0}).sort(function(a,b){return a.textContent.length-b.textContent.length});if(m.length)m[0].click();}
     document.getElementById('products').scrollIntoView({behavior:'smooth'});
   });
+})();
+</script>
+
+<script>
+(function(){
+  // Auto-hide sidebar: close on outside click, scroll, or after picking a category
+  document.addEventListener('click',function(e){
+    if(!document.body.classList.contains('side-open'))return;
+    if(e.target.closest('#sideBar')&&!e.target.closest('.side-link'))return;
+    if(e.target.closest('#sideToggle'))return;
+    document.body.classList.remove('side-open');
+  });
+  var lastY=window.scrollY;
+  window.addEventListener('scroll',function(){
+    if(Math.abs(window.scrollY-lastY)>120){document.body.classList.remove('side-open');lastY=window.scrollY;}
+  },{passive:true});
 })();
 </script>
 </body>
