@@ -3750,6 +3750,10 @@
   .pay-badge{border:1.5px solid #e8a9c6;border-radius:999px;padding:7px 16px;font-family:Poppins,sans-serif;font-weight:600;font-size:.86rem;background:#fff}
   .foot-copy{text-align:center;opacity:.75;font-size:.88rem;padding:16px 0 6px;border-top:1px solid var(--line)}
   @media(max-width:800px){.foot-cols{grid-template-columns:1fr 1fr}}
+
+  .brand-mark-img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 6px 16px rgba(74,20,90,.35);transition:transform .25s ease}
+  .brand:hover .brand-mark-img{transform:rotate(-6deg) scale(1.06)}
+  @media(max-width:640px){.brand-mark-img{width:40px;height:40px}}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -3780,7 +3784,7 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Zynub Deals — home">
-      <span class="brand-mark" aria-hidden="true">Z</span>
+      <img class="brand-mark-img" src="logo.png" alt="Zynub Deals logo">
       <span class="brand-copy"><span>Zynub Deals<svg class="pk-flag" viewBox="0 0 30 20" role="img" aria-label="Pakistan flag"><title>Pakistan</title><rect width="30" height="20" fill="#ffffff"/><rect x="7.5" width="22.5" height="20" fill="#01411c"/><circle cx="18.5" cy="10.5" r="4.3" fill="#ffffff"/><circle cx="20.3" cy="9.3" r="3.7" fill="#01411c"/><polygon points="23.2,4.6 23.6,5.75 24.82,5.77 23.85,6.51 24.2,7.68 23.2,6.98 22.2,7.68 22.55,6.51 21.58,5.77 22.8,5.75" fill="#ffffff"/></svg><small>Pakistan</small></span><span class="brand-slogan">No More Bazaar Trips</span></span>
     </a>
     <nav class="nav-links" aria-label="Page sections">
@@ -4128,7 +4132,7 @@
 <footer>
   <div class="wrap foot">
     <div>
-      <a class="brand foot-brand" href="#top"><span class="brand-mark" aria-hidden="true">Z</span><span class="foot-brand-copy"><span class="foot-brand-name">Zynub Deals</span><span class="foot-country">Pakistan</span></span></a>
+      <a class="brand foot-brand" href="#top"><img class="brand-mark-img" src="logo.png" alt="Zynub Deals logo"><span class="foot-brand-copy"><span class="foot-brand-name">Zynub Deals</span><span class="foot-country">Pakistan</span></span></a>
       <div class="foot-social">
         <a class="foot-fb" href="https://www.facebook.com/zynubdeals/" target="_blank" rel="noopener noreferrer" aria-label="Zynub Deals on Facebook — opens our Facebook page">
           <span class="fb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg></span>
@@ -4286,7 +4290,7 @@
   <div class="adm-login" id="admLogin">
     <div class="adm-login-card">
       <div class="adm-login-brand">
-        <span class="brand-mark" aria-hidden="true">Z</span>
+        <img class="brand-mark-img" src="logo.png" alt="Zynub Deals logo">
         <h2>Seller Center</h2>
       </div>
       <p class="adm-login-sub">Zynub Deals admin — log in to manage products and orders from anywhere.</p>
@@ -4308,7 +4312,7 @@
 
   <div class="adm-panel" id="admPanel" hidden>
     <aside class="adm-side">
-      <div class="adm-side-brand"><span class="brand-mark" aria-hidden="true">Z</span> Zynub Deals</div>
+      <div class="adm-side-brand"><img class="brand-mark-img" src="logo.png" alt="Zynub Deals logo"> Zynub Deals</div>
       <div class="adm-side-sub">Seller Center</div>
       <nav class="adm-nav" aria-label="Admin">
         <button type="button" data-adm-view="dashboard" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
