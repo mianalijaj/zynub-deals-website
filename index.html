@@ -3731,6 +3731,25 @@
   #cartScrim{position:fixed;inset:0;background:rgba(60,5,30,.45);z-index:998;opacity:0;pointer-events:none;transition:opacity .3s}
   body.cart-open #cartScrim{opacity:1;pointer-events:auto}
 
+
+  /* Competitor-style header/footer (Bagallery/Naheed/TeleX analysis, 20 Dec 2026) */
+  #announceBar{background:linear-gradient(90deg,#ad1457,#e91e7f);color:#fff;text-align:center;font-family:Poppins,sans-serif;font-weight:600;font-size:.86rem;padding:9px 12px;position:relative;z-index:65}
+  .head-search{border:0;background:none;color:#c2185b;cursor:pointer;padding:8px}
+  .head-search svg{width:26px;height:26px}
+  .trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0 6px}
+  .trust-item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 16px;text-align:center}
+  .trust-item .ti{font-size:1.7rem}
+  .trust-item h4{font-family:Poppins,sans-serif;margin:8px 0 4px;font-size:.98rem}
+  .trust-item p{margin:0;font-size:.86rem;color:var(--muted)}
+  @media(max-width:800px){.trust-strip{grid-template-columns:repeat(2,1fr)}}
+  .foot-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:30px;margin:26px 0}
+  .foot-cols h4{font-family:Poppins,sans-serif;margin:0 0 12px;font-size:1rem}
+  .foot-cols a,.foot-cols span{display:block;color:inherit;opacity:.85;text-decoration:none;padding:4px 0;font-size:.94rem;background:none;border:0;text-align:left;cursor:pointer;font-family:inherit}
+  .foot-cols a:hover{opacity:1;color:#c2185b}
+  .pay-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .pay-badge{border:1.5px solid #e8a9c6;border-radius:999px;padding:7px 16px;font-family:Poppins,sans-serif;font-weight:600;font-size:.86rem;background:#fff}
+  .foot-copy{text-align:center;opacity:.75;font-size:.88rem;padding:16px 0 6px;border-top:1px solid var(--line)}
+  @media(max-width:800px){.foot-cols{grid-template-columns:1fr 1fr}}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -6465,6 +6484,47 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
   }
   addButtons(); new MutationObserver(addButtons).observe(document.getElementById('prodGrid'),{childList:true});
   render();
+})();
+</script>
+
+<script>
+(function(){
+  // Announcement bar
+  var bar=document.createElement('div'); bar.id='announceBar';
+  bar.textContent='Cash on Delivery across Pakistan  •  Only 10% Advance  •  Order on WhatsApp';
+  document.body.insertBefore(bar,document.body.firstChild);
+  // Header search icon next to cart
+  var cart=document.querySelector('.cart-btn');
+  if(cart){var sb=document.createElement('button'); sb.className='head-search'; sb.setAttribute('aria-label','Search products');
+    sb.innerHTML='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="14" cy="14" r="8"/><path d="m20 20 6.5 6.5"/></svg>';
+    sb.onclick=function(){document.body.classList.add('show-products');document.getElementById('products').scrollIntoView({behavior:'smooth'});setTimeout(function(){var q=document.getElementById('prodSearch');if(q)q.focus();},600);};
+    cart.parentNode.insertBefore(sb,cart);}
+  // Trust strip before footer
+  var footer=document.querySelector('footer');
+  if(footer){
+    var ts=document.createElement('div'); ts.className='wrap';
+    ts.innerHTML='<div class="trust-strip">'
+      +'<div class="trust-item"><div class="ti">🚚</div><h4>COD Across Pakistan</h4><p>Only 10% advance, rest on delivery</p></div>'
+      +'<div class="trust-item"><div class="ti">📱</div><h4>JazzCash & Easypaisa</h4><p>Easy mobile payments accepted</p></div>'
+      +'<div class="trust-item"><div class="ti">💬</div><h4>Order on WhatsApp</h4><p>Fast and easy ordering</p></div>'
+      +'<div class="trust-item"><div class="ti">↩️</div><h4>Easy Returns</h4><p>See our Return Policy below</p></div></div>';
+    footer.parentNode.insertBefore(ts,footer);
+    // Footer columns
+    var cols=document.createElement('div'); cols.className='wrap foot-cols';
+    cols.innerHTML='<div><h4>Zynub Deals</h4><span>No More Bazaar Trips</span><span>Beauty, suits & bags delivered across Pakistan.</span></div>'
+      +'<div><h4>Shop</h4>'+["Women's Suits","Handbags & Bags","Makeup","Hair Care","Perfumes & Attar"].map(function(c){return '<a href="#" data-cat="'+c+'">'+c+'</a>'}).join('')+'</div>'
+      +'<div><h4>Customer Care</h4><a href="https://wa.me/923110485746?text='+encodeURIComponent('Assalam o Alaikum! I want to track my order.')+'" target="_blank" rel="noopener">Track Order on WhatsApp</a><a href="#" id="footReturn">Return Policy</a><a href="https://wa.me/923110485746" target="_blank" rel="noopener">Get Offers on WhatsApp</a></div>'
+      +'<div><h4>Contact</h4><a href="https://wa.me/923110485746" target="_blank" rel="noopener">WhatsApp: +92 311 0485746</a><span>JazzCash / Easypaisa: 0307 6785960</span><span>Pakistan</span></div>';
+    footer.appendChild(cols);
+    var pay=document.createElement('div'); pay.className='wrap';
+    pay.innerHTML='<div class="pay-row"><span class="pay-badge">💵 Cash on Delivery</span><span class="pay-badge">📱 JazzCash</span><span class="pay-badge">📱 Easypaisa</span></div><div class="foot-copy">© 2026 Zynub Deals — No More Bazaar Trips</div>';
+    footer.appendChild(pay);
+    cols.addEventListener('click',function(e){
+      var a=e.target.closest('a[data-cat]'); 
+      if(a){e.preventDefault();document.body.classList.add('show-products');document.querySelectorAll('#filters .chip').forEach(function(ch){if(ch.textContent.indexOf(a.getAttribute('data-cat'))===0)ch.click();});document.getElementById('products').scrollIntoView({behavior:'smooth'});}
+      if(e.target.id==='footReturn'){e.preventDefault();var r=document.getElementById('returnPolicyLink');if(r)r.click();}
+    });
+  }
 })();
 </script>
 </body>
