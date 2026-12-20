@@ -4760,21 +4760,17 @@
   /* Hero slider — five beauty model slides only, auto-play + swipe */
   (function(){
     var MODELS = [
-      { img:"img/slide-skin.jpg", cat:"Face/Skin Care", chip:"Zynub Deals",
-        headline:"Your glow, delivered home", tagline:"No More Bazaar Trips — order at home, pay on delivery.",
-        alt:"Beauty model applying face cream on a pink background", pos:"50% 0%" },
-      { img:"img/slide-makeup.jpg", cat:"Face/Skin Care", chip:"Face/Skin Care",
-        headline:"Radiant skin starts here", tagline:"Face wash, creams, serums and skin polish for every skin type.",
-        alt:"Beauty model with face cream on her cheeks", pos:"50% 0%" },
-      { img:"img/slide-hair.jpg", cat:"Hair Care", chip:"Hair Care",
-        headline:"Long, shiny, healthy hair", tagline:"Hair oils, shampoos and growth serums for strong, glossy hair.",
-        alt:"Beauty model with long shiny brown hair", pos:"50% 0%" },
-      { img:"img/slide-suit.jpg", cat:"Makeup", chip:"Makeup",
-        headline:"A smile that shines", tagline:"Everyday makeup essentials for a fresh, natural look.",
-        alt:"Smiling beauty model wearing pink lipstick", pos:"50% 28%" },
-      { img:"img/slide-skin.jpg", cat:"Perfumes & Attar", chip:"Fragrance",
-        headline:"Fragrance for every day", tagline:"Perfumes for daily wear and special occasions.",
-        alt:"Beauty model with a perfume bottle and white roses", pos:"50% 55%" }
+      { img:"img/slide-skin.jpg", cat:"Face/Skin Care", chip:"Face/Skin Care", headline:"Your glow, delivered home", tagline:"No More Bazaar Trips — order at home, pay on delivery.", alt:"Face/Skin Care model", pos:"50% 30%" },
+      { img:"img/slide-makeup.jpg", cat:"Makeup", chip:"Makeup", headline:"A smile that shines", tagline:"Everyday makeup essentials for a fresh, natural look.", alt:"Makeup model", pos:"50% 30%" },
+      { img:"img/slide-lips.jpg", cat:"Lips", chip:"Lips", headline:"Colour that speaks", tagline:"Lipsticks and lip care for every mood.", alt:"Lips model", pos:"50% 30%" },
+      { img:"img/slide-hair.jpg", cat:"Hair Care", chip:"Hair Care", headline:"Long, shiny, healthy hair", tagline:"Hair oils, serums and care for beautiful hair.", alt:"Hair Care model", pos:"50% 30%" },
+      { img:"img/slide-perfume.jpg", cat:"Perfumes & Attar", chip:"Perfumes & Attar", headline:"Fragrance for every day", tagline:"Perfumes for daily wear and special occasions.", alt:"Perfumes & Attar model", pos:"50% 30%" },
+      { img:"img/slide-suit.jpg", cat:"Women's Suits", chip:"Women's Suits", headline:"Elegance in every stitch", tagline:"Beautiful embroidered suits delivered home.", alt:"Women's Suits model", pos:"50% 30%" },
+      { img:"img/slide-handbag.jpg", cat:"Handbags & Bags", chip:"Handbags & Bags", headline:"Carry your style", tagline:"Stylish handbags for every occasion.", alt:"Handbags & Bags model", pos:"50% 30%" },
+      { img:"img/slide-winter.jpg", cat:"Winter Accessories", chip:"Winter Accessories", headline:"Stay warm, look great", tagline:"Cozy winter essentials for the season.", alt:"Winter Accessories model", pos:"50% 30%" },
+      { img:"img/slide-makeup.jpg", cat:"Makeup Bundles", chip:"Makeup Bundles", headline:"Complete beauty deals", tagline:"Full makeup bundles at deal prices.", alt:"Makeup Bundles model", pos:"50% 30%" },
+      { img:"img/slide-skin.jpg", cat:"Serum & Oil", chip:"Serum & Oil", headline:"Nourish your skin", tagline:"Serums and oils for radiant, healthy skin.", alt:"Serum & Oil model", pos:"50% 30%" },
+      { img:"img/slide-hair.jpg", cat:"Hair Removal", chip:"Hair Removal", headline:"Smooth, confident skin", tagline:"Easy hair removal essentials at home.", alt:"Hair Removal model", pos:"50% 30%" }
     ];
     /* Only the five model slides */
     var SLIDES = MODELS.map(function(m){ return { model: m }; });
