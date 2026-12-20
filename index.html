@@ -3810,6 +3810,9 @@
   .head-search{display:none!important}
   header .wrap{align-items:center}
   #whSearch{margin-left:auto}
+
+  /* Lock page scroll while sidebar open (owner, 20 Dec 2026) */
+  body.side-open{overflow:hidden!important;height:100vh}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -6652,7 +6655,7 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
   });
   var lastY=window.scrollY;
   window.addEventListener('scroll',function(){
-    if(Math.abs(window.scrollY-lastY)>120){document.body.classList.remove('side-open');lastY=window.scrollY;}
+    lastY=window.scrollY;
   },{passive:true});
 })();
 </script>
