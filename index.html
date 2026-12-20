@@ -3789,6 +3789,10 @@
   #sideBar{transform:translateX(-105%);transition:transform .32s ease;width:262px}
   body.side-open #sideBar{transform:none;box-shadow:14px 0 44px rgba(43,10,30,.22)}
   #sideToggle{display:grid!important;place-items:center;position:fixed;left:14px;bottom:92px;z-index:80;width:54px;height:54px;border-radius:50%;border:0;background:var(--pink-grad);color:#fff;font-size:1.35rem;box-shadow:0 12px 26px rgba(173,20,87,.4);cursor:pointer}
+
+  /* ☰ button in category nav bar, right under header (owner, 20 Dec 2026) */
+  #whNav #sideToggle{position:static!important;display:grid!important;place-items:center;width:44px;height:44px;flex:none;margin:4px 6px 4px 0;border-radius:12px;background:rgba(255,255,255,.16);box-shadow:none;font-size:1.25rem}
+  #whNav #sideToggle:hover{background:rgba(255,255,255,.28)}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -6637,6 +6641,13 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
   window.addEventListener('scroll',function(){
     if(Math.abs(window.scrollY-lastY)>120){document.body.classList.remove('side-open');lastY=window.scrollY;}
   },{passive:true});
+})();
+</script>
+
+<script>
+(function(){
+  var t=document.getElementById('sideToggle'), nav=document.querySelector('#whNav .wrap');
+  if(t&&nav){nav.insertBefore(t,nav.firstChild);}
 })();
 </script>
 </body>
