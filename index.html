@@ -3317,7 +3317,7 @@
        stays server-side). Fire-and-forget: WhatsApp opens regardless. */
     try {
       if (p.sku && p.price != null && /^(MM-|MMID-|01122$)/.test(p.sku)) {
-        fetch(SUPABASE_URL + "/functions/v1/maxum-order", {
+        fetch(SUPABASE_URL + "/functions/v1/dynamic-responder", {
           method: "POST",
           keepalive: true,
           headers: {
