@@ -12,6 +12,15 @@
 
   gtag('config', 'G-NX9X05C3S8');
 </script>
+<script>
+  /* Hide the embedded catalog until the database answer arrives, so
+     hidden products never flash on screen. Safety timeout reveals the
+     embedded fallback if the database is slow or unreachable. */
+  document.documentElement.classList.add('catalog-loading');
+  window.__catalogLoadTimer = setTimeout(function(){
+    document.documentElement.classList.remove('catalog-loading');
+  }, 3500);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#ad1457" />
@@ -3285,6 +3294,8 @@
   .prod[hidden]{display:none}
   .empty-note{display:none;color:var(--muted);font-weight:600;padding:8px 0 4px}
   .empty-note.show{display:block}
+  .empty-note.catalog-empty{border:1.5px solid var(--line);border-radius:0;background:var(--surface-2,#fff);color:var(--ink,#222);text-align:center;padding:28px 18px;font-size:1.05rem}
+  html.catalog-loading #catGrid,html.catalog-loading #prodGrid,html.catalog-loading #filters,html.catalog-loading .prod-tools,html.catalog-loading .see-more-wrap{visibility:hidden}
   .prod h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .prod .price-ask{font-family:"Poppins",sans-serif;font-weight:800;font-size:.98rem;color:var(--green);line-height:1.35}
   .prod-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px}
@@ -5717,7 +5728,15 @@
       card.hidden = !show;
     });
     countEl.textContent = shown + " / " + matching + " products";
-    document.getElementById("emptyNote").classList.toggle("show", matching === 0);
+    var emptyNote = document.getElementById("emptyNote");
+    if (PRODUCTS.length === 0) {
+      emptyNote.textContent = "New products coming soon — order on WhatsApp at 0311 0485746.";
+      emptyNote.classList.add("catalog-empty");
+    } else {
+      emptyNote.textContent = "No products found — check the name and try again, or ask us on WhatsApp.";
+      emptyNote.classList.remove("catalog-empty");
+    }
+    emptyNote.classList.toggle("show", matching === 0);
     var remaining = matching - shown;
     seeMoreBtn.hidden = remaining <= 0;
     if (remaining > 0) {
@@ -6446,6 +6465,13 @@
       if (!known) CATALOG.push({ name: name, desc: "", icon: GENERIC_CAT_ICON });
     });
     if (activeFilter !== ALL && !present[activeFilter]) activeFilter = ALL;
+    var catalogEmpty = PRODUCTS.length === 0;
+    var catSection = document.getElementById("categories");
+    if (catSection) catSection.hidden = catalogEmpty;
+    var prodTools = document.querySelector("#products .prod-tools");
+    if (prodTools) prodTools.hidden = catalogEmpty;
+    var filtersBox = document.getElementById("filters");
+    if (filtersBox) filtersBox.hidden = catalogEmpty;
     renderCategoryCards();
     renderFilters();
     renderProductCards();
@@ -6453,22 +6479,34 @@
     applyProducts();
     updateOrderUI();
   }
+  function settleCatalogLoading(){
+    if (window.__catalogLoadTimer) clearTimeout(window.__catalogLoadTimer);
+    document.documentElement.classList.remove("catalog-loading");
+  }
   function loadProductsFromDb(){
-    if (!window.fetch) return;
+    if (!window.fetch) { settleCatalogLoading(); return; }
     fetch(SUPABASE_URL + "/rest/v1/products?select=*&active=eq.true&order=sort_order", {
       headers: { apikey: SUPABASE_KEY }
     }).then(function(res){
       if (!res.ok) throw new Error("products " + res.status);
       return res.json();
     }).then(function(rows){
-      if (!Array.isArray(rows) || !rows.length) return; /* keep embedded fallback */
+      if (!Array.isArray(rows)) { settleCatalogLoading(); return; } /* keep embedded fallback */
+      if (!rows.length) {
+        /* Database answered: no active products. Hide the whole catalog
+           (reversible — set active=true again to bring products back). */
+        if (PRODUCTS.length) { PRODUCTS = []; rebuildCatalog(); }
+        settleCatalogLoading();
+        return;
+      }
       var mapped = rows.map(mapDbProduct).map(localizeImgs);
       var sig = function(list){ return list.map(function(x){ return x.sku + ":" + x.price; }).join("|"); };
-      if (sig(mapped) === sig(PRODUCTS)) return; /* unchanged — avoid re-render lag */
+      if (sig(mapped) === sig(PRODUCTS)) { settleCatalogLoading(); return; } /* unchanged — avoid re-render lag */
       PRODUCTS = mapped;
       rebuildCatalog();
+      settleCatalogLoading();
       openProductFromHash(false);
-    }).catch(function(){ /* database unreachable — embedded products stay */ });
+    }).catch(function(){ settleCatalogLoading(); /* database unreachable — embedded products stay */ });
   }
   loadProductsFromDb();
 
