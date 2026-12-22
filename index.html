@@ -3251,10 +3251,12 @@
     var p = selectedProduct();
     var q = qtyValue();
     var pay = paymentValue();
+    var orderRef = "ZD-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 8).toUpperCase();
     var lines = [
       "Hello! I would like to order from Zynub Deals.",
       "",
       "*Order details*",
+      "*Order ref:* " + orderRef,
       "*Product:* " + p.name + (p.size ? " (" + p.size + ")" : ""),
       "*Quantity:* " + q
     ];
@@ -3309,6 +3311,32 @@
           status: "new"
         })
       }).catch(function(){});
+    } catch (err) {}
+
+    /* Automatic Maxum Mart order via Supabase Edge Function (secret key
+       stays server-side). Fire-and-forget: WhatsApp opens regardless. */
+    try {
+      if (p.sku && p.price != null && /^(MM-|MMID-|01122$)/.test(p.sku)) {
+        fetch(SUPABASE_URL + "/functions/v1/maxum-order", {
+          method: "POST",
+          keepalive: true,
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: "Bearer " + SUPABASE_KEY,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            sku: p.sku,
+            quantity: q,
+            customer_name: values.fName,
+            customer_phone: mobile,
+            address: values.fHouse + ", " + values.fStreet + ", " + values.fArea + ", " + values.fCity,
+            city: values.fCity,
+            payment: pay,
+            reference: orderRef
+          })
+        }).catch(function(){});
+      }
     } catch (err) {}
 
     var url = waLink(lines.join("\n"));
