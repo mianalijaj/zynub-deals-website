@@ -1615,6 +1615,27 @@
     .slider-arrow{width:40px;height:40px}
     .pay-chips{grid-template-columns:repeat(3,1fr)}
   }
+
+  /* Hero text lower-left, no arrows, free autoplay (owner, 24 Dec 2026) */
+  .slider-arrow{display:none!important}
+  .slider-counter{display:none!important}
+  .slide::after{height:100%;background:linear-gradient(72deg,rgba(43,10,30,.78) 0%,rgba(43,10,30,.45) 42%,rgba(43,10,30,0) 68%),linear-gradient(0deg,rgba(43,10,30,.72) 0%,rgba(43,10,30,0) 52%)}
+  .slide-info{left:0!important;right:auto!important;bottom:0!important;top:auto!important;
+    width:min(600px,64%);align-items:flex-start!important;justify-content:flex-end;
+    gap:6px!important;padding:22px 28px 28px!important;text-align:left}
+  .slide-text{max-width:100%}
+  .slide-name,.slide.is-model .slide-name{font-size:clamp(1.9rem,4.2vw,3rem)!important;line-height:1.08}
+  .slide-meta{gap:4px!important;margin-top:6px!important}
+  .slide-tagline{font-size:.98rem!important}
+  .slide-from{font-size:1.3rem}
+  .slide-order{margin-top:6px;padding:12px 26px!important;min-height:48px}
+  @media(max-width:760px){
+    .slide-info{width:82%;padding:16px 18px 20px!important}
+    .slide-name,.slide.is-model .slide-name{font-size:clamp(1.65rem,8vw,2.2rem)!important}
+    .slide-tagline{font-size:.9rem!important}
+    .slide-from{font-size:1.15rem}
+    .slide-order{padding:11px 22px!important;min-height:46px}
+  }
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -1688,12 +1709,6 @@
             </span>
           </a>
         </div>
-        <button type="button" class="slider-arrow slider-prev" id="sliderPrev" aria-label="Previous slide">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 6 10 16l10 10"/></svg>
-        </button>
-        <button type="button" class="slider-arrow slider-next" id="sliderNext" aria-label="Next slide">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m12 6 10 10-10 10"/></svg>
-        </button>
         <span class="slider-counter" id="sliderCounter" aria-hidden="true">1 / 5</span>
         <div class="slider-progress" aria-hidden="true"><div class="slider-progress-bar" id="sliderProgressBar"></div></div>
       </div>
@@ -2668,14 +2683,8 @@
       }, 240);
     }
 
-    document.getElementById("sliderPrev").addEventListener("click", function(){ goTo(index - 1, -1); });
-    document.getElementById("sliderNext").addEventListener("click", function(){ goTo(index + 1, 1); });
 
-    /* Pause on hover / focus / tab hidden */
-    slider.addEventListener("mouseenter", function(){ paused = true; stopAuto(); });
-    slider.addEventListener("mouseleave", function(){ paused = false; startAuto(); });
-    slider.addEventListener("focusin", function(){ paused = true; stopAuto(); });
-    slider.addEventListener("focusout", function(){ paused = false; startAuto(); });
+    /* Free autoplay: no arrows, no hover/focus pause (owner, 24 Dec 2026) */
     document.addEventListener("visibilitychange", function(){
       if (document.hidden) stopAuto(); else startAuto();
     });
