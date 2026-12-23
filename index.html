@@ -879,9 +879,9 @@
 
   .prod-sheet{max-width:920px;padding:0;overflow-x:hidden}
   .prod-sheet .sheet-grab{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:5;margin:0;background:rgba(255,255,255,.85)}
-  .prod-detail{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
-  .prod-detail-media{position:relative;background:#f7f7f7;min-width:0;display:flex;align-items:center;justify-content:center}
-  .prod-detail-media>img{width:100%;height:auto;max-height:75vh;object-fit:contain;object-position:center;background:#f7f7f7;display:block}
+  .prod-detail{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;align-items:start}
+  .prod-detail-media{position:relative;background:#f7f7f7;min-width:0;width:100%;aspect-ratio:1/1;max-height:560px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .prod-detail-media>img{width:100%;height:100%;max-height:560px;object-fit:contain;object-position:center;background:#f7f7f7;display:block}
   .prod-detail-cat{position:absolute;top:14px;left:14px;background:rgba(90,10,45,.82);color:#fff;
     font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
   .prod-detail-thumbs{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;flex-wrap:wrap;gap:8px}
@@ -898,8 +898,8 @@
   .prod-detail-desc{color:var(--muted);font-size:1rem;line-height:1.65;margin:14px 0 0}
   .prod-detail-rows{margin:20px 0 0;border-top:1px solid var(--line)}
   .prod-detail-row{display:flex;justify-content:space-between;gap:18px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:.96rem}
-  .prod-detail-row dt{color:var(--muted);font-weight:600}
-  .prod-detail-row dd{margin:0;font-weight:800;color:var(--ink);text-align:right;min-width:0;overflow-wrap:anywhere}
+  .prod-detail-row dt{color:var(--muted);font-weight:600;flex:0 0 auto}
+  .prod-detail-row dd{margin:0;font-weight:800;color:var(--ink);text-align:right;min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
   .prod-detail-note{margin:18px 0 0}
   .prod-detail-buy{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:20px}
   .prod-detail-qty{display:flex;align-items:center;gap:10px}
@@ -933,7 +933,8 @@
   }
   @media(min-width:760px){
     .prod-detail{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)}
-    .prod-detail-media img{aspect-ratio:auto;min-height:100%}
+    .prod-detail-media{aspect-ratio:1/1;max-height:560px}
+    .prod-detail-media>img{width:100%;height:100%;min-height:0}
     .prod-sheet .sheet-grab{display:none}
     .prod-detail-body{padding:32px 32px 30px}
   }
@@ -943,7 +944,8 @@
     .prod-detail-body{padding:20px 18px calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 22px)}
     .prod-detail-body h3{font-size:1.3rem;padding-right:40px}
     .prod-detail-price{font-size:1.45rem}
-    .prod-detail-media img{aspect-ratio:4/2.85}
+    .prod-detail-media{aspect-ratio:1/1;max-height:60vh}
+    .prod-detail-media>img{width:100%;height:100%;max-height:60vh}
     .prod-detail-actions{position:sticky;bottom:0;background:#fff;z-index:3;
       margin:14px -18px 0;padding:12px 18px calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 8px);
       border-top:1px solid var(--line);box-shadow:0 -14px 28px rgba(173,20,87,.10)}
@@ -1345,14 +1347,14 @@
   /* Big highlights instead of category boxes (owner, 20 Dec 2026) */
   #categories .cat-grid{display:none}
   .big-highlights{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-  .big-hl{position:relative;border:0;padding:0;border-radius:28px;overflow:hidden;cursor:pointer;min-height:340px;text-align:left;background:#f7f7f7;box-shadow:0 18px 40px rgba(173,20,87,.16)}
+  .big-hl{position:relative;border:0;padding:0;border-radius:28px;overflow:hidden;cursor:pointer;min-height:300px;text-align:left;background:#f7f7f7;box-shadow:0 18px 40px rgba(173,20,87,.16)}
   .big-hl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#f7f7f7}
   .big-hl .hl-grad{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(90,8,45,.82))}
   .big-hl .hl-txt{position:absolute;left:26px;right:26px;bottom:24px;color:#fff}
   .big-hl h3{font-family:Poppins,sans-serif;font-size:2rem;margin:0 0 4px;color:#fff}
   .big-hl p{margin:0 0 10px;opacity:.92}
   .big-hl .hl-go{display:inline-block;background:#fff;color:#ad1457;font-family:Poppins,sans-serif;font-weight:700;padding:9px 18px;border-radius:999px}
-  @media(max-width:700px){.big-highlights{grid-template-columns:1fr}.big-hl{min-height:280px}.big-hl h3{font-size:1.65rem}}
+  @media(max-width:700px){.big-highlights{grid-template-columns:1fr}.big-hl{min-height:240px}.big-hl h3{font-size:1.65rem}}
 
   .cart-btn{position:relative;display:grid;place-items:center;width:52px;height:52px;background:none;color:#c2185b;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
   .cart-btn svg{width:36px;height:36px}
@@ -1678,7 +1680,7 @@
       <div class="hero-slider" id="heroSlider" aria-roledescription="carousel" aria-label="Slideshow of featured categories — tap a slide to shop">
         <div class="slider-viewport" id="sliderViewport">
           <a class="slide" id="slideLink" href="#products">
-            <span class="slide-ph"><img id="slideImg" src="https://maxummart.com/assets/img/products/bnb-sun-block-daily-sun-protection-cream-for-outdoors-1.webp" alt="Beauty model applying face cream on a pink background" fetchpriority="high" decoding="async" draggable="false"><span class="slide-cat" id="slideCat"></span></span>
+            <span class="slide-ph"><img id="slideImg" src="img/slide-model-beauty.jpg" alt="Beauty model applying face cream on a pink background" fetchpriority="high" decoding="async" draggable="false"><span class="slide-cat" id="slideCat"></span></span>
             <span class="slide-info"><span class="slide-text">
               <span class="slide-name" id="slideName"></span>
               <span class="slide-meta" id="slideMeta"></span></span>
@@ -2569,17 +2571,17 @@
   /* Hero slider — category slides, auto-play + swipe */
   (function(){
     var MODELS = [
-      { img:"https://maxummart.com/assets/img/products/bnb-sun-block-daily-sun-protection-cream-for-outdoors-1.webp", fit:"contain", cat:"Beauty & Skincare", from:639, chip:"Beauty & Skincare", headline:"Your glow, delivered home", tagline:"61 beauty and skincare products — order at home, pay on delivery.", alt:"BNB Sunscreen SPF 60", pos:"50% 50%" },
-      { img:"https://maxummart.com/assets/img/products/16-in1-vegetable-cutter-ai-1.webp", fit:"contain", cat:"Kitchen & Home", from:659, chip:"Kitchen & Home", headline:"A smarter kitchen", tagline:"56 kitchen and home essentials, delivered to your door.", alt:"16 in 1 vegetable cutter", pos:"50% 50%" },
-      { img:"https://maxummart.com/assets/img/products/keratin-hair-mask-1000ml-large-size-mask-for-routine-care-1.webp", fit:"contain", cat:"Hair Care & Styling", from:679, chip:"Hair Care & Styling", headline:"Hair care for every day", tagline:"Shampoo bars, stylers and hair care essentials.", alt:"Keratin Hair Mask", pos:"50% 50%" },
-      { img:"https://maxummart.com/assets/img/products/3in1-flawless-hair-remover-eyebrow-trimmer-portable-grooming-1.webp", fit:"contain", cat:"Personal Care & Grooming", from:639, chip:"Personal Care & Grooming", headline:"Daily care, made easy", tagline:"Grooming essentials for every day.", alt:"3in1 Flawless Hair Remover", pos:"50% 50%" },
-      { img:"https://maxummart.com/assets/img/products/gel-egg-sitter-seat-cushion-for-hips-and-tailbone-ai-1.webp", fit:"contain", cat:"Health & Wellness", from:659, chip:"Health & Wellness", headline:"Comfort for every day", tagline:"Wellness and comfort essentials for home.", alt:"Gel seat cushion", pos:"50% 50%" },
-      { img:"https://maxummart.com/assets/img/products/x5-hd-1080p-mini-wifi-camera-with-night-vision-for-home-1.webp", fit:"contain", cat:"Gadgets & Electronics", from:859, chip:"Gadgets & Electronics", headline:"Handy gadgets", tagline:"Useful gadgets for home and travel.", alt:"Mini WiFi camera", pos:"50% 50%" },
-      { img:"https://maxummart.com/assets/img/products/magnetic-building-blocks-for-kids-42-pcs-play-set-1.webp", fit:"contain", cat:"Baby & Kids", from:639, chip:"Baby & Kids", headline:"For your little ones", tagline:"Baby and kids essentials delivered home.", alt:"Magnetic building blocks for kids", pos:"50% 50%" },
-      { img:"https://maxummart.com/assets/img/products/janan-sport-perfume-fresh-everyday-fragrance-for-daily-wear-1.webp", fit:"contain", cat:"Fragrance & Oils", from:839, chip:"Fragrance & Oils", headline:"Fragrance for every day", tagline:"Perfumes for daily wear and special occasions.", alt:"Janan Sport Perfume", pos:"50% 50%" },
-      { img:"https://maxummart.com/assets/img/products/dust-mite-controller-household-dust-control-solution-1.webp", fit:"contain", cat:"Cleaning & Household", from:649, chip:"Cleaning & Household", headline:"A cleaner home", tagline:"Cleaning helpers for every corner.", alt:"Handheld dust cleaner", pos:"50% 50%" },
-      { img:"https://maxummart.com/assets/img/products/smart-ceiling-light-fan-ceiling-fan-with-light-for-rooms-1.webp", fit:"contain", cat:"Lighting & Fans", from:949, chip:"Lighting & Fans", headline:"Bright and comfortable", tagline:"Lights and fans for home comfort.", alt:"Ceiling light fan", pos:"50% 50%" },
-      { img:"https://maxummart.com/assets/img/products/mini-air-cooler-pro-ai-1.webp", fit:"contain", cat:"All products", chip:"Zynub Deals", headline:"300+ products, one store", tagline:"Only Rs 200 advance — remaining on delivery, all Pakistan.", alt:"Mini Air Cooler Pro", pos:"50% 50%" }
+      { img:"img/slide-model-beauty.jpg", fit:"cover", cat:"Beauty & Skincare", from:639, chip:"Beauty & Skincare", headline:"Your glow, delivered home", tagline:"61 beauty and skincare products — order at home, pay on delivery.", alt:"Woman applying face cream", pos:"72% 50%" },
+      { img:"img/slide-model-kitchen.jpg", fit:"cover", cat:"Kitchen & Home", from:659, chip:"Kitchen & Home", headline:"A smarter kitchen", tagline:"56 kitchen and home essentials, delivered to your door.", alt:"Woman cooking in a bright kitchen", pos:"72% 50%" },
+      { img:"img/slide-model-hair.jpg", fit:"cover", cat:"Hair Care & Styling", from:679, chip:"Hair Care & Styling", headline:"Hair care for every day", tagline:"Shampoo bars, stylers and hair care essentials.", alt:"Woman with long healthy hair", pos:"72% 50%" },
+      { img:"img/slide-model-personal-care.jpg", fit:"cover", cat:"Personal Care & Grooming", from:639, chip:"Personal Care & Grooming", headline:"Daily care, made easy", tagline:"Grooming essentials for every day.", alt:"Woman at a vanity mirror", pos:"72% 50%" },
+      { img:"img/slide-model-health.jpg", fit:"cover", cat:"Health & Wellness", from:659, chip:"Health & Wellness", headline:"Comfort for every day", tagline:"Wellness and comfort essentials for home.", alt:"Woman relaxing at home", pos:"72% 50%" },
+      { img:"img/slide-model-gadgets.jpg", fit:"cover", cat:"Gadgets & Electronics", from:859, chip:"Gadgets & Electronics", headline:"Handy gadgets", tagline:"Useful gadgets for home and travel.", alt:"Man using a smart gadget", pos:"72% 50%" },
+      { img:"img/slide-model-baby-kids.jpg", fit:"cover", cat:"Baby & Kids", from:639, chip:"Baby & Kids", headline:"For your little ones", tagline:"Baby and kids essentials delivered home.", alt:"Mother and toddler playing with blocks", pos:"72% 50%" },
+      { img:"img/slide-model-fragrance.jpg", fit:"cover", cat:"Fragrance & Oils", from:839, chip:"Fragrance & Oils", headline:"Fragrance for every day", tagline:"Perfumes for daily wear and special occasions.", alt:"Woman holding a perfume bottle", pos:"72% 50%" },
+      { img:"img/slide-model-cleaning.jpg", fit:"cover", cat:"Cleaning & Household", from:649, chip:"Cleaning & Household", headline:"A cleaner home", tagline:"Cleaning helpers for every corner.", alt:"Woman cleaning a bright home", pos:"72% 50%" },
+      { img:"img/slide-model-lighting.jpg", fit:"cover", cat:"Lighting & Fans", from:949, chip:"Lighting & Fans", headline:"Bright and comfortable", tagline:"Lights and fans for home comfort.", alt:"Family in a warmly lit living room", pos:"72% 50%" },
+      { img:"img/slide-model-general.jpg", fit:"cover", cat:"All products", chip:"Zynub Deals", headline:"300+ products, one store", tagline:"Only Rs 200 advance — remaining on delivery, all Pakistan.", alt:"Family receiving shopping parcels at home", pos:"72% 50%" }
     ];
     /* Only the five model slides */
     var SLIDES = MODELS.map(function(m){ return { model: m }; });
