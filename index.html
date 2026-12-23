@@ -1632,6 +1632,78 @@
     body.order-open #order-form{padding:0!important;background:#fff}
     body.order-open #order-form>.wrap{max-width:none;min-height:100dvh;padding:20px 14px calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 18px)!important;box-shadow:none}
   }
+
+  /* Palette management: Deep Purple + Rose Pink + Gold + White (owner approved research, 24 Dec 2026)
+     Green reserved for herbal/WhatsApp trust cues; brown/dull-orange avoided, grey minimized. */
+  :root{
+    --purple:#4a145a; --purple-deep:#2b0a1e; --rose:#c2185b; --rose-bright:#e91e7f;
+    --gold:#c9a227; --gold-bright:#ffd54f; --gold-soft:#f3d97b; --herbal:#1e7a46;
+    --bg:#fff9fb; --surface:#ffffff; --surface-2:#fde9f1;
+    --ink:#33162e; --muted:#7a5566; --line:#f0d3df;
+    --shadow:0 18px 40px rgba(74,20,90,.14);
+  }
+  body{background:#fff9fb}
+  /* Purple primary: headings, brand, nav, footer */
+  h1,h2,h3,.sec-head h2,.cat-card h3,.prod h3,.brand-slogan,.hero-slogan{color:var(--purple)}
+  .hero h1 .hl,.hero-slogan .slogan-hl{color:var(--rose)}
+  .hero h1 .hl::after{background:linear-gradient(90deg,#f8bbd0,var(--gold-soft))}
+  header{background:#fff;border-bottom:3px solid var(--gold)}
+  #announceBar{background:var(--purple-deep);border-bottom:2px solid var(--gold)}
+  #announceBar a{color:var(--gold-bright)}
+  #whNav{background:linear-gradient(90deg,var(--purple) 0%,#7a1459 55%,var(--rose) 100%);
+    border-bottom:3px solid var(--gold);box-shadow:0 4px 14px rgba(74,20,90,.28)}
+  #whNav button:hover,#whNav button.active{border-bottom-color:var(--gold-bright)}
+  .trust-line{border-bottom:2px solid var(--gold-soft)}
+  .trust-line b{color:var(--purple)}
+  footer{background:var(--purple-deep);border-top:3px solid var(--gold)}
+  footer .foot-cols h4{color:var(--gold-bright)}
+  footer .foot-cols a:hover,footer a:hover{color:var(--gold-bright);opacity:1}
+  .foot-copy{border-top:1px solid rgba(255,213,79,.35)}
+  /* Rose pink accents / buttons, gold edge */
+  .btn-wa,.btn-dark,.prod .btn,.order-submit,#cartCheckout{
+    background:linear-gradient(135deg,var(--rose-bright),var(--rose))!important;
+    border-bottom:3px solid var(--gold)!important;
+    box-shadow:0 10px 22px rgba(194,24,91,.28)}
+  .btn-wa:hover,.btn-dark:hover,.prod .btn:hover{
+    background:linear-gradient(135deg,var(--rose),var(--purple))!important}
+  .chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--purple),var(--rose));
+    border-color:var(--gold);box-shadow:0 8px 18px rgba(74,20,90,.28)}
+  .chip:hover{border-color:var(--rose);color:var(--purple)}
+  #sideToggle{background:linear-gradient(135deg,var(--purple),var(--rose))!important}
+  /* Gold touches: price, badges, dividers */
+  .prod .price,.slide-price,.prod-detail-price,.prod-related-item .rel-price,
+  .selected-product .sp-price,.share-prod-price,.adm-prod-price{
+    color:var(--purple);border-bottom:3px solid var(--gold);padding-bottom:1px}
+  .prod .price-ask{color:var(--rose)}
+  .sec-head h2::after{background:linear-gradient(90deg,var(--purple),var(--rose),var(--gold-bright));width:84px}
+  .sec-tag{color:var(--rose)}
+  .sec-tag::before{content:"";display:inline-block;width:22px;height:3px;background:var(--gold);
+    vertical-align:middle;margin-right:8px}
+  .slide .slide-cat{background:var(--gold-bright);color:var(--purple-deep)}
+  .price-tag{background:var(--gold-bright);color:var(--purple-deep);border:1px solid var(--gold)}
+  .pay-badge{border-color:var(--gold);color:var(--purple)}
+  footer .pay-badge{background:#3d1230;color:#fff;border-color:var(--gold)}
+  .adm-badge{background:var(--purple)}
+  .cart-badge{background:var(--rose);border-color:var(--gold-bright)}
+  .pill{border-color:var(--gold-soft)} .pill .dot{background:var(--gold)}
+  .cat-card{border-top:3px solid var(--gold-soft)}
+  .cat-card:hover{border-color:var(--rose);border-top-color:var(--gold);
+    box-shadow:0 14px 30px rgba(74,20,90,.16)}
+  .cat-card .go{color:var(--rose)}
+  .card,.prod{border-color:#f0d3df}
+  .card:hover,.prod:hover{box-shadow:0 14px 30px rgba(74,20,90,.18)}
+  .trust-item{border-top:3px solid var(--gold-soft)}
+  .trust-item h4{color:var(--purple)}
+  /* White/pastel instead of grey image wells */
+  .prod .ph,.prod .ph img,.selected-product img,.prod-detail-media,.prod-detail-media>img,
+  .prod-detail-media .prod-detail-thumb img,.prod-related-item img,.share-prod img,
+  .hero-slider,.slide .slide-ph,.slide .slide-ph img,.big-hl,.big-hl img{background:#fff5f8}
+  /* Herbal green only for WhatsApp / natural trust cues */
+  .float-wa{border:2px solid var(--gold-soft)}
+  /* Inputs focus purple/gold, no dull grey */
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-soft);border-color:var(--purple)!important}
+  /* Admin shipped pill: remove brown tone */
+  .adm-pill-shipped{background:#fdf0d5;color:#7a5c00}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
