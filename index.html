@@ -1414,6 +1414,8 @@
   /* Warehouse theme style (owner reference, 20 Dec 2026) */
   body{background:#f4f4f6}
   #announceBar{background:#2b0a1e;font-size:.82rem;letter-spacing:.02em}
+  #announceBar a{color:#ffd54f;font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+  #announceBar a:hover{color:#fff}
   header{background:#fff;box-shadow:0 2px 14px rgba(43,10,30,.10)}
   #whNav{background:linear-gradient(90deg,#4a145a,#ad1457);position:relative;z-index:60;box-shadow:0 4px 14px rgba(74,20,90,.25)}
   #whNav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 12px}
@@ -4398,7 +4400,7 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
 (function(){
   // Announcement bar
   var bar=document.createElement('div'); bar.id='announceBar';
-  bar.textContent='Delivery across Pakistan in 3\u20135 working days  \u2022  Order on WhatsApp';
+  bar.innerHTML='Delivery across Pakistan in 3\u20135 working days  \u2022  Order on WhatsApp  \u2022  <a href=\"https://zynubdeals.dpdns.org/\">zynubdeals.dpdns.org</a>';
   document.body.insertBefore(bar,document.body.firstChild);
   // Header search icon next to cart
   var cart=document.querySelector('.cart-btn');
@@ -4418,13 +4420,13 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
     footer.parentNode.insertBefore(ts,footer);
     // Footer columns
     var cols=document.createElement('div'); cols.className='wrap foot-cols';
-    cols.innerHTML='<div><h4>Zynub Deals</h4><span>No More Bazaar Trips</span><span>Online store serving all Pakistan.</span><span>Beauty, kitchen, home and gadget essentials delivered across Pakistan in 3–5 working days.</span><span>For skin and hair products, results vary from person to person; patch test before use.</span></div>'
+    cols.innerHTML='<div><h4>Zynub Deals</h4><span>No More Bazaar Trips</span><a href="https://zynubdeals.dpdns.org/">zynubdeals.dpdns.org</a><span>Online store serving all Pakistan.</span><span>Beauty, kitchen, home and gadget essentials delivered across Pakistan in 3–5 working days.</span><span>For skin and hair products, results vary from person to person; patch test before use.</span></div>'
       +'<div><h4>Shop</h4>'+["Beauty & Skincare","Kitchen & Home","Hair Care & Styling","Gadgets & Electronics","Baby & Kids","Fragrance & Oils"].map(function(c){return '<a href="#" data-cat="'+c+'">'+c+'</a>'}).join('')+'</div>'
       +'<div><h4>Customer Care</h4><a href="https://wa.me/923110485746?text='+encodeURIComponent('Assalam o Alaikum! I want to track my order.')+'" target="_blank" rel="noopener">Track Order on WhatsApp</a><a href="#" data-policy="terms">Terms &amp; Conditions</a><a href="#" data-policy="privacy">Privacy Policy</a><a href="https://wa.me/923110485746" target="_blank" rel="noopener">Get Offers on WhatsApp</a></div>'
       +'<div><h4>Contact</h4><a href="https://wa.me/923110485746" target="_blank" rel="noopener">WhatsApp orders: 0311 0485746</a><span>Mon–Sat, 9 AM–9 PM PKT</span><span>JazzCash / Easypaisa advance: 0307 6785960</span><span>Account title is confirmed on WhatsApp before you pay. Never pay any other number.</span><span>Pakistan</span></div>';
     footer.appendChild(cols);
     var pay=document.createElement('div'); pay.className='wrap';
-    pay.innerHTML='<div class="pay-row"><span class="pay-badge">💵 Cash on Delivery</span><span class="pay-badge">📱 JazzCash</span><span class="pay-badge">📱 Easypaisa</span></div><div class="foot-copy">© 2026 Zynub Deals — No More Bazaar Trips</div>';
+    pay.innerHTML='<div class="pay-row"><span class="pay-badge">💵 Cash on Delivery</span><span class="pay-badge">📱 JazzCash</span><span class="pay-badge">📱 Easypaisa</span></div><div class="foot-copy">© 2026 Zynub Deals — No More Bazaar Trips — <a href="https://zynubdeals.dpdns.org/" style="color:inherit;font-weight:700">zynubdeals.dpdns.org</a></div>';
     footer.appendChild(pay);
     cols.addEventListener('click',function(e){
       var a=e.target.closest('a[data-cat]'); 
