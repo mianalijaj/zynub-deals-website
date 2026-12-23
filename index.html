@@ -911,6 +911,26 @@
   .prod-detail-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
   .prod-detail-actions .btn{flex:1 1 200px;min-height:56px;font-size:1rem}
   .prod-sheet-close{position:absolute;top:14px;right:14px;z-index:6;box-shadow:0 8px 20px rgba(90,10,45,.18)}
+  .prod-sheet-back{position:absolute;top:14px;left:14px;z-index:6;display:inline-flex;align-items:center;gap:7px;
+    min-height:44px;padding:9px 15px;border:1px solid var(--line);background:#fff;color:var(--green-dark);
+    font-family:"Poppins",sans-serif;font-weight:700;font-size:.92rem;cursor:pointer;box-shadow:0 8px 20px rgba(90,10,45,.18)}
+  .prod-sheet-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .prod-detail-cat{top:68px}
+  .prod-detail-desc{white-space:pre-line}
+  .prod-related{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+  .prod-related h4{margin:0 0 12px;font-family:"Poppins",sans-serif;font-size:1.05rem;color:var(--ink)}
+  .prod-related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .prod-related-item{display:flex;flex-direction:column;gap:7px;padding:8px;border:1px solid var(--line);
+    background:#fff;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+  .prod-related-item img{width:100%;aspect-ratio:1/1;object-fit:contain;object-position:center;background:#f7f7f7;display:block}
+  .prod-related-item .rel-name{font-size:.86rem;font-weight:700;line-height:1.35}
+  .prod-related-item .rel-price{font-family:"Poppins",sans-serif;font-weight:800;color:var(--green);font-size:.95rem}
+  @media(min-width:760px){.prod-related-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:760px){
+    #prodOverlay{align-items:stretch;background:#fff;backdrop-filter:none}
+    #prodOverlay .prod-sheet{width:100%;max-width:none;height:100dvh;max-height:100dvh;border-radius:0}
+    #prodOverlay .sheet-grab{display:none}
+  }
   @media(min-width:760px){
     .prod-detail{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)}
     .prod-detail-media img{aspect-ratio:auto;min-height:100%}
@@ -1936,6 +1956,10 @@
 <div class="sheet-overlay" id="prodOverlay" hidden>
   <div class="sheet prod-sheet" role="dialog" aria-modal="true" aria-labelledby="prodSheetTitle">
     <div class="sheet-grab" aria-hidden="true"></div>
+    <button type="button" class="prod-sheet-back" id="prodSheetBack">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 6 10 16l10 10"/></svg>
+      <span>Back to products</span>
+    </button>
     <button type="button" class="sheet-close prod-sheet-close" id="prodSheetClose" aria-label="Close product details">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9l14 14M23 9L9 23"/></svg>
     </button>
@@ -1974,6 +1998,10 @@
             <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
             <span>Ask on WhatsApp</span>
           </a>
+        </div>
+        <div class="prod-related" id="prodRelated" hidden>
+          <h4>Related products</h4>
+          <div class="prod-related-grid" id="prodRelatedGrid"></div>
         </div>
       </div>
     </div>
@@ -2485,17 +2513,17 @@
   /* Hero slider — category slides, auto-play + swipe */
   (function(){
     var MODELS = [
-      { img:"img/slide-skin.jpg", cat:"Beauty & Skincare", chip:"Beauty & Skincare", headline:"Your glow, delivered home", tagline:"No More Bazaar Trips — order at home, pay on delivery.", alt:"Beauty and skincare", pos:"50% 30%" },
-      { img:"img/slide-makeup.jpg", cat:"Kitchen & Home", chip:"Kitchen & Home", headline:"A smarter kitchen", tagline:"Handy kitchen and home essentials, delivered home.", alt:"Kitchen and home essentials", pos:"50% 30%" },
+      { img:"img/slide-skin.jpg", cat:"Beauty & Skincare", chip:"Beauty & Skincare", headline:"Your glow, delivered home", tagline:"61 beauty and skincare products — order at home, pay on delivery.", alt:"Beauty and skincare", pos:"50% 30%" },
+      { img:"https://maxummart.com/assets/img/products/16-in1-vegetable-cutter-ai-1.webp", fit:"contain", cat:"Kitchen & Home", chip:"Kitchen & Home", headline:"A smarter kitchen", tagline:"56 kitchen and home essentials, delivered to your door.", alt:"16 in 1 vegetable cutter", pos:"50% 50%" },
+      { img:"img/slide-hair.jpg", cat:"Hair Care & Styling", chip:"Hair Care & Styling", headline:"Hair care for every day", tagline:"Shampoo bars, stylers and hair care essentials.", alt:"Hair care and styling", pos:"50% 30%" },
       { img:"img/slide-lips.jpg", cat:"Personal Care & Grooming", chip:"Personal Care & Grooming", headline:"Daily care, made easy", tagline:"Grooming essentials for every day.", alt:"Personal care and grooming", pos:"50% 30%" },
-      { img:"img/slide-hair.jpg", cat:"Hair Care & Styling", chip:"Hair Care & Styling", headline:"Long, shiny, healthy hair", tagline:"Hair oils, serums and care for beautiful hair.", alt:"Hair care and styling", pos:"50% 30%" },
+      { img:"https://maxummart.com/assets/img/products/gel-egg-sitter-seat-cushion-for-hips-and-tailbone-ai-1.webp", fit:"contain", cat:"Health & Wellness", chip:"Health & Wellness", headline:"Comfort for every day", tagline:"Wellness and comfort essentials for home.", alt:"Gel seat cushion", pos:"50% 50%" },
+      { img:"https://maxummart.com/assets/img/products/x5-hd-1080p-mini-wifi-camera-with-night-vision-for-home-1.webp", fit:"contain", cat:"Gadgets & Electronics", chip:"Gadgets & Electronics", headline:"Handy gadgets", tagline:"Useful gadgets for home and travel.", alt:"Mini WiFi camera", pos:"50% 50%" },
+      { img:"https://maxummart.com/assets/img/products/magnetic-building-blocks-for-kids-42-pcs-play-set-1.webp", fit:"contain", cat:"Baby & Kids", chip:"Baby & Kids", headline:"For your little ones", tagline:"Baby and kids essentials delivered home.", alt:"Magnetic building blocks for kids", pos:"50% 50%" },
       { img:"img/slide-perfume.jpg", cat:"Fragrance & Oils", chip:"Fragrance & Oils", headline:"Fragrance for every day", tagline:"Perfumes for daily wear and special occasions.", alt:"Fragrance and oils", pos:"50% 30%" },
-      { img:"img/slide-suit.jpg", cat:"Baby & Kids", chip:"Baby & Kids", headline:"For your little ones", tagline:"Everyday baby and kids essentials delivered home.", alt:"Baby and kids essentials", pos:"50% 30%" },
-      { img:"img/slide-handbag.jpg", cat:"Gadgets & Electronics", chip:"Gadgets & Electronics", headline:"Handy gadgets", tagline:"Useful gadgets for home and travel.", alt:"Gadgets and electronics", pos:"50% 30%" },
-      { img:"img/slide-winter.jpg", cat:"Lighting & Fans", chip:"Lighting & Fans", headline:"Bright and comfortable", tagline:"Lights and fans for home comfort.", alt:"Lighting and fans", pos:"50% 30%" },
-      { img:"img/slide-makeup.jpg", cat:"Health & Wellness", chip:"Health & Wellness", headline:"Everyday wellness", tagline:"Comfort and wellness essentials for home.", alt:"Health and wellness", pos:"50% 30%" },
-      { img:"img/slide-skin.jpg", cat:"Cleaning & Household", chip:"Cleaning & Household", headline:"A cleaner home", tagline:"Cleaning helpers for every corner.", alt:"Cleaning and household", pos:"50% 30%" },
-      { img:"img/slide-hair.jpg", cat:"Tools & DIY", chip:"Tools & DIY", headline:"Fix it yourself", tagline:"Practical tools for small jobs at home.", alt:"Tools and DIY", pos:"50% 30%" }
+      { img:"https://maxummart.com/assets/img/products/dust-mite-controller-household-dust-control-solution-1.webp", fit:"contain", cat:"Cleaning & Household", chip:"Cleaning & Household", headline:"A cleaner home", tagline:"Cleaning helpers for every corner.", alt:"Handheld dust cleaner", pos:"50% 50%" },
+      { img:"https://maxummart.com/assets/img/products/smart-ceiling-light-fan-ceiling-fan-with-light-for-rooms-1.webp", fit:"contain", cat:"Lighting & Fans", chip:"Lighting & Fans", headline:"Bright and comfortable", tagline:"Lights and fans for home comfort.", alt:"Ceiling light fan", pos:"50% 50%" },
+      { img:"img/slide-makeup.jpg", cat:"All products", chip:"Zynub Deals", headline:"300+ products, one store", tagline:"Only Rs 200 advance — remaining on delivery, all Pakistan.", alt:"Zynub Deals online store", pos:"50% 30%" }
     ];
     /* Only the five model slides */
     var SLIDES = MODELS.map(function(m){ return { model: m }; });
@@ -2536,6 +2564,8 @@
       img.src = m.img;
       img.alt = m.alt;
       img.style.objectPosition = m.pos;
+      img.style.objectFit = m.fit || "cover";
+      img.style.background = m.fit ? "#f7f7f7" : "";
       catEl.textContent = m.chip;
       nameEl.textContent = m.headline;
       metaEl.innerHTML = '<span class="slide-tagline">' + esc(m.tagline) + "</span>";
@@ -2953,6 +2983,12 @@
     });
   }
   var detailTrigger = null;
+  var detailReturnScroll = null;   /* list scroll position to restore on close */
+  var detailHistoryDepth = 0;      /* history entries pushed for this detail session */
+  var detailSuppressHash = false;  /* ignore the hashchange our own close causes */
+  function detailHashFor(p, idx){
+    return "#product-" + (p && p.sku ? encodeURIComponent(p.sku) : String(idx + 1));
+  }
 
   function detailQtyValue(){
     var input = document.getElementById("detailQty");
@@ -2981,11 +3017,13 @@
     }
   }
 
-  function openProductDetail(idx, trigger){
+  function openProductDetail(idx, trigger, opts){
     var p = PRODUCTS[idx];
     if (!p) return;
+    opts = opts || {};
+    if (prodOverlay.hidden) detailReturnScroll = window.scrollY || 0;
     detailIndex = idx;
-    detailTrigger = trigger || null;
+    if (trigger) detailTrigger = trigger;
     var img = document.getElementById("prodDetailImg");
     img.src = p.img;
     img.alt = p.name + " photo";
@@ -3012,7 +3050,12 @@
     if (p.sku) rows += '<div class="prod-detail-row"><dt>Product code</dt><dd>' + esc(p.sku) + "</dd></div>";
     rows += '<div class="prod-detail-row"><dt>Price</dt><dd>' +
       (p.price == null ? "Confirmed on WhatsApp" : rs(p.price)) + "</dd></div>";
-    rows += '<div class="prod-detail-row"><dt>Delivery</dt><dd>To your home — order confirmed on WhatsApp</dd></div>';
+    if (p.price != null) {
+      var adv = Math.min(200, p.price);
+      rows += '<div class="prod-detail-row"><dt>Advance to confirm</dt><dd>' + rs(adv) + "</dd></div>";
+      rows += '<div class="prod-detail-row"><dt>Remaining on delivery</dt><dd>' + rs(p.price - adv) + "</dd></div>";
+    }
+    rows += '<div class="prod-detail-row"><dt>Delivery</dt><dd>3–5 working days — charges confirmed on WhatsApp</dd></div>';
     document.getElementById("prodDetailRows").innerHTML = rows;
     document.getElementById("detailQty").value = "1";
     document.getElementById("prodDetailAsk").href = waLink(
@@ -3020,9 +3063,29 @@
       (p.size ? " (" + p.size + ")" : "") +
       (p.sku ? " [Code: " + p.sku + "]" : "") +
       (p.price == null ? ". Please confirm the price." : " — " + rs(p.price) + "."));
+    /* Related products: same category, up to 4 */
+    var relWrap = document.getElementById("prodRelated");
+    var relGrid = document.getElementById("prodRelatedGrid");
+    var related = [];
+    PRODUCTS.forEach(function(rp, ri){
+      if (ri !== idx && rp.cat === p.cat && related.length < 4) related.push(ri);
+    });
+    relWrap.hidden = !related.length;
+    relGrid.innerHTML = related.map(function(ri){
+      var rp = PRODUCTS[ri];
+      return '<button type="button" class="prod-related-item" data-related-index="' + ri +
+        '" aria-label="View details: ' + esc(rp.name) + '"><img src="' + esc(rp.img) +
+        '" alt="" loading="lazy" decoding="async"><span class="rel-name">' + esc(rp.name) +
+        '</span><span class="rel-price">' +
+        (rp.price == null ? "Price on WhatsApp" : rs(rp.price)) + "</span></button>";
+    }).join("");
     updateDetailTotal();
-    /* Put this product in the address bar so the link can be copied/shared */
-    try { history.replaceState(null, "", "#product-" + (idx + 1)); } catch (err) {}
+    /* Put this product in the address bar (#product-<sku>) and push a
+       history entry so the browser Back button closes the detail */
+    var hash = detailHashFor(p, idx);
+    if (!opts.fromHash && location.hash !== hash) {
+      try { history.pushState({ zdProduct: hash }, "", hash); detailHistoryDepth++; } catch (err) {}
+    }
     prodOverlay.hidden = false;
     prodOverlay.querySelector(".prod-sheet").scrollTop = 0;
     requestAnimationFrame(function(){ prodOverlay.classList.add("open"); });
@@ -3030,15 +3093,36 @@
     document.getElementById("prodSheetClose").focus();
   }
 
-  function closeProductDetail(returnFocus){
-    if (/^#product-\d+$/.test(location.hash)) {
-      try { history.replaceState(null, "", "#products"); } catch (err) {}
-    }
+  function hideProductDetail(returnFocus){
     prodOverlay.classList.remove("open");
     document.body.classList.remove("sheet-open");
     setTimeout(function(){ prodOverlay.hidden = true; }, 220);
+    if (detailReturnScroll != null) {
+      var y = detailReturnScroll;
+      detailReturnScroll = null;
+      requestAnimationFrame(function(){ window.scrollTo(0, y); });
+    }
     if (returnFocus !== false && detailTrigger) detailTrigger.focus();
     detailTrigger = null;
+    detailIndex = null;
+  }
+  function closeProductDetail(returnFocus){
+    /* If we pushed history entries, step back through them so the
+       browser Back/Forward buttons stay in sync; the hashchange
+       handler hides the detail when the product hash is gone. */
+    if (detailHistoryDepth > 0) {
+      var depth = detailHistoryDepth;
+      detailHistoryDepth = 0;
+      detailSuppressHash = true;
+      try { history.go(-depth); } catch (err) {}
+      setTimeout(function(){ detailSuppressHash = false; }, 60);
+      hideProductDetail(returnFocus);
+      return;
+    }
+    if (/^#product-/.test(location.hash)) {
+      try { history.replaceState(null, "", "#products"); } catch (err) {}
+    }
+    hideProductDetail(returnFocus);
   }
 
   /* Whole card opens details — except its Order now button */
@@ -3088,6 +3172,12 @@
     media.addEventListener("dragstart", function(e){ e.preventDefault(); });
   })();
   document.getElementById("prodSheetClose").addEventListener("click", function(){ closeProductDetail(true); });
+  document.getElementById("prodSheetBack").addEventListener("click", function(){ closeProductDetail(true); });
+  document.getElementById("prodRelatedGrid").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest(".prod-related-item") : null;
+    if (!btn) return;
+    openProductDetail(Number(btn.getAttribute("data-related-index")), btn);
+  });
   prodOverlay.addEventListener("click", function(e){ if (e.target === prodOverlay) closeProductDetail(true); });
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && !prodOverlay.hidden) closeProductDetail(true);
@@ -3111,7 +3201,12 @@
     if (detailIndex == null) return;
     var idx = detailIndex;
     fQty.value = String(detailQtyValue());
-    closeProductDetail(false);
+    detailReturnScroll = null;
+    detailHistoryDepth = 0;
+    if (/^#product-/.test(location.hash)) {
+      try { history.replaceState(null, "", "#order-form"); } catch (err) {}
+    }
+    hideProductDetail(false);
     selectProductForOrder(idx, true);
   });
 
@@ -3145,18 +3240,40 @@
     });
   }
   /* Open the shared product when arriving on a #product-N link */
+  function productIndexFromHash(){
+    var m = /^#product-(.+)$/.exec(location.hash);
+    if (!m) return -1;
+    var key = m[1];
+    try { key = decodeURIComponent(key); } catch (err) {}
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      if (PRODUCTS[i].sku && PRODUCTS[i].sku.toLowerCase() === key.toLowerCase()) return i;
+    }
+    if (/^\d+$/.test(key)) {
+      var idx = Number(key) - 1;
+      if (PRODUCTS[idx]) return idx;
+    }
+    return -1;
+  }
   function openProductFromHash(scrollFirst){
-    var m = /^#product-(\d+)$/.exec(location.hash);
-    if (!m) return;
-    var idx = Number(m[1]) - 1;
-    if (!PRODUCTS[idx]) return;
+    var idx = productIndexFromHash();
+    if (idx < 0) return;
     if (scrollFirst) {
       var sec = document.getElementById("products");
       if (sec) sec.scrollIntoView();
     }
-    openProductDetail(idx, null);
+    openProductDetail(idx, null, { fromHash: true });
   }
-  window.addEventListener("hashchange", function(){ openProductFromHash(false); });
+  window.addEventListener("hashchange", function(){
+    if (detailSuppressHash) return;
+    var idx = productIndexFromHash();
+    if (idx >= 0) {
+      if (detailIndex !== idx) openProductDetail(idx, null, { fromHash: true });
+    } else if (!prodOverlay.hidden) {
+      /* Browser Back left the product hash — close, restore list */
+      detailHistoryDepth = 0;
+      hideProductDetail(true);
+    }
+  });
   openProductFromHash(true);
 
   fProduct.addEventListener("change", function(){
