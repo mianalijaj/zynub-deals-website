@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /p/
 
 Sitemap: https://zynubdeals.dpdns.org/sitemap.xml
