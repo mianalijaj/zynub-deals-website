@@ -1,0 +1,36 @@
+name: SEO descriptions publish
+on:
+  push:
+    branches: [main]
+    paths: ["zynub-deals-seo-descriptions-publish.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract SEO descriptions and commit
+        run: |
+          set -euo pipefail
+          test -f zynub-deals-seo-descriptions-publish.zip
+          rm -rf /tmp/seo
+          mkdir -p /tmp/seo
+          unzip -q zynub-deals-seo-descriptions-publish.zip -d /tmp/seo
+          count=$(find /tmp/seo/products -maxdepth 1 -name '*.html' | wc -l)
+          echo "HTML files in zip: $count"
+          test "$count" -eq 30
+          extra=$(find /tmp/seo -type f | grep -vE '^/tmp/seo/products/[^/]+\.html$' | wc -l || true)
+          echo "Extra files in zip: $extra"
+          test "$extra" -eq 0
+          mkdir -p products
+          cp /tmp/seo/products/*.html products/
+          rm -f zynub-deals-seo-descriptions-publish.zip .github/workflows/seo-descriptions.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A products zynub-deals-seo-descriptions-publish.zip .github/workflows/seo-descriptions.yml
+          git status --short
+          git diff --cached --name-only
+          git commit -m "Improve top 30 product descriptions for SEO"
+          git push origin HEAD:main
