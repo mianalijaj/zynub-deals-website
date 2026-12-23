@@ -1614,6 +1614,22 @@
     .slide-name,.slide.is-model .slide-name{font-size:clamp(1.65rem,8vw,2.2rem)!important}
     .slide-tagline{font-size:.9rem!important}
   }
+
+  /* Order form hidden until Order now — modal checkout (owner, 24 Dec 2026) */
+  #order-form{display:none!important}
+  body.order-open{overflow:hidden}
+  body.order-open #order-form{display:block!important;position:fixed;inset:0;z-index:1000;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;background:rgba(43,10,30,.62);
+    padding:22px 12px calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 22px)!important}
+  body.order-open #order-form>.wrap{position:relative;max-width:940px;margin:0 auto;background:#fff;
+    padding:26px 22px 22px!important;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+  body.order-open #order-form .sec-head{padding-right:52px}
+  .order-close{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border:1px solid var(--line);
+    background:#fff0f6;color:var(--green-dark);font-size:1.35rem;line-height:1;cursor:pointer}
+  @media(max-width:700px){
+    body.order-open #order-form{padding:0!important;background:#fff}
+    body.order-open #order-form>.wrap{max-width:none;min-height:100dvh;padding:20px 14px calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 18px)!important;box-shadow:none}
+  }
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -1738,12 +1754,13 @@
   </section>
 
   <!-- ORDER FORM — order confirmation inquiry -->
-  <section id="order-form">
+  <section id="order-form" role="dialog" aria-modal="true" aria-labelledby="orderFormTitle" hidden>
     <div class="wrap">
+      <button type="button" class="order-close" id="orderClose" aria-label="Close checkout">×</button>
       <div class="sec-head">
         <div>
           <div class="sec-tag">Order Confirmation</div>
-          <h2>Place your order — enter your details</h2>
+          <h2 id="orderFormTitle">Place your order — enter your details</h2>
           <p>Choose a product and enter your name, mobile number, and full address. When you tap “Confirm order,” these details are sent to WhatsApp and your order is confirmed.</p>
         </div>
       </div>
@@ -3000,8 +3017,7 @@
     document.getElementById("orderAnnounce").textContent =
       "Product selected: " + p.name + ". Now enter your details.";
     if (scroll) {
-      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document.getElementById("order-form").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+      if (window.openOrderForm) window.openOrderForm();
       orderForm.classList.remove("flash");
       void orderForm.offsetWidth;
       orderForm.classList.add("flash");
@@ -4266,7 +4282,7 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
   }
   build(); new MutationObserver(build).observe(filters,{childList:true});
   var order=document.createElement('button'); order.className='side-link'; order.innerHTML='<span>🛒 Order Form</span>';
-  order.onclick=function(){document.body.classList.remove('side-open');document.getElementById('order-form').scrollIntoView({behavior:'smooth'});};
+  order.onclick=function(){document.body.classList.remove('side-open');if(window.openOrderForm)window.openOrderForm(order);};
   bar.appendChild(order);
   document.body.appendChild(bar);
   var t=document.createElement('button'); t.id='sideToggle'; t.setAttribute('aria-label','Open categories'); t.textContent='☰';
@@ -4589,6 +4605,43 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
   }
   var grid=document.getElementById('prodGrid');
   if(grid){ new MutationObserver(function(){setTimeout(dedupe,50);}).observe(grid,{childList:true}); setTimeout(dedupe,800); setTimeout(dedupe,3000); }
+})();
+</script>
+<script>
+(function(){
+  /* Order form modal: hidden on the page, opens only on Order now /
+     Order form links, with the selected product already filled in. */
+  var section=document.getElementById('order-form');
+  if(!section)return;
+  var trigger=null;
+  window.openOrderForm=function(fromEl){
+    trigger=fromEl||document.activeElement;
+    section.hidden=false;
+    document.body.classList.add('order-open');
+    section.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});
+    section.scrollTop=0;
+    var product=document.getElementById('fProduct');
+    var name=document.getElementById('fName');
+    var target=(product&&product.value)?name:product;
+    if(target){try{target.focus({preventScroll:true});}catch(e){target.focus();}}
+  };
+  window.closeOrderForm=function(){
+    document.body.classList.remove('order-open');
+    section.hidden=true;
+    if(location.hash==='#order-form'){try{history.replaceState(null,'','#products');}catch(e){}}
+    if(trigger&&trigger.focus&&document.contains(trigger)){try{trigger.focus({preventScroll:true});}catch(e){}}
+    trigger=null;
+  };
+  var closeBtn=document.getElementById('orderClose');
+  if(closeBtn)closeBtn.addEventListener('click',window.closeOrderForm);
+  section.addEventListener('click',function(e){if(e.target===section)window.closeOrderForm();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&document.body.classList.contains('order-open'))window.closeOrderForm();
+  });
+  document.querySelectorAll('a[href="#order-form"]').forEach(function(a){
+    if(a.classList.contains('cart-btn'))return; /* cart icon keeps opening the cart drawer */
+    a.addEventListener('click',function(e){e.preventDefault();window.openOrderForm(a);});
+  });
 })();
 </script>
 </body>
