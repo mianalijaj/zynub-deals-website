@@ -1,0 +1,31 @@
+name: Unzip SEO publish
+on:
+  push:
+    paths: ["zynub-deals-seo-publish.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and commit
+        run: |
+          set -e
+          mkdir -p /tmp/seo
+          unzip -o zynub-deals-seo-publish.zip -d /tmp/seo
+          src=/tmp/seo
+          if [ ! -d "$src/products" ]; then src=$(find /tmp/seo -maxdepth 2 -type d -name products -printf '%h\n' | head -1); fi
+          echo "Source: $src"
+          find "$src" -type f | wc -l
+          cp -a "$src"/. .
+          rm -f zynub-deals-seo-publish.zip .github/workflows/unzip-seo.yml
+          rm -rf __MACOSX
+          find products category p -name '.DS_Store' -delete
+          echo "products $(find products -name '*.html' | wc -l) category $(find category -name '*.html' | wc -l) p $(find p -name '*.html' | wc -l) sitemap $(grep -c '<loc>' sitemap.xml)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "SEO product and category pages with sitemap"
+          git push
