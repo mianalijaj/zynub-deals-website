@@ -1821,6 +1821,26 @@
     .prod:hover,.cat-card:hover,.pay-card:hover,.step:hover,.trust-item:hover,.chip:hover{transform:none}
   }
 
+
+  /* Footer alignment fix (25 Dec 2026) */
+  footer .wrap{padding-left:28px!important;padding-right:28px!important}
+  footer .foot{border-top:0;padding-top:0!important;padding-bottom:22px;border-bottom:1px solid rgba(255,213,79,.28);margin-bottom:6px}
+  footer .foot>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%}
+  footer .foot-brand{display:inline-flex;align-items:center;gap:12px}
+  footer .foot-social{margin-top:0;align-items:center}
+  footer .foot-cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:40px;align-items:start;margin:30px auto 10px}
+  footer .foot-cols>div{min-width:0;align-self:start}
+  footer .foot-cols h4{margin:0 0 16px;line-height:1.25;min-height:1.25em}
+  footer .foot-cols a,footer .foot-cols span{display:block;padding:5px 0;line-height:1.55;font-size:.93rem;overflow-wrap:break-word}
+  footer .foot-copy{text-align:center;border-top:1px solid rgba(255,213,79,.35);margin-top:26px;padding:20px 0 14px}
+  @media(max-width:900px){footer .foot-cols{grid-template-columns:1fr 1fr;gap:30px 36px}}
+  @media(max-width:560px){
+    footer .wrap{padding-left:20px!important;padding-right:20px!important}
+    footer .foot{padding-bottom:18px}
+    footer .foot-cols{grid-template-columns:1fr 1fr;gap:26px 22px;margin-top:24px}
+    footer .foot-cols h4{margin-bottom:12px}
+  }
+  @media(max-width:400px){footer .foot-cols{grid-template-columns:1fr}}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
