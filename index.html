@@ -1711,6 +1711,18 @@
       object-fit:cover!important;object-position:82% 50%!important}
     .slide::after{background:linear-gradient(0deg,rgba(43,10,30,.78) 0%,rgba(43,10,30,.28) 46%,rgba(43,10,30,0) 72%)}
   }
+
+  /* Header frosted glass on scroll (owner, 25 Dec 2026): solid at top,
+     blur transparent once products scroll underneath */
+  header{transition:background-color .3s ease,box-shadow .3s ease,border-color .3s ease}
+  header.scrolled{background:rgba(255,255,255,.72);
+    -webkit-backdrop-filter:blur(12px) saturate(160%);
+    backdrop-filter:blur(12px) saturate(160%);
+    border-bottom:1px solid rgba(201,162,39,.45);
+    box-shadow:0 6px 24px rgba(74,20,90,.12)}
+  @media (prefers-reduced-transparency: reduce){
+    header.scrolled{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+  }
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -4761,6 +4773,22 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
     if(a.classList.contains('cart-btn'))return; /* cart icon keeps opening the cart drawer */
     a.addEventListener('click',function(e){e.preventDefault();window.openOrderForm(a);});
   });
+})();
+</script>
+<script>
+(function(){
+  /* Header blur transparent on scroll (owner, 25 Dec 2026) */
+  var header=document.querySelector('header');
+  if(!header)return;
+  var ticking=false;
+  function update(){
+    header.classList.toggle('scrolled',window.scrollY>40);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ticking=true;window.requestAnimationFrame(update);}
+  },{passive:true});
+  update();
 })();
 </script>
 </body>
