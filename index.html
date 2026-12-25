@@ -18,15 +18,15 @@
      embedded fallback if the database is slow or unreachable. */
   document.documentElement.classList.add('catalog-loading');
   window.__catalogLoadTimer = setTimeout(function(){
-    document.documentElement.classList.remove('catalog-loading');
-  }, 8000);
+    window.__catalogTimedOut = true; /* keep hidden catalog hidden; DB handler settles */
+  }, 12000);
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#ad1457" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e91e7f'/%3E%3Cstop offset='1' stop-color='%23c2185b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E" />
 <title>Beauty, Kitchen, Home &amp; Gadgets Online in Pakistan | Zynub Deals</title>
-<meta name="description" content="Shop beauty and skincare, kitchen and home essentials, hair care, gadgets, baby and kids products online in Pakistan at Zynub Deals. Order on WhatsApp with Cash on Delivery, JazzCash or Easypaisa." />
+<meta name="description" content="Shop 300 beauty, kitchen, home and gadget products in Pakistan. Cash on Delivery — Rs 200 advance, Rs 250 delivery, remaining on delivery." />
 <meta name="keywords" content="beauty products Pakistan, kitchen gadgets Pakistan, home essentials Pakistan, skin care products online Pakistan, hair care products Pakistan, gadgets Pakistan, cash on delivery Pakistan, Zynub Deals" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="author" content="Zynub Deals" />
@@ -38,7 +38,7 @@
 <meta property="og:site_name" content="Zynub Deals" />
 <meta property="og:locale" content="en_PK" />
 <meta property="og:title" content="Beauty, Kitchen, Home &amp; Gadgets Online in Pakistan | Zynub Deals" />
-<meta property="og:description" content="300+ beauty, kitchen, home and gadget products at fair prices. Only Rs 200 advance, remaining on delivery across Pakistan. Order on WhatsApp." />
+<meta property="og:description" content="300 beauty, kitchen, home and gadget products at fair prices. Only Rs 200 advance, remaining on delivery across Pakistan. Order on WhatsApp." />
 <meta property="og:url" content="https://zynubdeals.dpdns.org/" />
 <meta property="og:image" content="https://zynubdeals.dpdns.org/img/og-zynub-deals.jpg?v=2" />
 <meta property="og:image:secure_url" content="https://zynubdeals.dpdns.org/img/og-zynub-deals.jpg?v=2" />
@@ -48,10 +48,10 @@
 <meta property="og:image:alt" content="Zynub Deals — No More Bazaar Trips. Beauty, kitchen, home and gadget essentials online in Pakistan, Cash on Delivery." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Beauty, Kitchen, Home &amp; Gadgets Online in Pakistan | Zynub Deals" />
-<meta name="twitter:description" content="300+ beauty, kitchen, home and gadget products at fair prices. Only Rs 200 advance, remaining on delivery across Pakistan. Order on WhatsApp." />
+<meta name="twitter:description" content="300 beauty, kitchen, home and gadget products at fair prices. Only Rs 200 advance, remaining on delivery across Pakistan. Order on WhatsApp." />
 <meta name="twitter:image" content="https://zynubdeals.dpdns.org/img/og-zynub-deals.jpg?v=2" />
 <meta name="twitter:image:alt" content="Zynub Deals — No More Bazaar Trips. Beauty, kitchen, home and gadget essentials online in Pakistan, Cash on Delivery." />
-<link rel="preload" as="image" href="data:image/jpeg;base64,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" fetchpriority="high" />
+<link rel="preload" as="image" href="img/slide-model-beauty.jpg" fetchpriority="high" />
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -73,7 +73,6 @@
     "name": "Pakistan"
    },
    "sameAs": [
-    "https://www.daraz.pk/shop/xxxclghp",
     "https://www.facebook.com/zynubdeals/"
    ]
   },
@@ -160,7 +159,7 @@
   .nav-cta-short{display:none}
   @media(max-width:560px){
     .brand{font-size:1.08rem;gap:8px}
-    .brand-mark{width:34px;height:34px}
+    .brand-mark{width:44px;height:44px}
     .brand small{display:none}
     .nav{gap:10px}
     .nav .btn{padding:10px 14px}
@@ -795,7 +794,7 @@
     .wrap{padding-left:16px;padding-right:16px}
     .nav{min-height:58px;padding-top:8px;padding-bottom:8px;gap:10px}
     .brand{font-size:1.04rem}
-    .brand-mark{width:36px;height:36px}
+    .brand-mark{width:44px;height:44px}
     .nav .nav-order{min-height:42px;padding:9px 17px;font-size:.9rem;margin-left:auto}
 
     .hero{padding:24px 0 32px}
@@ -1841,6 +1840,16 @@
     footer .foot-cols h4{margin-bottom:12px}
   }
   @media(max-width:400px){footer .foot-cols{grid-template-columns:1fr}}
+/* QA audit fixes 25 Dec 2026 */
+html,body{overflow-x:hidden}
+.field input[type="email"]{width:100%;min-height:54px;font-size:1rem;box-sizing:border-box}
+#order-form input[type=email]{width:100%;min-height:54px;font-size:1rem;box-sizing:border-box}
+.chip{min-height:44px!important}
+#sideToggle{width:44px!important;min-width:44px}
+.pay-chip,.pay-option{min-height:44px}
+footer .foot-cols a{min-height:44px;display:flex;align-items:center}
+:focus-visible{outline:3px solid #c2185b!important;outline-offset:2px}
+.order-submit:disabled{opacity:.6;pointer-events:none}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -2017,36 +2026,37 @@
         <div class="form-grid">
           <div class="field">
             <label for="fName"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="4.6"/><path d="M6.5 26.5c1.6-4.2 5.2-6.3 9.5-6.3s7.9 2.1 9.5 6.3"/></svg>Your name</label>
-            <input id="fName" type="text" placeholder="Example: Ahmed Ali" autocomplete="name" aria-describedby="errName">
+            <input id="fName" type="text" placeholder="Example: Ahmed Ali" autocomplete="name" aria-describedby="errName" maxlength="80">
             <p class="field-error" id="errName" hidden></p>
           </div>
           <div class="field">
             <label for="fMobile"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="5" width="10" height="22" rx="2.8"/><path d="M14.5 23.5h3"/></svg>Mobile number</label>
-            <input id="fMobile" type="tel" placeholder="03XX XXXXXXX" autocomplete="tel" inputmode="tel" maxlength="15" aria-describedby="errMobile">
+            <input id="fMobile" type="tel" placeholder="03XX XXXXXXX" autocomplete="tel" inputmode="tel" maxlength="16" aria-describedby="errMobile">
             <p class="field-error" id="errMobile" hidden></p>
           </div>
           <div class="field field-full">
             <label for="fEmail">Email (optional, for Google review)</label>
-            <input id="fEmail" type="email" placeholder="Example: you@example.com" autocomplete="email">
+            <input id="fEmail" type="email" placeholder="Example: you@example.com" autocomplete="email" maxlength="120" aria-describedby="errEmail">
+            <p class="field-error" id="errEmail" hidden></p>
           </div>
           <div class="field">
             <label for="fCity"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 26.5v-17h11v17M19 15h5.5v11.5M5 26.5h22"/><path d="M11.5 13.5h4M11.5 17.5h4M11.5 21.5h4"/></svg>City</label>
-            <input id="fCity" type="text" placeholder="Example: Lahore" autocomplete="address-level2" aria-describedby="errCity">
+            <input id="fCity" type="text" placeholder="Example: Lahore" autocomplete="address-level2" aria-describedby="errCity" maxlength="60">
             <p class="field-error" id="errCity" hidden></p>
           </div>
           <div class="field">
             <label for="fArea"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m4.5 15 7-6.5 7 6.5M7 13v12h9V13"/><path d="M18.5 17.5 23 13.5l4.5 4M20.5 16.5V25h5v-8.5"/></svg>Neighborhood / Area</label>
-            <input id="fArea" type="text" placeholder="Example: Madina Town" aria-describedby="errArea">
+            <input id="fArea" type="text" placeholder="Example: Madina Town" aria-describedby="errArea" maxlength="80">
             <p class="field-error" id="errArea" hidden></p>
           </div>
           <div class="field">
             <label for="fStreet"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11.5 27 15 5M20.5 27 17 5"/><path d="M16 8v3M16 14.5v3M16 21v3"/></svg>Street</label>
-            <input id="fStreet" type="text" placeholder="Example: Street No. 5" aria-describedby="errStreet">
+            <input id="fStreet" type="text" placeholder="Example: Street No. 5" aria-describedby="errStreet" maxlength="80">
             <p class="field-error" id="errStreet" hidden></p>
           </div>
           <div class="field">
             <label for="fHouse"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m5.5 16 10.5-9 10.5 9M8.5 13.8V26h15V13.8"/><path d="M13.8 26v-6.2h4.4V26"/></svg>House number</label>
-            <input id="fHouse" type="text" placeholder="Example: House No. 12" aria-describedby="errHouse">
+            <input id="fHouse" type="text" placeholder="Example: House No. 12" aria-describedby="errHouse" maxlength="40">
             <p class="field-error" id="errHouse" hidden></p>
           </div>
 
@@ -2078,6 +2088,10 @@
           <div class="sum-row">
             <span class="sum-label" id="sumProductLabel">Choose a product</span>
             <span class="sum-value" id="sumProductValue">—</span>
+          </div>
+          <div class="sum-row">
+            <span class="sum-label">Delivery charge</span>
+            <span class="sum-value" id="sumDelivery">Rs 250</span>
           </div>
           <div class="sum-row sum-total">
             <span class="sum-label">Total</span>
@@ -2206,7 +2220,7 @@
       <div class="faq-list">
         <details class="faq-item"><summary>How do I order from Zynub Deals?</summary><p>Choose a product on this page, fill out the short order form with your name, mobile number, and full address, then tap “Confirm order.” Your order details open in WhatsApp — just tap Send and your order is confirmed.</p></details>
         <details class="faq-item"><summary>What payment methods do you accept?</summary><p>Cash on Delivery: pay only Rs 200 advance to confirm your order, and the remaining amount in cash when your product arrives. The Rs 200 advance is paid by JazzCash or Easypaisa to 0307 6785960. WhatsApp orders are taken on 0311 0485746 — the two numbers are different on purpose: one for orders, one for payments. The account title will be confirmed on WhatsApp before you send payment. Never pay any other number.</p></details>
-        <details class="faq-item"><summary>Do you deliver across Pakistan?</summary><p>Yes, we deliver across Pakistan in 3–5 working days. Delivery charges depend on your city and the parcel weight, so they are calculated and confirmed with you on WhatsApp before your order is finalized — no hidden charges after confirmation.</p></details>
+        <details class="faq-item"><summary>Do you deliver across Pakistan?</summary><p>Yes, we deliver across Pakistan in 3–5 working days. Delivery charge is a flat Rs 250 across Pakistan, separate from the Rs 200 advance — no hidden charges.</p></details>
         <details class="faq-item"><summary>What if a product says “WhatsApp us for the price”?</summary><p>Tap “Ask on WhatsApp” on that product and we will reply with its current price and delivery details.</p></details>
         <details class="faq-item"><summary>What if I receive a wrong or damaged product?</summary><p>Message us on WhatsApp at +92 311 0485746 within 7 days of delivery with a photo or video of the product. After verification we will replace it or refund your advance within 3–5 working days via JazzCash/Easypaisa. Full details are in our Terms &amp; Conditions in the footer.</p></details>
         <details class="faq-item"><summary>Can I ask a question before ordering?</summary><p>Yes — message us on WhatsApp at +92 311 0485746 with the product name and we will reply with the price and delivery details.</p></details>
@@ -2254,7 +2268,7 @@
     </button>
     <div class="prod-detail">
       <div class="prod-detail-media">
-        <img id="prodDetailImg" src="img/og-zynub-deals.jpg" alt="">
+        <img id="prodDetailImg" src="img/og-zynub-deals.jpg" alt="" onerror="this.onerror=null;this.src='img/og-zynub-deals.jpg'">
         <span class="prod-detail-cat" id="prodDetailCat"></span>
         <div class="prod-detail-thumbs" id="prodDetailThumbs" role="group" aria-label="Product photos" hidden></div>
       </div>
@@ -3033,7 +3047,7 @@
       var sizeHtml = p.size ? '<span class="size">' + esc(p.size) + "</span>" : "";
       card.dataset.index = String(idx);
       card.innerHTML =
-        '<div class="ph"><button type="button" class="prod-view" data-index="' + idx + '" aria-label="View details: ' + esc(p.name) + '" aria-haspopup="dialog"><img src="' + esc(p.img) + '" alt="' + esc(p.name) + ' photo" loading="lazy" decoding="async" fetchpriority="low"></button><span class="cat">' + esc(p.cat) + '</span><span class="view-chip"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3.5 16S8 7.5 16 7.5 28.5 16 28.5 16 24 24.5 16 24.5 3.5 16 3.5 16Z"/><circle cx="16" cy="16" r="3.6"/></svg>View details</span>' +
+        '<div class="ph"><button type="button" class="prod-view" data-index="' + idx + '" aria-label="View details: ' + esc(p.name) + '" aria-haspopup="dialog"><img src="' + esc(p.img) + '" alt="' + esc(p.name) + ' photo" loading="lazy" decoding="async" fetchpriority="low" onerror="this.onerror=null;this.src=\'img/og-zynub-deals.jpg\'"></button><span class="cat">' + esc(p.cat) + '</span><span class="view-chip"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3.5 16S8 7.5 16 7.5 28.5 16 28.5 16 24 24.5 16 24.5 3.5 16 3.5 16Z"/><circle cx="16" cy="16" r="3.6"/></svg>View details</span>' +
         '</div>' +
         '<div class="body"><h3><button type="button" class="prod-title-btn" data-index="' + idx + '" aria-label="View details: ' + esc(p.name) + '" aria-haspopup="dialog">' + esc(p.name) + '</button></h3><p class="desc">' + esc(p.desc) + "</p>" +
         '<div class="meta">' + priceHtml + sizeHtml + "</div>" +
@@ -3056,7 +3070,7 @@
     var matching = 0, shown = 0;
     Array.prototype.forEach.call(grid.children, function(card){
       var match = (activeFilter === ALL || card.dataset.cat === activeFilter) &&
-        (!searchQuery || card.dataset.search.indexOf(searchQuery) !== -1);
+        (!searchQuery || searchQuery.split(/\s+/).every(function(t){ return card.dataset.search.indexOf(t) !== -1; }));
       if (match) matching++;
       var show = match && shown < shownLimit;
       if (show) shown++;
@@ -3155,6 +3169,11 @@
   }
 
   function updateOrderUI(){
+    orderSubmitting = true;
+    var submitBtn = orderForm.querySelector(".order-submit");
+    if (submitBtn) submitBtn.disabled = true;
+    setTimeout(function(){ orderSubmitting = false; if (submitBtn) submitBtn.disabled = false; }, 10000);
+
     var p = selectedProduct();
     var q = qtyValue();
     var pay = paymentValue();
@@ -3214,7 +3233,7 @@
         (pay === "cod" ? ", then we'll confirm the Rs 200 advance with you." : ".");
       return;
     }
-    var total = p.price * q;
+    var total = p.price * q + 250;
     var advance = Math.min(200, total);
     sumValue.textContent = rs(p.price) + " × " + q;
     sumTotal.textContent = rs(total);
@@ -3226,7 +3245,7 @@
         rs(total - advance) + " in cash on delivery.";
     } else {
       hint.hidden = false;
-      hint.textContent = "Send your " + PAY_LABELS[pay] + " payment to this number: 0307 6785960 — then send the screenshot on WhatsApp.";
+      hint.textContent = "Send " + rs(total) + " (including Rs 250 delivery) by " + PAY_LABELS[pay] + " to this number: 0307 6785960 — then send the screenshot on WhatsApp.";
     }
   }
 
@@ -3285,15 +3304,15 @@
     document.getElementById("detailQtyMinus").disabled = q <= 1;
     document.getElementById("detailQtyPlus").disabled = q >= 99;
     document.getElementById("prodDetailTotal").textContent =
-      p.price == null ? "On WhatsApp" : rs(p.price * q);
+      p.price == null ? "On WhatsApp" : rs(p.price * q + 250);
     var note = document.getElementById("prodDetailNote");
     if (p.price == null) {
       note.textContent = "This product's price will be confirmed on WhatsApp. Payment: Cash on Delivery (Rs 200 advance), JazzCash, or Easypaisa.";
     } else {
-      var advance = Math.min(200, p.price * q);
+      var advance = Math.min(200, p.price * q + 250);
       note.textContent = "Cash on Delivery: pay an advance of " + rs(advance) +
-        " now, and the remaining " + rs(p.price * q - advance) +
-        " on delivery. JazzCash and Easypaisa are also available.";
+        " now, and the remaining " + rs(p.price * q + 250 - advance) +
+        " on delivery (includes Rs 250 delivery charge). JazzCash and Easypaisa are also available.";
     }
   }
 
@@ -3313,9 +3332,9 @@
     detailImgIdx = 0;
     thumbs.hidden = !gallery;
     thumbs.innerHTML = gallery ? gallery.map(function(src, i){
-      return '<button type="button" class="prod-detail-thumb" data-src="' + src + '" aria-pressed="' +
+      return '<button type="button" class="prod-detail-thumb" data-src="' + esc(src) + '" aria-pressed="' +
         (i === 0 ? "true" : "false") + '" aria-label="View photo ' + (i + 1) + " of " + gallery.length +
-        ": " + esc(p.name) + '"><img src="' + src + '" alt="" loading="lazy" decoding="async"></button>';
+        ": " + esc(p.name) + '"><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'img/og-zynub-deals.jpg\'"></button>';
     }).join("") : "";
     document.getElementById("prodDetailCat").textContent = p.cat;
     document.getElementById("prodSheetTitle").textContent = p.name;
@@ -3333,9 +3352,10 @@
     if (p.price != null) {
       var adv = Math.min(200, p.price);
       rows += '<div class="prod-detail-row"><dt>Advance to confirm</dt><dd>' + rs(adv) + "</dd></div>";
-      rows += '<div class="prod-detail-row"><dt>Remaining on delivery</dt><dd>' + rs(p.price - adv) + "</dd></div>";
+      rows += '<div class="prod-detail-row"><dt>Delivery charge</dt><dd>Rs 250</dd></div>';
+      rows += '<div class="prod-detail-row"><dt>Remaining on delivery</dt><dd>' + rs(p.price + 250 - adv) + "</dd></div>";
     }
-    rows += '<div class="prod-detail-row"><dt>Delivery</dt><dd>3–5 working days — charges confirmed on WhatsApp</dd></div>';
+    rows += '<div class="prod-detail-row"><dt>Delivery</dt><dd>3–5 working days — flat Rs 250 delivery charge</dd></div>';
     document.getElementById("prodDetailRows").innerHTML = rows;
     document.getElementById("detailQty").value = "1";
     document.getElementById("prodDetailAsk").href = waLink(
@@ -3586,7 +3606,8 @@
   }
   function normalizeMobile(raw){
     var digits = String(raw || "").replace(/[\s\-()]/g, "");
-    if (digits.indexOf("+92") === 0) digits = "0" + digits.slice(3);
+    if (digits.indexOf("0092") === 0) digits = "0" + digits.slice(4);
+    else if (digits.indexOf("+92") === 0) digits = "0" + digits.slice(3);
     else if (digits.indexOf("92") === 0 && digits.length === 12) digits = "0" + digits.slice(2);
     return digits;
   }
@@ -3602,9 +3623,12 @@
     document.getElementById(f.id).addEventListener("input", function(){ clearError(f.id, f.err); });
   });
   document.getElementById("fMobile").addEventListener("input", function(){ clearError("fMobile", "errMobile"); });
+  document.getElementById("fEmail").addEventListener("input", function(){ clearError("fEmail", "errEmail"); });
+  var orderSubmitting = false;
 
   orderForm.addEventListener("submit", function(e){
     e.preventDefault();
+    if (orderSubmitting) return;
     var firstInvalid = null;
 
     if (!selectedProduct()) {
@@ -3636,6 +3660,14 @@
       clearError("fMobile", "errMobile");
     }
 
+    var emailVal = document.getElementById("fEmail").value.trim();
+    if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      var eInput = setError("fEmail", "errEmail", "Enter a valid email address, or leave this field empty.");
+      if (!firstInvalid) firstInvalid = eInput;
+    } else {
+      clearError("fEmail", "errEmail");
+    }
+
     if (firstInvalid) {
       firstInvalid.focus();
       firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -3659,8 +3691,9 @@
       lines.push("*Price:* Please confirm the price");
       lines.push("*Total:* Please confirm the price");
     } else {
-      var total = p.price * q;
+      var total = p.price * q + 250;
       lines.push("*Price:* " + rs(p.price) + " x " + q);
+      lines.push("*Delivery charge:* Rs 250");
       lines.push("*Total:* " + rs(total));
       if (pay === "cod") {
         var advance = Math.min(200, total);
@@ -3931,7 +3964,7 @@
       name: r.title || "",
       cat: r.category || "Other",
       size: cleanDbSize(r.size),
-      price: r.price == null ? null : Number(r.price),
+      price: (r.price == null || !isFinite(Number(r.price)) || Number(r.price) <= 0) ? null : Number(r.price),
       img: imgs[0] || "img/og-zynub-deals.jpg",
       imgs: imgs,
       desc: desc
@@ -3974,7 +4007,7 @@
       if (!res.ok) throw new Error("products " + res.status);
       return res.json();
     }).then(function(rows){
-      if (!Array.isArray(rows)) { settleCatalogLoading(); return; } /* keep embedded fallback */
+      if (!Array.isArray(rows)) { if (PRODUCTS.length) { PRODUCTS = []; rebuildCatalog(); } settleCatalogLoading(); return; }
       if (!rows.length) {
         /* Database answered: no active products. Hide the whole catalog
            (reversible — set active=true again to bring products back). */
@@ -3989,7 +4022,7 @@
       rebuildCatalog();
       settleCatalogLoading();
       openProductFromHash(false);
-    }).catch(function(){ settleCatalogLoading(); /* database unreachable — embedded products stay */ });
+    }).catch(function(){ if (PRODUCTS.length) { PRODUCTS = []; rebuildCatalog(); } settleCatalogLoading(); /* DB unreachable: never show hidden fallback */ });
   }
   loadProductsFromDb();
 
@@ -4474,12 +4507,12 @@
 
 <div id="returnPolicyModal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;padding:16px">
  <div style="background:#fff;color:#222;max-width:560px;width:100%;max-height:85vh;overflow:auto;border-radius:16px;padding:24px;font-family:Poppins,sans-serif">
-  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;color:#e91e63">Return Policy</h2><button id="rpClose" style="border:0;background:#fce4ec;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer">×</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;color:#e91e63">Return Policy</h2><button id="rpClose" aria-label="Close return policy" style="border:0;background:#fce4ec;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer">×</button></div>
   <p>At <b>Zynub Deals</b>, your satisfaction matters. If something is wrong with your order, we will make it right.</p>
   <h3>7-Day Easy Return</h3><p>You can request a return or exchange within <b>7 days</b> of receiving your order if:</p>
-  <ul><li>The product is damaged or defective</li><li>You received the wrong product</li><li>The product is different from what was shown</li></ul>
+  <ul><li>The product is damaged or defective</li><li>You received the wrong product</li></ul>
   <h3>Conditions</h3><ul><li>Product must be unused and in its original packaging</li><li>For hygiene reasons, opened personal-care items cannot be returned unless damaged or wrong</li></ul>
-  <h3>Refund &amp; Exchange</h3><p>After we receive and check the returned product, we will send a replacement or refund your payment via JazzCash / Easypaisa within 3–5 working days. Delivery charges are non-refundable unless the mistake was ours.</p>
+  <h3>Refund &amp; Exchange</h3><p>After we receive and check the returned product, we will send a replacement or refund your advance payment via JazzCash / Easypaisa within 3–5 working days. Delivery charges are non-refundable unless the mistake was ours.</p>
   <h3>How to Return</h3><p>Message us on WhatsApp at <b>+92 311 0485746</b> with your order details and a photo of the product. Our team will guide you through the return process.</p>
  </div>
 </div>
@@ -4520,7 +4553,7 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
 <script>
 (function(){
   var filters=document.getElementById('filters');
-  var bar=document.createElement('aside'); bar.id='sideBar';
+  var bar=document.createElement('aside'); bar.id='sideBar'; bar.setAttribute('aria-hidden','true'); if('inert' in bar)bar.inert=true;
   bar.innerHTML='<h3>Categories</h3>';
   var home=document.createElement('button'); home.className='side-link active'; home.innerHTML='<span>🏠 Home Highlights</span>';
   home.onclick=function(){document.body.classList.remove('show-products','side-open');setActive(home);window.scrollTo({top:0,behavior:'smooth'});};
@@ -4531,7 +4564,7 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
     filters.querySelectorAll('.chip').forEach(function(chip){
       var m=chip.textContent.match(/^(.*) \((\d+)\)$/); if(!m)return;
       var b=document.createElement('button'); b.className='side-link side-cat';
-      b.innerHTML='<span>'+m[1]+'</span><span class="cnt">'+m[2]+'</span>';
+      b.innerHTML='<span></span><span class="cnt"></span>'; b.firstChild.textContent=m[1]; b.lastChild.textContent=m[2];
       b.onclick=function(){document.body.classList.add('show-products');document.body.classList.remove('side-open');setActive(b);chip.click();document.getElementById('products').scrollIntoView({behavior:'smooth'});};
       bar.appendChild(b);
     });
@@ -4541,8 +4574,9 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
   order.onclick=function(){document.body.classList.remove('side-open');if(window.openOrderForm)window.openOrderForm(order);};
   bar.appendChild(order);
   document.body.appendChild(bar);
-  var t=document.createElement('button'); t.id='sideToggle'; t.setAttribute('aria-label','Open categories'); t.textContent='☰';
-  t.onclick=function(){document.body.classList.toggle('side-open')};
+  var t=document.createElement('button'); t.id='sideToggle'; t.setAttribute('aria-label','Open categories'); t.setAttribute('aria-expanded','false'); t.setAttribute('aria-controls','sideBar'); t.textContent='☰';
+  t.onclick=function(){var open=document.body.classList.toggle('side-open');t.setAttribute('aria-expanded',open?'true':'false');t.setAttribute('aria-label',open?'Close categories':'Open categories');bar.setAttribute('aria-hidden',open?'false':'true');if('inert' in bar)bar.inert=!open;};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('side-open')){document.body.classList.remove('side-open');t.setAttribute('aria-expanded','false');bar.setAttribute('aria-hidden','true');if('inert' in bar)bar.inert=true;t.focus();}});
   document.body.appendChild(t);
   document.getElementById('catGrid').addEventListener('click',function(){document.body.classList.add('show-products')});
   document.querySelectorAll('a[href="#order-form"],a[href="#products"]').forEach(function(a){a.addEventListener('click',function(){document.body.classList.add('show-products')})});
@@ -4560,7 +4594,7 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
     var wrap=document.createElement('div'); wrap.className='big-highlights';
     picks.forEach(function(pk){
       var b=document.createElement('button'); b.className='big-hl'; b.type='button';
-      b.innerHTML='<img src="'+imgFor(pk[0])+'" alt="'+pk[0]+'"><span class="hl-grad"></span><span class="hl-txt"><h3>'+pk[0]+'</h3><p>'+pk[1]+'</p><span class="hl-go">Shop now →</span></span>';
+      b.innerHTML='<img loading="lazy" decoding="async" src="'+imgFor(pk[0])+'" alt="'+pk[0]+'"><span class="hl-grad"></span><span class="hl-txt"><h3>'+pk[0]+'</h3><p>'+pk[1]+'</p><span class="hl-go">Shop now →</span></span>';
       b.onclick=function(){document.body.classList.add('show-products');var chips=document.querySelectorAll('#filters .chip');chips.forEach(function(ch){if(ch.textContent.indexOf(pk[0])===0)ch.click();});document.getElementById('products').scrollIntoView({behavior:'smooth'});};
       wrap.appendChild(b);
     });
@@ -4667,7 +4701,7 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
   if(footer){
     var ts=document.createElement('div'); ts.className='wrap';
     ts.innerHTML='<div class="trust-strip">'
-      +'<div class="trust-item"><div class="ti">🚚</div><h4>Cash on Delivery</h4><p>Pay only Rs 200 advance to confirm, remaining amount on delivery. Delivery in 3–5 working days; charges confirmed on WhatsApp by city &amp; weight.</p></div>'
+      +'<div class="trust-item"><div class="ti">🚚</div><h4>Cash on Delivery</h4><p>Pay only Rs 200 advance to confirm, remaining amount on delivery. Delivery in 3–5 working days; flat Rs 250 delivery charge, separate from the advance.</p></div>'
       +'<div class="trust-item"><div class="ti">📱</div><h4>JazzCash & Easypaisa</h4><p>Advance payment: 0307 6785960. Account title is confirmed on WhatsApp before you pay — never pay any other number.</p></div>'
       +'<div class="trust-item"><div class="ti">💬</div><h4>Order on WhatsApp</h4><p>Fast and easy ordering</p></div>'
       +'<div class="trust-item"><div class="ti">↩️</div><h4>Easy Returns</h4><p>7-day easy return — see Terms below</p></div></div>';
@@ -4694,14 +4728,16 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
 <script>
 (function(){
   var texts={
-    terms:{t:'Terms & Conditions',b:'<p>Welcome to Zynub Deals. By placing an order on this website or through our WhatsApp, you agree to these terms.</p><h3>Orders</h3><p>Orders are confirmed on WhatsApp. Please provide your correct name, mobile number and complete address so delivery is not delayed.</p><h3>Prices</h3><p>All prices are in Pakistani Rupees (PKR) and may change without prior notice. The price confirmed on WhatsApp at the time of order will apply.</p><h3>Payment</h3><p>Cash on Delivery: pay only Rs 200 advance to confirm your order, and the remaining amount in cash on delivery. WhatsApp orders are taken on 0311 0485746. JazzCash/Easypaisa advance payment is made to 0307 6785960 — the account title will be confirmed on WhatsApp before you send payment. Never pay any other number; Zynub Deals is not responsible for payments sent to other numbers.</p><h3>Delivery</h3><p>We deliver across Pakistan through courier services in 3–5 working days. Delivery charges depend on your city and parcel weight and are calculated and confirmed with you on WhatsApp before your order is finalized.</p><h3>Product Information</h3><p>We try to show accurate product photos and details. Minor differences in colour or packaging may occur. Expiry date and ingredients are printed on the sealed pack — you can ask on WhatsApp for a photo of the actual sealed product before ordering. For skin, hair and personal-care products, results vary from person to person; patch test before use. Such products are not medicines — consult a doctor for medical conditions.</p><h3>Returns &amp; Exchange</h3><p>If you receive a wrong or damaged product, report it on WhatsApp within <b>7 days</b> of delivery with a photo or video of the product and parcel. You can then request a return or exchange. The product must be unused and in its original packaging; for hygiene reasons, opened personal-care items cannot be returned unless damaged or wrong.</p><h3>Refund</h3><p>After verification, we will send a replacement or refund your advance payment via JazzCash / Easypaisa within 3–5 working days. If a return parcel is needed, the return address will be shared with you on WhatsApp at claim time. Delivery charges are non-refundable unless the mistake was ours. To start a claim, message us on WhatsApp at +92 311 0485746 with your order details and a photo or video of the product.</p><h3>Contact</h3><p>Zynub Deals is an online store serving all Pakistan. WhatsApp: +92 311 0485746 (Mon–Sat, 9 AM–9 PM PKT).</p>'},
+    terms:{t:'Terms & Conditions',b:'<p>Welcome to Zynub Deals. By placing an order on this website or through our WhatsApp, you agree to these terms.</p><h3>Orders</h3><p>Orders are confirmed on WhatsApp. Please provide your correct name, mobile number and complete address so delivery is not delayed.</p><h3>Prices</h3><p>All prices are in Pakistani Rupees (PKR) and may change without prior notice. The price confirmed on WhatsApp at the time of order will apply.</p><h3>Payment</h3><p>Cash on Delivery: pay only Rs 200 advance to confirm your order, and the remaining amount in cash on delivery. WhatsApp orders are taken on 0311 0485746. JazzCash/Easypaisa advance payment is made to 0307 6785960 — the account title will be confirmed on WhatsApp before you send payment. Never pay any other number; Zynub Deals is not responsible for payments sent to other numbers.</p><h3>Delivery</h3><p>We deliver across Pakistan through courier services in 3–5 working days. Delivery charge is a flat Rs 250 across Pakistan, separate from the Rs 200 advance.</p><h3>Product Information</h3><p>We try to show accurate product photos and details. Minor differences in colour or packaging may occur. Expiry date and ingredients are printed on the sealed pack — you can ask on WhatsApp for a photo of the actual sealed product before ordering. For skin, hair and personal-care products, results vary from person to person; patch test before use. Such products are not medicines — consult a doctor for medical conditions.</p><h3>Returns &amp; Exchange</h3><p>If you receive a wrong or damaged product, report it on WhatsApp within <b>7 days</b> of delivery with a photo or video of the product and parcel. You can then request a return or exchange. The product must be unused and in its original packaging; for hygiene reasons, opened personal-care items cannot be returned unless damaged or wrong.</p><h3>Refund</h3><p>After verification, we will send a replacement or refund your advance payment via JazzCash / Easypaisa within 3–5 working days. If a return parcel is needed, the return address will be shared with you on WhatsApp at claim time. Delivery charges are non-refundable unless the mistake was ours. To start a claim, message us on WhatsApp at +92 311 0485746 with your order details and a photo or video of the product.</p><h3>Contact</h3><p>Zynub Deals is an online store serving all Pakistan. WhatsApp: +92 311 0485746 (Mon–Sat, 9 AM–9 PM PKT).</p>'},
     privacy:{t:'Privacy Policy',b:'<p>Your privacy matters to us at Zynub Deals.</p><h3>Information We Collect</h3><p>When you place an order, we collect your name, mobile number, city and address — only to process and deliver your order.</p><h3>How We Use It</h3><p>Your details are used for order confirmation on WhatsApp, delivery through courier, and customer support. We do not sell your personal information to anyone.</p><h3>Sharing</h3><p>Your name, number and address are shared only with the courier company for delivery purposes.</p><h3>Your Choices</h3><p>You may ask us at any time to update or delete your information by messaging us on WhatsApp: +92 311 0485746.</p>'}
   };
   var modal=document.createElement('div');
   modal.style.cssText='position:fixed;inset:0;background:rgba(60,5,30,.55);z-index:1000;display:none;align-items:center;justify-content:center;padding:18px';
-  modal.innerHTML='<div style="background:#fff;border-radius:22px;max-width:640px;width:100%;max-height:86vh;overflow-y:auto;padding:28px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="polTitle" style="margin:0;color:#c2185b;font-family:Poppins,sans-serif"></h2><button id="polClose" style="border:0;background:#fce4ec;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer">×</button></div><div id="polBody" style="line-height:1.65;margin-top:14px"></div></div>';
+  modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','polTitle');
+  modal.innerHTML='<div style="background:#fff;border-radius:22px;max-width:640px;width:100%;max-height:86vh;overflow-y:auto;padding:28px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="polTitle" style="margin:0;color:#c2185b;font-family:Poppins,sans-serif"></h2><button id="polClose" aria-label="Close" style="border:0;background:#fce4ec;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer">×</button></div><div id="polBody" style="line-height:1.65;margin-top:14px"></div></div>';
   document.body.appendChild(modal);
   modal.addEventListener('click',function(e){if(e.target===modal||e.target.id==='polClose')modal.style.display='none';});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.style.display==='flex')modal.style.display='none';});
   document.addEventListener('click',function(e){
     var a=e.target.closest('[data-policy]'); if(!a)return;
     e.preventDefault(); var p=texts[a.getAttribute('data-policy')];
@@ -4787,7 +4823,7 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
       +'<p>Share your honest review on WhatsApp and we will publish it here with your name and city.</p>'
       +'<p style="margin-top:12px"><a class="btn btn-wa" href="'+WA+'?text='+encodeURIComponent('Assalam o Alaikum! I ordered from Zynub Deals and I want to share my review:')+'" target="_blank" rel="noopener">Share your review on WhatsApp</a></p></div>'
       +'<div class="trust-item"><div class="ti" aria-hidden="true">\uD83D\uDEE1\uFE0F</div><h4>Order with confidence</h4>'
-      +'<p>Cash on Delivery: pay only Rs 200 advance to confirm, remaining amount on delivery. Delivery in 3\u20135 working days across Pakistan; delivery charges are confirmed on WhatsApp by city and weight before your order is finalized.</p></div>'
+      +'<p>Cash on Delivery: pay only Rs 200 advance to confirm, remaining amount on delivery. Delivery in 3\u20135 working days across Pakistan; delivery charge is a flat Rs 250, separate from the Rs 200 advance.</p></div>'
       +'<div class="trust-item"><div class="ti" aria-hidden="true">\uD83D\uDCF1</div><h4>Two numbers, explained</h4>'
       +'<p>WhatsApp orders: <b>0311 0485746</b> (Mon\u2013Sat, 9 AM\u20139 PM PKT).<br>JazzCash/Easypaisa advance: <b>0307 6785960</b>.<br>Account title is confirmed on WhatsApp before you pay. Never pay any other number.</p></div>'
       +'</div></div>';
@@ -4797,7 +4833,7 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
   var sum=document.querySelector('#order-form .order-summary');
   if(sum && !document.getElementById('deliveryNote')){
     var dn=document.createElement('p'); dn.id='deliveryNote'; dn.className='sum-hint';
-    dn.textContent='Delivery: 3\u20135 working days across Pakistan. Delivery charges depend on your city and parcel weight and will be confirmed on WhatsApp before your order is finalized. Cash on Delivery: pay only Rs 200 advance to confirm, remaining amount on delivery.';
+    dn.textContent='Delivery: 3\u20135 working days across Pakistan. Delivery charge is a flat Rs 250 across Pakistan, separate from the Rs 200 advance. Cash on Delivery: pay only Rs 200 advance to confirm, remaining amount on delivery.';
     sum.appendChild(dn);
   }
   // Product detail: how-to-use, expiry/ingredients, disclaimer, design note
@@ -4839,7 +4875,7 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
       extra.innerHTML='<h4 style="margin:0 0 6px;font-family:Poppins,sans-serif">How to use</h4><p style="margin:0 0 10px">'+howTo(c,title.textContent)+'</p>'
         + middle
         +'<h4 style="margin:0 0 6px;font-family:Poppins,sans-serif">Delivery &amp; payment</h4>'
-        +'<p style="margin:0 0 10px">Delivery in 3\u20135 working days across Pakistan; charges confirmed on WhatsApp by city and weight. Cash on Delivery: pay only Rs 200 advance to confirm, remaining amount on delivery.</p>'
+        +'<p style="margin:0 0 10px">Delivery in 3\u20135 working days across Pakistan; flat Rs 250 delivery charge, separate from the advance. Cash on Delivery: pay only Rs 200 advance to confirm, remaining amount on delivery.</p>'
         + note;
     }
     new MutationObserver(fill).observe(title,{childList:true,characterData:true,subtree:true});
@@ -4892,8 +4928,18 @@ m.addEventListener('click',function(e){if(e.target===m){m.hidden=true;m.style.di
   if(closeBtn)closeBtn.addEventListener('click',window.closeOrderForm);
   section.addEventListener('click',function(e){if(e.target===section)window.closeOrderForm();});
   document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&document.body.classList.contains('order-open'))window.closeOrderForm();
+    if(!document.body.classList.contains('order-open'))return;
+    if(e.key==='Escape'){window.closeOrderForm();return;}
+    if(e.key==='Tab'){
+      var f=section.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])');
+      var vis=[].filter.call(f,function(el){return el.offsetParent!==null;});
+      if(!vis.length)return;
+      var first=vis[0],last=vis[vis.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
   });
+  if(location.hash==='#order-form')window.openOrderForm();
   document.querySelectorAll('a[href="#order-form"]').forEach(function(a){
     if(a.classList.contains('cart-btn'))return; /* cart icon keeps opening the cart drawer */
     a.addEventListener('click',function(e){e.preventDefault();window.openOrderForm(a);});
