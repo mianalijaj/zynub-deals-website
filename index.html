@@ -107,7 +107,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Albert+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&family=Albert+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     color-scheme:light;
@@ -1723,6 +1723,104 @@
   @media (prefers-reduced-transparency: reduce){
     header.scrolled{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
   }
+
+  /* ===== Premium redesign — HS Collection prompt style, Zynub identity (owner, 25 Dec 2026) =====
+     Design layer only: deep purple / rose pink / gold / white-pastel palette kept,
+     sharp square edges kept, all IDs/classes/functions untouched. */
+  body{background:linear-gradient(180deg,#fff9fb 0%,#ffffff 340px,#fff9fb 100%)}
+  .wrap{max-width:1240px}
+  section{padding-top:54px;padding-bottom:54px}
+  /* Premium serif headings, Poppins body/buttons */
+  .hero h1,.sec-head h2,.cta h2{font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:.01em}
+  .sec-head{align-items:flex-end;margin-bottom:34px}
+  .sec-head h2{font-size:clamp(2rem,5vw,3rem);line-height:1.12}
+  .sec-tag{font-family:Poppins,sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+  .sec-head p{font-size:1.03rem;line-height:1.65}
+  /* Announcement + trust line premium */
+  #announceBar{font-family:Poppins,sans-serif;font-size:.84rem;letter-spacing:.06em;padding:9px 14px;text-align:center}
+  .trust-line{font-size:.92rem;letter-spacing:.02em;padding:11px 14px;background:linear-gradient(90deg,#fff5f8,#fdf3d7,#fff5f8)}
+  /* Header premium */
+  .nav{padding-top:14px;padding-bottom:14px}
+  .brand{font-size:1.32rem;letter-spacing:.01em}
+  .brand-slogan{letter-spacing:.14em;text-transform:uppercase;font-size:.74rem}
+  #whNav button{font-family:Poppins,sans-serif;letter-spacing:.04em}
+  /* Hero premium */
+  .hero{padding:34px 0 40px!important;background:linear-gradient(180deg,#fff5f8 0%,#ffffff 100%)!important}
+  .hero h1{font-size:clamp(1.9rem,4.6vw,3rem)!important;line-height:1.14}
+  .hero-slogan{font-family:"Playfair Display",Georgia,serif;font-style:normal;font-size:1.15rem!important;letter-spacing:.02em}
+  .hero p.lead{font-size:1.02rem!important;line-height:1.7}
+  .pay-chips .pay-chip-btn{border-color:var(--gold-soft);letter-spacing:.02em;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+  .pay-chips .pay-chip-btn:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 10px 22px rgba(74,20,90,.14)}
+  .hero-slider{box-shadow:0 30px 70px rgba(74,20,90,.22)!important;border-bottom:4px solid var(--gold)!important}
+  .slide-name,.slide.is-model .slide-name{font-family:"Playfair Display",Georgia,serif!important;font-style:normal!important;font-weight:700}
+  .slide .slide-cat{letter-spacing:.2em}
+  .slider-progress{height:4px;background:rgba(74,20,90,.12)}
+  .slider-progress-bar{background:linear-gradient(90deg,var(--rose),var(--gold-bright))}
+  /* Marquee premium */
+  .marquee{background:linear-gradient(90deg,var(--purple-deep),#7a1459,var(--purple-deep));color:#fff;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:none}
+  .marquee-track{letter-spacing:.08em;text-transform:uppercase;font-size:.86rem}
+  .marquee-track .star{color:var(--gold-bright)}
+  /* Offer band (existing honest offer only) */
+  .offer-band{margin:8px auto 0;background:linear-gradient(120deg,var(--purple) 0%,#7a1459 55%,var(--rose) 100%);color:#fff;border-bottom:4px solid var(--gold);padding:30px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;box-shadow:0 22px 48px rgba(74,20,90,.24)}
+  .offer-band h2{font-family:"Playfair Display",Georgia,serif;color:#fff;font-size:clamp(1.5rem,3.4vw,2.2rem);margin:0;line-height:1.15}
+  .offer-band p{margin:6px 0 0;color:rgba(255,255,255,.92);max-width:42rem;line-height:1.6}
+  .offer-band .offer-price{margin-left:auto;text-align:center;background:rgba(255,255,255,.1);border:1px solid var(--gold-soft);padding:16px 22px}
+  .offer-band .offer-price b{display:block;font-family:Poppins,sans-serif;font-size:1.7rem;color:var(--gold-bright);line-height:1}
+  .offer-band .offer-price span{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+  @media(max-width:760px){.offer-band{padding:24px 18px}.offer-band .offer-price{margin-left:0;width:100%}}
+  /* Category cards premium */
+  .cat-grid{max-width:none;gap:18px}
+  @media(min-width:980px){.cat-grid{grid-template-columns:repeat(4,1fr)}}
+  .cat-card{background:linear-gradient(180deg,#ffffff,#fff5f8);border:1px solid var(--line);border-top:4px solid var(--gold);padding:28px 22px!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .cat-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(74,20,90,.18)}
+  .cat-card h3{font-family:"Playfair Display",Georgia,serif;font-size:1.35rem!important}
+  .cat-card .go{font-family:Poppins,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+  /* Search + filters premium */
+  .search-box{border:1.5px solid var(--gold-soft);background:#fff;box-shadow:0 12px 30px rgba(74,20,90,.08)}
+  .search-box:focus-within{border-color:var(--gold);box-shadow:0 14px 34px rgba(74,20,90,.14)}
+  .chip{font-family:Poppins,sans-serif;font-weight:600;letter-spacing:.02em;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+  .chip:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(74,20,90,.12)}
+  /* Product cards premium — images stay fit/contain, never cropped */
+  .prod-grid{gap:22px}
+  .prod{background:#fff;border:1px solid #f0d3df;border-top:4px solid var(--gold-soft);box-shadow:0 12px 30px rgba(74,20,90,.07);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+  .prod:hover{transform:translateY(-6px);border-top-color:var(--gold);box-shadow:0 26px 52px rgba(74,20,90,.18)}
+  .prod .ph{background:#fff5f8}
+  .prod .ph img{object-fit:contain!important;background:#fff5f8}
+  .prod .cat{background:var(--gold-bright);color:var(--purple-deep);font-family:Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:.66rem}
+  .prod .body{padding:18px}
+  .prod h3{font-family:Poppins,sans-serif;font-weight:600;font-size:1rem;line-height:1.35}
+  .prod .desc{line-height:1.55}
+  .prod .price{font-size:1.32rem}
+  .prod .btn{letter-spacing:.06em;text-transform:uppercase;font-size:.86rem;min-height:50px}
+  .see-more{letter-spacing:.08em;text-transform:uppercase;padding:16px 34px}
+  /* Payment / steps / faq / reviews premium */
+  .pay-card,.step,.faq-item,.trust-item{background:linear-gradient(180deg,#ffffff,#fff9fb);border:1px solid var(--line);border-top:4px solid var(--gold-soft);box-shadow:0 14px 34px rgba(74,20,90,.08);transition:transform .2s ease,box-shadow .2s ease}
+  .pay-card:hover,.step:hover,.trust-item:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(74,20,90,.15)}
+  .pay-card h3,.step h3,.trust-item h4{font-family:"Playfair Display",Georgia,serif}
+  .faq-item summary{font-family:Poppins,sans-serif;font-weight:600}
+  .cta{background:linear-gradient(120deg,var(--purple-deep),#7a1459 60%,var(--rose));border-bottom:4px solid var(--gold);box-shadow:0 26px 56px rgba(74,20,90,.26)}
+  .cta h2{color:#fff}
+  /* Order modal + product sheet premium polish */
+  body.order-open #order-form>.wrap{border-top:5px solid var(--gold);box-shadow:0 34px 90px rgba(43,10,30,.45)}
+  .prod-sheet{border-top:5px solid var(--gold)}
+  .prod-detail-price{font-family:Poppins,sans-serif}
+  /* Footer premium */
+  footer{padding-top:44px!important}
+  footer .foot-cols h4{font-family:Poppins,sans-serif;letter-spacing:.18em;text-transform:uppercase;font-size:.82rem}
+  footer .foot-cols a,footer .foot-cols span{line-height:1.65}
+  .foot-copy{letter-spacing:.03em;padding:20px 0 12px}
+  @media(max-width:760px){
+    section{padding-top:38px;padding-bottom:38px}
+    .sec-head{margin-bottom:24px}
+    .prod-grid{gap:14px}
+    .prod .body{padding:13px}
+    .cat-card{padding:20px 14px!important}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .prod,.cat-card,.pay-card,.step,.trust-item,.chip,.pay-chips .pay-chip-btn{transition:none}
+    .prod:hover,.cat-card:hover,.pay-card:hover,.step:hover,.trust-item:hover,.chip:hover{transform:none}
+  }
+
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -1804,6 +1902,13 @@
   <!-- MARQUEE -->
   <div class="marquee-wrap" aria-hidden="true"><div class="marquee">
     <div class="marquee-track" id="marqueeTrack"></div>
+  </div></div>
+
+  <!-- PREMIUM OFFER BAND -->
+  <div class="wrap"><div class="offer-band">
+    <div><h2>Cash on Delivery, made simple.</h2>
+    <p>Order on WhatsApp, confirm with a small advance, and pay the remaining amount when your parcel arrives. Delivery across Pakistan in 3–5 working days.</p></div>
+    <div class="offer-price"><b>Rs 200</b><span>Advance only</span></div>
   </div></div>
 
   <!-- CATEGORIES -->
