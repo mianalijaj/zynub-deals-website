@@ -1881,6 +1881,10 @@
             <input id="fMobile" type="tel" placeholder="03XX XXXXXXX" autocomplete="tel" inputmode="tel" maxlength="15" aria-describedby="errMobile">
             <p class="field-error" id="errMobile" hidden></p>
           </div>
+          <div class="field field-full">
+            <label for="fEmail">Email (optional, for Google review)</label>
+            <input id="fEmail" type="email" placeholder="Example: you@example.com" autocomplete="email">
+          </div>
           <div class="field">
             <label for="fCity"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 26.5v-17h11v17M19 15h5.5v11.5M5 26.5h22"/><path d="M11.5 13.5h4M11.5 17.5h4M11.5 21.5h4"/></svg>City</label>
             <input id="fCity" type="text" placeholder="Example: Lahore" autocomplete="address-level2" aria-describedby="errCity">
@@ -3582,6 +3586,40 @@
             reference: orderRef
           })
         }).catch(function(){});
+      }
+    } catch (err) {}
+
+    /* Google Customer Reviews opt-in (Merchant Center 5942336095).
+       Optional: only fires if customer gave an email. Fully guarded
+       so checkout/WhatsApp never breaks if Google script fails. */
+    try {
+      var gcrEmailEl = document.getElementById("fEmail");
+      var gcrEmail = gcrEmailEl ? gcrEmailEl.value.trim() : "";
+      if (gcrEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gcrEmail)) {
+        var gcrDate = new Date(Date.now() + 5 * 24 * 60 * 60 * 1000);
+        var gcrDelivery = gcrDate.getFullYear() + "-" +
+          String(gcrDate.getMonth() + 1).padStart(2, "0") + "-" +
+          String(gcrDate.getDate()).padStart(2, "0");
+        window.renderOptIn = function() {
+          try {
+            window.gapi.load("surveyoptin", function() {
+              try {
+                window.gapi.surveyoptin.render({
+                  "merchant_id": 5942336095,
+                  "order_id": orderRef,
+                  "email": gcrEmail,
+                  "delivery_country": "PK",
+                  "estimated_delivery_date": gcrDelivery
+                });
+              } catch (e) {}
+            });
+          } catch (e) {}
+        };
+        var gcrScript = document.createElement("script");
+        gcrScript.src = "https://apis.google.com/js/platform.js?onload=renderOptIn";
+        gcrScript.async = true;
+        gcrScript.defer = true;
+        document.head.appendChild(gcrScript);
       }
     } catch (err) {}
 
